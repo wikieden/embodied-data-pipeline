@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="325" viewBox="0 0 760 325">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="bold">22 · 机器人公司自建数据平台：九子系统、八数据产品与自建/采购边界</text>
+<text x="16.0" y="315.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">核心逻辑：状态机、规则、规范、配方与血缘语义必须自建；存储、编排、向量库与标注 UI 优先采购或开源</text>
+<rect x="18.0" y="48.0" width="366.0" height="240.0" rx="10" fill="#e0ecff" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="5 4" opacity="0.55"/>
+<text x="28.0" y="66.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#2563eb" text-anchor="start" font-weight="bold">必须自建并锁进自有代码仓（护城河层）</text>
+<rect x="32.0" y="76.0" width="338.0" height="42.0" rx="8" fill="#ffffff" stroke="#9ca3af" stroke-width="1.4" opacity="1"/>
+<text x="201.0" y="93.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.2" fill="#1f2937" text-anchor="middle" font-weight="bold">1. 统一数据契约与血缘 Lineage</text>
+<text x="201.0" y="107.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.1" fill="#4b5563" text-anchor="middle" font-weight="normal">MCAP + LeRobot v3 双格式，版本化配置哈希全链可溯</text>
+<rect x="32.0" y="126.0" width="338.0" height="42.0" rx="8" fill="#ffffff" stroke="#9ca3af" stroke-width="1.4" opacity="1"/>
+<text x="201.0" y="143.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.2" fill="#1f2937" text-anchor="middle" font-weight="bold">2. 质检规则与状态机（先交付！）</text>
+<text x="201.0" y="157.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.1" fill="#4b5563" text-anchor="middle" font-weight="normal">规则段 CPU 拦截 + 语义段漏斗，不删 raw 只打标</text>
+<rect x="32.0" y="176.0" width="338.0" height="42.0" rx="8" fill="#ffffff" stroke="#9ca3af" stroke-width="1.4" opacity="1"/>
+<text x="201.0" y="193.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.2" fill="#1f2937" text-anchor="middle" font-weight="bold">3. 采集任务包与标注规范仓</text>
+<text x="201.0" y="207.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.1" fill="#4b5563" text-anchor="middle" font-weight="normal">collection_rule / quality_rule 快照 + 待裁决重映射</text>
+<rect x="32.0" y="226.0" width="338.0" height="42.0" rx="8" fill="#ffffff" stroke="#9ca3af" stroke-width="1.4" opacity="1"/>
+<text x="201.0" y="243.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.2" fill="#1f2937" text-anchor="middle" font-weight="bold">4. 配方、查询快照与闭环账本</text>
+<text x="201.0" y="257.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.1" fill="#4b5563" text-anchor="middle" font-weight="normal">mixture YAML + 挖掘快照 + loop 评测不涨回退</text>
+<rect x="400.0" y="48.0" width="342.0" height="240.0" rx="10" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.4" stroke-dasharray="5 4" opacity="0.55"/>
+<text x="410.0" y="66.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#0d9488" text-anchor="start" font-weight="bold">优先采购 / 复用开源底座（绝不重复造轮子）</text>
+<rect x="414.0" y="76.0" width="314.0" height="42.0" rx="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.4" opacity="1"/>
+<text x="571.0" y="93.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.2" fill="#1f2937" text-anchor="middle" font-weight="bold">对象存储与关系库</text>
+<text x="571.0" y="107.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.1" fill="#4b5563" text-anchor="middle" font-weight="normal">S3 / MinIO + PostgreSQL（数据分级 L1/L2/L3 隔离）</text>
+<rect x="414.0" y="126.0" width="314.0" height="42.0" rx="8" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.4" opacity="1"/>
+<text x="571.0" y="143.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.2" fill="#1f2937" text-anchor="middle" font-weight="bold">DAG 编排与计算池</text>
+<text x="571.0" y="157.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.1" fill="#4b5563" text-anchor="middle" font-weight="normal">Prefect / Dagster + K8s GPU 池（按 H0/H1/H2 切档）</text>
+<rect x="414.0" y="176.0" width="314.0" height="42.0" rx="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.4" opacity="1"/>
+<text x="571.0" y="193.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.2" fill="#1f2937" text-anchor="middle" font-weight="bold">向量索引平滑演进</text>
+<text x="571.0" y="207.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.1" fill="#4b5563" text-anchor="middle" font-weight="normal">&lt; 1e7 向量用 pgvector；&gt; 1e7 切 Milvus / Qdrant</text>
+<rect x="414.0" y="226.0" width="314.0" height="42.0" rx="8" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.4" opacity="1"/>
+<text x="571.0" y="243.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.2" fill="#1f2937" text-anchor="middle" font-weight="bold">可视化与模型网关</text>
+<text x="571.0" y="257.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.1" fill="#4b5563" text-anchor="middle" font-weight="normal">Rerun / Foxglove + Label Studio；L3 严禁出本地 API</text>
+</svg>

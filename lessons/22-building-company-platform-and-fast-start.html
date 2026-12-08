@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>22 · 终章：机器人公司自建数据平台考量 与 快速起手模型捷径和开源工具箱 · 具身数据采集与管线</title>
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
+<style>:root{--bg:#fbfbfa;--fg:#1f2328;--mute:#5d6470;--line:#e3e5e8;--card:#fff;--acc:#2f6fdf;--code:#f2f3f5;--quote:#f4f6fa;--fs:16px}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#15181d;--fg:#e4e7ec;--mute:#9aa3b2;--line:#2c323b;--card:#1c2026;--acc:#7aa7ff;--code:#22272f;--quote:#1b2029}}
+:root[data-theme="light"]{--bg:#fbfbfa;--fg:#1f2328;--mute:#5d6470;--line:#e3e5e8;--card:#fff;--acc:#2f6fdf;--code:#f2f3f5;--quote:#f4f6fa}
+:root[data-theme="dark"]{--bg:#15181d;--fg:#e4e7ec;--mute:#9aa3b2;--line:#2c323b;--card:#1c2026;--acc:#7aa7ff;--code:#22272f;--quote:#1b2029}
+:root[data-theme="sepia"]{--bg:#f6efe1;--fg:#3b3127;--mute:#7a6a58;--line:#e2d6bf;--card:#fbf6ec;--acc:#a0522d;--code:#ece2cd;--quote:#efe5d2}
+:root[data-theme="green"]{--bg:#e3eddf;--fg:#22301f;--mute:#566650;--line:#c9d8c3;--card:#eef5eb;--acc:#2e7d4f;--code:#d6e4d0;--quote:#dae7d5}
+:root[data-theme="navy"]{--bg:#0f1a2b;--fg:#dde6f3;--mute:#93a4bd;--line:#23324a;--card:#15233a;--acc:#6cc4ff;--code:#1a2a44;--quote:#16243b}
+:root[data-fs="s"]{--fs:15px}
+:root[data-fs="m"]{--fs:16px}
+:root[data-fs="l"]{--fs:18px}
+:root[data-fs="xl"]{--fs:20px}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:var(--fs)/1.75 -apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif}
+a{color:var(--acc)}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header.top .in{max-width:860px;margin:0 auto;padding:10px 16px;display:flex;gap:6px 16px;align-items:center;flex-wrap:wrap;font-size:14px}
+header.top .brand{font-weight:600;color:var(--fg);text-decoration:none;margin-right:auto}
+header.top a{text-decoration:none}
+.prefs{display:inline-flex;gap:4px;align-items:center}
+.prefs button,.prefs select,#nav-toggle{font:inherit;font-size:13px;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:2px 8px;cursor:pointer}
+main{max-width:860px;margin:0 auto;padding:24px 16px 72px;overflow-wrap:anywhere}
+h1{font-size:1.75em;line-height:1.35;margin:8px 0 16px} h2{font-size:1.375em;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)} h3{font-size:1.125em;margin:28px 0 8px}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1180px;margin:0 auto}
+.layout main{margin:0;max-width:880px}
+nav.side{position:sticky;top:49px;align-self:start;max-height:calc(100vh - 49px);overflow-y:auto;padding:20px 8px 40px 16px;border-right:1px solid var(--line);font-size:14px;line-height:1.5}
+nav.side .h{font-weight:600;color:var(--mute);margin:4px 8px 8px;font-size:13px}
+nav.side a{display:block;padding:5px 8px;border-radius:6px;color:var(--fg);text-decoration:none}
+nav.side a:hover{background:var(--code)} nav.side a.cur{background:var(--quote);color:var(--acc);font-weight:600}
+nav.side a .n{color:var(--mute);margin-right:6px;font-variant-numeric:tabular-nums}
+#nav-toggle{display:none}
+@media (max-width:960px){.layout{display:block} nav.side{display:none;position:fixed;z-index:6;top:49px;left:0;bottom:0;width:min(300px,85vw);max-height:none;background:var(--bg);box-shadow:2px 0 12px rgba(0,0,0,.2)} nav.side.open{display:block} #nav-toggle{display:inline-block}}
+.run{display:flex;flex-wrap:wrap;align-items:center;gap:4px 0;margin:4px 0 12px}
+.run details{flex-basis:100%;margin:6px 0 0;font-size:.94em}
+img{max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff}
+blockquote{margin:16px 0;padding:10px 16px;background:var(--quote);border-left:3px solid var(--acc);border-radius:4px;color:var(--mute)}
+blockquote p{margin:4px 0}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.9em}
+pre{background:var(--code);padding:12px 14px;border-radius:8px;overflow-x:auto} pre code{padding:0;background:none}
+table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%;margin:12px 0;font-size:.94em}
+th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{background:var(--code)}
+details{border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin:8px 0;background:var(--card)}
+details[open]{padding-bottom:10px} summary{cursor:pointer;color:var(--acc);font-weight:500}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.btn{display:inline-block;margin:4px 8px 4px 0;padding:6px 14px;border:1px solid var(--acc);border-radius:999px;text-decoration:none;font-size:14px}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:16px 0}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;color:inherit;text-decoration:none}
+.card:hover{border-color:var(--acc)} .card img{border:0;border-bottom:1px solid var(--line);border-radius:0;aspect-ratio:16/10;object-fit:contain;width:100%}
+.card .no{color:var(--mute);font-size:13px;padding:8px 12px 0} .card .t{padding:0 12px 12px;font-weight:500;line-height:1.5}
+.lead{font-size:1.06em;color:var(--mute)}
+footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font-size:13px}
+</style>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"],["$$","$$"]],processEscapes:true,processEnvironments:true}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+</head><body>
+<header class="top"><div class="in">
+<button type="button" id="nav-toggle" aria-label="打开章节列表">☰ 章节</button><a class="brand" href="../index.html">具身数据采集与管线</a>
+<a href="../lessons/index.html">讲义目录</a>
+<a href="../animations/index.html">动画</a>
+<a href="../review.html">复习卡片</a>
+<a href="../lessons/appendix-glossary.html">缩写表</a>
+<a href="https://wikieden.github.io/ai-books/glossary.html">全局词汇</a>
+<a href="https://wikieden.github.io/ai-books/">← 全部讲义书</a>
+<span class="prefs" title="字号与主题"><button type="button" data-fs-step="-1" aria-label="字号变小">A−</button><button type="button" data-fs-step="1" aria-label="字号变大">A+</button><select id="ab-theme" aria-label="主题色"><option value="">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option><option value="sepia">米黄护眼</option><option value="green">豆沙绿护眼</option><option value="navy">夜蓝</option></select></span>
+</div></header>
+<div class="layout"><nav class="side" aria-label="章节"><div class="h">具身数据采集与管线</div><a href="index.html">讲义目录</a><a href="01-data-flywheel-and-tracks.html"><span class="n">1</span>01 · 具身数据飞轮全景与四轨架构</a><a href="02-capture-devices-and-isomorphism.html"><span class="n">2</span>02 · 采集设备构型学：手持夹爪、穿戴手套与外骨骼灵巧手</a><a href="03-teleop-takeover-and-sim-amplification.html"><span class="n">3</span>03 · 真机遥操作、接管打点与仿真增殖</a><a href="04-clock-domains-and-time-sync.html"><span class="n">4</span>04 · 多流时间基准与跨时钟域同步</a><a href="05-onboard-recorder-and-mcap-storage.html"><span class="n">5</span>05 · 机上录制端与 MCAP 采集态容器</a><a href="06-ingest-and-lerobot-v3-schema.html"><span class="n">6</span>06 · 入湖流水线（Ingest）与 LeRobotDataset v3 训练态映射</a><a href="07-cascaded-qc-and-cleaning-gates.html"><span class="n">7</span>07 · 级联质量门与清洗算法选型</a><a href="08-subtask-segmentation-and-pseudo-labels.html"><span class="n">8</span>08 · 子任务分割、事后分层标注与人类视频伪标签工厂</a><a href="09-dedup-rebalancing-and-leakage-guard.html"><span class="n">9</span>09 · 向量去重、四轴多样性再平衡与防评测泄漏</a><a href="10-industry-recipes-and-data-model-tiers.html"><span class="n">10</span>10 · 数据怎么喂模型：业界预训练配方分歧与收敛</a><a href="11-mixing-laws-scaling-fitter-and-fleet-loop.html"><span class="n">11</span>11 · 配比律、缩放拟合器与四阶段训练及真机回流</a><a href="12-eval-audit-and-ecosystem.html"><span class="n">12</span>12 · 评测协议、厂商数字审计与开源数据生态总复盘</a><a href="13-dexterous-hand-hardware-and-control.html"><span class="n">13</span>13 · 灵巧手构型、传动非线性与接触阻抗控制</a><a href="14-dexterous-data-collection-and-qc.html"><span class="n">14</span>14 · 灵巧手数据采集、对捏重定向与专属质检门</a><a href="15-dexterous-model-adaptation-and-rl.html"><span class="n">15</span>15 · 灵巧手跨本体模型适配与触觉闭环后训练</a><a href="16-dexterous-sim-eval-and-calibration.html"><span class="n">16</span>16 · 灵巧手仿真评测：接触物理失真、迟滞注入与探针校准</a><a href="17-dexterous-real-world-eval-protocol.html"><span class="n">17</span>17 · 灵巧手真机评测协议：分阶段进度、力安全与百次热衰减</a><a href="18-remote-intervention-and-progressive-autonomy.html"><span class="n">18</span>18 · 远程介入、渐进式自主定档与车队坐席调度</a><a href="19-mining-synthesis-and-diagnostic-loop.html"><span class="n">19</span>19 · 片段级挖掘、跨源合成与三分支回流诊断闭环</a><a href="20-collection-scheme-applications.html"><span class="n">20</span>20 · 数据采集方案应用：五件套配型、七因子约束与多场景落地全案</a><a href="21-nvidia-groot2-data-pipeline.html"><span class="n">21</span>21 · NVIDIA GR00T 2 数据路线全拆解：Human-1M、开源硬件三件套与 X-Adapt</a><a href="22-building-company-platform-and-fast-start.html" class="cur"><span class="n">22</span>22 · 终章：机器人公司自建数据平台考量 与 快速起手模型捷径和开源工具箱</a><a href="appendix-glossary.html">附录 · 缩写与术语表</a></nav><main>
+<h1 id="22">22 · 终章：机器人公司自建数据平台考量 与 快速起手模型捷径和开源工具箱</h1><div class="run"><a class="btn" href="../animations/22-fast-start-and-capacity-planner.html">▶ 打开本章可交互动画</a><a class="btn" href="https://colab.research.google.com/github/wikieden/embodied-data-pipeline/blob/main/code/notebooks/ch22_platform_and_fast_start.ipynb" target="_blank" rel="noopener">在 Colab 运行本章代码</a><a class="btn" href="../code/notebooks/ch22_platform_and_fast_start.ipynb" download>下载 notebook</a><details><summary>本地运行</summary><pre><code>git clone https://github.com/wikieden/embodied-data-pipeline
+cd embodied-data-pipeline/code/notebooks
+pip install jupyterlab torch numpy
+jupyter lab ch22_platform_and_fast_start.ipynb</code></pre><p>也可以下载后直接用 VS Code 打开 .ipynb 运行。需要 GPU 的章节在 Colab 里选「代码执行程序 → 更改运行时类型 → GPU」。</p></details></div>
+<blockquote>
+<p><strong>本章回答</strong>：一家机器人公司从 0 到 1 建设自己的数据平台与管线，<strong>必须想透哪七件事（哪些核心必须自建、哪些底座绝不该重复造轮子、容量拐点在哪）</strong>？如果预算和时间有限，想要在 <strong>30–90 天内快速起手训出能上真机干活的自有模型</strong>，有哪些久经验证的<strong>“弯道超车”捷径、商用友好现成数据集和开源工具箱</strong>可以直接拿来用？</p>
+<p>讲解日期：2026-12-08 · <a href="../lessons/21-nvidia-groot2-data-pipeline.html">← 上一章：21 NVIDIA GR00T 2 数据路线全拆解</a> · <a href="../lessons/index.html">目录</a></p>
+<p>本章缩写：DAG（Directed Acyclic Graph：有向 / 无环 / 图）、API（Application Programming Interface：应用 / 编程 / 接口）、RBAC（Role-Based Access Control：基于 / 角色的 / 访问 / 控制）、SSO（Single Sign-On：单点 / 登录）、K8s（Kubernetes：容器 / 编排 / 系统）、LoRA（Low-Rank Adaptation：低秩 / 适配）</p>
+</blockquote>
+<hr />
+<h2 id="_1">讲解</h2>
+<h3 id="1">1. 机器人公司自建数据平台，必须先想透的七大工程决策</h3>
+<p>很多机器人公司一拿到融资就雇十几个后端工程师从零写分布式文件格式、自研标注 UI、自造任务编排引擎，半年后钱烧光了，连第一批干净的 500 小时真机训练集还没导出来。</p>
+<p>做公司级具身数据平台，先把下面<strong>七条决策</strong>刻在墙上：</p>
+<p><img alt="机器人公司自建数据平台：九子系统、八数据产品与自建/采购边界" src="../figures/22-company-platform-build-vs-buy.png" /></p>
+<ol>
+<li><strong>先定义「数据产品」和消费者，再倒推子系统</strong>：
+   - 数据平台不是“存视频的大网盘”，对外必须清晰交付 8 类有版本号、有负责人的数据产品：<strong>DP1 训练数据集（LeRobot v3 + 冻结 manifest）、DP2 演示库切片、DP3 永不回流的冻结评测集、DP4 质检报告（给采集运营与供应商验收结算）、DP5 标注资产、DP6 检索服务、DP7 采集任务包（含 <code>collection_rule / quality_rule</code>）、DP8 运营看板</strong>。</li>
+<li><strong>划清「自建 vs 采购/开源」的生死线</strong>：
+   - <strong>必须自建并锁进自有代码仓（真正的护城河）</strong>：数据契约与版本迁移、质检规则与状态机、标注规范与待裁决重映射、挖掘查询配置、训练配方 YAML、血缘 Lineage 与 <code>loop</code> 回退账本；
+   - <strong>优先采购或复用成熟开源（绝不重造轮子）</strong>：对象存储（S3/MinIO）、关系库（PostgreSQL）、DAG（Directed Acyclic Graph：有向 / 无环 / 图）编排（Prefect / Dagster）、向量库（<code>pgvector</code> → Milvus / Qdrant）、可视化与标注 UI（Rerun / Foxglove / Label Studio）、云 GPU 算力池。</li>
+<li><strong>盯紧三大容量拐点（按 <code>H0 → H1 → H2</code> 渐进切档，不要第一天就按十万小时买服务器）</strong>：
+   - 真正会先爆的往往<strong>不是硬盘，而是 VLM 语义质检并发槽与向量索引</strong>！按生产实测外推（每小时 4 路视频语义质检约需 <code>1.4 槽·h</code>，规则段先拦掉 30% 坏样本，留 <code>1.5×</code> 并发余量）：<ul>
+<li><strong><code>H0</code>（月原始入湖 <code>≤ 300 h</code>）</strong>：单机 + 1–2 GPU + Prefect 单实例 + <code>pgvector</code>，VLM 仅需 <strong>1 个持续并发槽</strong>；</li>
+<li><strong><code>H1</code>（月原始入湖 <code>3,000 h</code>）</strong>：K8s（Kubernetes：容器 / 编排 / 系统）GPU 池，VLM 需 <strong><code>7</code> 个持续并发槽</strong>，年增向量约 <code>8.85M</code>（<code>33.7 GB</code>），<strong><code>pgvector</code> 依然扛得住</strong>；</li>
+<li><strong><code>H2</code>（月原始入湖 <code>30,000 h</code>）</strong>：多隔离 GPU 池，VLM 需 <code>62</code> 并发槽，年增向量 <code>88.5M</code>（<code>337 GB</code>），<strong>跨过 <code>1e7</code>（一千万）向量拐点，此时再切 Milvus / Qdrant</strong>！</li>
+</ul>
+</li>
+<li><strong>交付顺序铁律：质检规则段永远第一个上线</strong>：
+   - 不要等模型和整套平台全做完再做质检。CPU 规则段（文件完整、帧率、5 ms 同步残差、模糊/黑屏冻结、运动学限位）在没有模型、只有 1 台样机时就能上线，第一天就挡住 30%+ 脏数据，避免花冤枉钱买单。</li>
+<li><strong>统一模型网关与 L1/L2/L3 数据分级防火墙</strong>：
+   - 所有 VLM、手姿重建、Embedding、Rerank 与合成调用全走同一道模型网关，负责路由降级、成本记账与权限拦截：<strong>L3 未脱敏原始数据严禁流向外部商业 API</strong>，只允许 L2 脱敏预览走外部仲裁；未过许可证审查的模型拒绝进入默认生产路径。</li>
+<li><strong>把五个人工触点收进同一个多队列作业台</strong>：
+   - 标注改错、规范待裁决、L2 尾部 1% 复核、欺诈灰区、金标准双人盲标，全部放进同一个直接读 MCAP / LeRobot v3 的作业台，目标是从“人工从零标”演进到“只改错、只看高风险”。</li>
+<li><strong>用北极星指标树向管理层算总账</strong>：
+   - 唯一北极星：<strong>单新任务上线全成本</strong>，拆解为四项可直接管理的指标——<strong>月可用训练小时</strong>、<strong>每可用小时全成本（采集 + 平台 VLM + 人工审核）</strong>、<strong>采集到可训练 P95 时延</strong>、<strong>闭环有效率</strong>（第 19 章）。</li>
+</ol>
+<hr />
+<h3 id="2-3090">2. 快速起手做自己模型的五大“弯道超车”捷径（30–90 天作战手册）</h3>
+<p>如果你的目标是<strong>花最少的钱、在 1–3 个月内做出第一个能上自家真机稳定干活的策略模型</strong>，把下面五条捷径按顺序打完即可：</p>
+<p><img alt="机器人模型 0 → 30 → 90 天冷启动捷径与商用开源工具箱" src="../figures/22-fast-start-30-90-day-playbook.png" /></p>
+<ul>
+<li><strong>捷径 1 · 模型起步绝不从零预训练</strong>：</li>
+<li>手头真机数据不到 <code>1,000 h</code> 时（第 10 章早期骨化定律），直接拿 <strong>Apache-2.0 商用友好开放基座</strong>——例如 <strong><code>OpenPI</code>（<span class="arithmatex">\(\pi_0\)</span> / <span class="arithmatex">\(\pi_{0.5}\)</span>）</strong>、<strong><code>SmolVLA</code>（450M，单卡几小时就能跑通）</strong>、<strong><code>GR00T</code></strong> 或 <strong><code>RDT2</code></strong>，冻结 VLM 骨干只做动作专家微调或 LoRA（Low-Rank Adaptation：低秩 / 适配），30 天内先把真机闭环跑通！</li>
+<li><strong>捷径 2 · 用商用友好开源大语料打底座，自家只采高价值“物理锚”</strong>：</li>
+<li>别自己花几百万去从零采十万小时人类视频！直接消费 <strong>CC-BY-4.0 / Apache-2.0</strong> 现成语料（如第 21 章的 <strong><code>PhysicalAI-Human-1M-100K</code> 十万小时原生 LeRobot v3</strong>、<code>Egocentric-10K</code>、<code>DROID</code>、<code>YUBI</code> 8,434 h）打泛化底座；自家团队把全部火力集中在 <strong>30–150 小时高纯度目标本体对齐数据 + 1:1 无任务 <code>play</code> 数据</strong>。</li>
+<li><strong>捷径 3 · 采集硬件直接抄开源 BOM，先跑通再自研</strong>：</li>
+<li>平行夹爪直接 3D 打印 <strong>NVIDIA GEAR UMI</strong>（<code>&lt; 400 USD</code>）或 <strong>YUBI</strong>（<code>&lt; 200 USD</code>），灵巧手直接复用 <strong>GEAR DexUMI</strong> 与 <strong>GEAR Neck</strong>（<code>NVlabs/GR00T-DataHardwarePrototypes</code>）；真机遥操起步直接用 <strong>Quest 3 + Isaac Teleop / OpenTeach</strong>（<code>&lt; 600 USD</code>），先拿 1 台本体跑通 <code>record → ingest → export → train</code>。</li>
+<li><strong>捷径 4 · 第 1 周零自研搭出最小可用数据管线栈</strong>：</li>
+<li>录制用 <strong>ROS 2 <code>rosbag2</code> MCAP</strong>，可视化质检直接用 <strong>Rerun / Foxglove</strong>，训练导出直接用 <strong>Hugging Face <code>LeRobot v3</code></strong>，元数据和早期检索直接用 <strong>PostgreSQL + <code>pgvector</code></strong>，编排用 <strong>Prefect</strong>——全套工具 1 周配齐，而且与本教材十环架构完全同构，后续扩到 H1/H2 无需推倒重来。</li>
+<li><strong>捷径 5 · 纯模仿学习卡在 50–60% 时，别硬堆 10 倍遥操，立刻切在线残差 RL</strong>：</li>
+<li>接触密集任务（插拔、开关门、柔顺分离）纯 BC 极易遇到分布偏移瓶颈；直接接入 LeRobot 内置的 <strong>HIL-SERL</strong> 或高频触觉残差 RL（第 15 章），真机人在环跑 <strong>1–2 小时</strong> 就能把单任务成功率从 50% 拉到 90%+，同时立刻开启 <code>D5</code> 环形缓冲收集现场 <code>T1</code> 干预段！</li>
+</ul>
+<hr />
+<h3 id="3">3. 可直接抄作业的「商用安全开源数据 × 模型 × 硬件 × 工具箱」总表</h3>
+<blockquote>
+<p><strong>合规红线（第 12 章）</strong>：入湖前必须逐项过许可证防火墙——<strong>严禁把 <code>CC-BY-NC</code>（非商用）数据集混进公司商用基础模型权重</strong>！</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>推荐名称</th>
+<th>许可证</th>
+<th>商用安全</th>
+<th>核心用途与起手定位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>现成人类视频</strong></td>
+<td><strong>NVIDIA <code>PhysicalAI-Human-1M-100K</code></strong></td>
+<td><code>CC-BY-4.0</code></td>
+<td><strong>是</strong></td>
+<td>10 万小时第一视角底座，原生 LeRobot v3 + T1/T2 + 3D 手姿</td>
+</tr>
+<tr>
+<td><strong>现成人类视频</strong></td>
+<td><strong><code>Egocentric-10K</code></strong></td>
+<td><code>Apache-2.0</code></td>
+<td><strong>是</strong></td>
+<td>1 万小时工业与日常操作第一视角视频</td>
+</tr>
+<tr>
+<td><strong>现成硬件/真机</strong></td>
+<td><strong><code>YUBI</code>（8,434 h）/ <code>DROID</code> / <code>OXE</code>（筛选子集）</strong></td>
+<td><code>CC-BY-4.0</code> / <code>Apache-2.0</code></td>
+<td><strong>是</strong></td>
+<td>手指驱动同构夹爪硬件真值与跨场景真机轨迹</td>
+</tr>
+<tr>
+<td><strong>仅限研究对照</strong></td>
+<td><code>AgiBot World 2026</code> 等 NC 协议集</td>
+<td><code>CC-BY-NC-SA-4.0</code></td>
+<td><strong>否</strong></td>
+<td><strong>仅进独立研究分支与离线基线对照，禁入商用权重</strong></td>
+</tr>
+<tr>
+<td><strong>开放权重模型</strong></td>
+<td><strong><code>OpenPI</code>（<span class="arithmatex">\(\pi_0 / \pi_{0.5}\)</span>）/ <code>SmolVLA</code> / <code>GR00T</code> / <code>RDT2</code></strong></td>
+<td><code>Apache-2.0</code> 等</td>
+<td><strong>是</strong></td>
+<td>0→30 天快速微调出真机策略的首选基座</td>
+</tr>
+<tr>
+<td><strong>开源采集硬件</strong></td>
+<td><strong><code>NVlabs/GR00T-DataHardwarePrototypes</code></strong>（UMI/DexUMI/Neck）</td>
+<td><code>Apache-2.0 / CC-BY</code></td>
+<td><strong>是</strong></td>
+<td>全套 BOM、CAD、电路与采集软件直接复刻</td>
+</tr>
+<tr>
+<td><strong>遥操与仿真</strong></td>
+<td><strong>Quest 3 + <code>Isaac Teleop</code> / <code>OpenTeach</code> + <code>Isaac Lab</code></strong></td>
+<td>开源 / NVIDIA 生态</td>
+<td><strong>是</strong></td>
+<td>低成本真机遥操、在线 RL 与仿真孪生回归</td>
+</tr>
+<tr>
+<td><strong>最小管线栈</strong></td>
+<td><strong><code>MCAP</code> + <code>LeRobot v3</code> + <code>Rerun</code> + <code>Foxglove</code> + <code>Prefect</code> + <code>pgvector</code></strong></td>
+<td><code>Apache-2.0 / MIT / BSD</code></td>
+<td><strong>是</strong></td>
+<td>1 周搭齐录制、可视化 QC、导出、编排与向量检索</td>
+</tr>
+</tbody>
+</table>
+<h4 id="_2">实际工程场景代码片段（单新任务上线全成本与平台容量核算）</h4>
+<pre><code class="language-python">from ch22_platform_and_fast_start import (
+    estimate_new_task_launch_cost,
+    filter_commercial_fast_start_stack,
+    plan_platform_capacity,
+)
+
+# 1. 对比 H0 (300h/月), H1 (3,000h/月), H2 (30,000h/月) 平台容量拐点
+for raw_h in (300.0, 3000.0, 30000.0):
+    print(raw_h, &quot;h/月 -&gt;&quot;, plan_platform_capacity(raw_h))
+
+# 2. 经许可证防火墙筛选商用安全起手资产（自动剔除 CC-BY-NC 集）
+print(&quot;商用安全清单:&quot;, [x[&quot;name&quot;] for x in filter_commercial_fast_start_stack(allow_noncommercial=False)])
+
+# 3. 核算用同构采集器采 50h 可用数据上线一个新任务的全成本（3,412 USD，约 65.85 USD/可用小时）
+print(estimate_new_task_launch_cost(
+    target_usable_hours=50.0, raw_pass_rate=0.65, capture_usd_per_raw_hour=35.0,
+    platform_vlm_usd_per_usable_hour=4.0, human_review_usd_per_usable_hour=8.0, finetune_gpu_hours=40.0,
+))
+</code></pre>
+<hr />
+<h3 id="4-306090">4. 交互动画：数据平台容量拐点与 30/60/90 天冷启动规划器</h3>
+<p><img alt="数据平台容量拐点与冷启动规划" src="../animations/22-fast-start-and-capacity-planner.gif" /></p>
+<p>👉 <a href="../animations/22-fast-start-and-capacity-planner.html">打开交互动画：拖动月原始入湖小时，实时观察 H0/H1/H2 并发槽与向量库拐点</a></p>
+<hr />
+<h2 id="_3">练习与作答记录</h2>
+<h3 id="1_1">题 1（架构取舍）</h3>
+<p>一家刚融完天使轮的机器人公司，技术负责人提议花 4 个月先自研一套比 MCAP 更快的私有二进制容器，并从零写一套分布式工作流编排器替代 Prefect。请用本章「自建 vs 采购边界」给出反驳理由与替代方案。</p>
+<details>
+<summary>参考作答要点</summary>
+<p>私有容器与自研编排器既不是具身数据的护城河，还会导致无法直接兼容 Rerun、Foxglove、LeRobot v3 等整个社区工具链。正确做法是<strong>底层容器（MCAP）、训练格式（LeRobot v3）、编排（Prefect）和向量库（pgvector）全部复用开源</strong>，把有限工程人力集中到真正决定模型上限的<strong>质检规则、标注规范、数据配方、评测盲测与回流诊断闭环</strong>上。</p>
+</details>
+<h3 id="2">题 2（容量算账）</h3>
+<p>某公司业务扩张到 <code>H1</code> 规模，每月原始入湖 <code>3,000 h</code> 四路视频，规则段放行率 <code>70%</code>，每小时视频语义质检需 <code>1.4</code> 并发槽·小时，留 <code>1.5×</code> 峰值余量。请问需要规划多少个持续 VLM 并发槽？此时是否需要立刻上 Milvus？</p>
+<details>
+<summary>参考作答要点</summary>
+<p>进入语义质检的小时数为 <span class="arithmatex">\(3000 \times 0.70 = 2100\text{ h/月}\)</span>，总槽·小时为 <span class="arithmatex">\(2100 \times 1.4 = 2940\text{ 槽·h/月}\)</span>；按每月 <code>720 h</code> 折算并乘 <code>1.5</code> 余量，需要 <span class="arithmatex">\(\lceil (2940/720) \times 1.5 \rceil = \mathbf{7\text{ 个持续并发槽}}\)</span>。同期年增向量约 <code>8.85M &lt; 10M</code>，<code>pgvector</code> 仍完全胜任，无需过早引入 Milvus 运维负担。</p>
+</details>
+<h3 id="3_1">题 3（冷启动路线）</h3>
+<p>一家新成立的家务机器人团队只有 2 台自研双臂样机和 8 万美元首季数据预算，希望 60 天内在 3 个真实桌面任务上达到 85%+ 真机成功率。请按本章五条捷径写出他们的 60 天组合方案。</p>
+<details>
+<summary>参考作答要点</summary>
+<ol>
+<li><strong>硬件与管线（第 1–2 周）</strong>：3D 打印 4 对 GEAR UMI 夹爪 + 1 套 Quest 3 遥操站，用 <code>rosbag2 MCAP + LeRobot v3 + Rerun + Postgres</code> 跑通最小闭环并上线 CPU 规则段 QC；</li>
+<li><strong>数据与基座（第 3–5 周）</strong>：用 <code>PhysicalAI-Human-1M-100K</code>（CC-BY-4.0）与 <code>OpenPI (pi0.5)</code> 商用基座起步，每任务只采 30–50 h 同构/遥操精数据做微调；</li>
+<li><strong>破顶与验收（第 6–8 周）</strong>：对卡在 50–60% 的接触任务直接上 LeRobot 内置 <strong>HIL-SERL</strong> 真机 1–2 小时残差 RL 冲上 85%+，并以 20 次 ABAB 盲测日志封板交付。</li>
+</ol>
+</details>
+<hr />
+<h2 id="_4">本章口诀</h2>
+<blockquote>
+<p><strong>规则血缘必自建，存储编排借开源；</strong><br><br />
+<strong>质检先行止坏账，千万向量再换船；</strong><br><br />
+<strong>商用底座开源硬件，六十天内跑闭环。</strong></p>
+</blockquote>
+<h2 id="_5">本章复习卡片</h2>
+<ul>
+<li><code>DP64</code> · 机器人公司自建数据平台的「自建 vs 采购/开源」硬边界</li>
+<li><code>DP65</code> · <code>H0 / H1 / H2</code> 平台容量拐点（VLM 并发槽与 <code>1e7</code> 向量切档）与北极星指标树</li>
+<li><code>DP66</code> · 机器人模型 30–90 天快速冷启动五大捷径与商用开源工具箱防火墙</li>
+</ul>
+<hr />
+<h2 id="_6">附录 · 延伸阅读</h2>
+<h3 id="_7">推荐资料</h3>
+<ul>
+<li>★ <strong>Hugging Face LeRobot v3</strong>：<a href="https://github.com/huggingface/lerobot">https://github.com/huggingface/lerobot</a>（开源数据格式、策略微调、异步推理与 HIL-SERL 一站式生态）。</li>
+<li>★ <strong>Physical Intelligence <code>OpenPI</code></strong>：<a href="https://github.com/Physical-Intelligence/openpi">https://github.com/Physical-Intelligence/openpi</a>（<span class="arithmatex">\(\pi_0 / \pi_{0.5}\)</span> 商用友好 Apache-2.0 参考实现）。</li>
+<li>★ <strong>NVIDIA <code>GR00T-DataHardwarePrototypes</code> &amp; <code>PhysicalAI-Human-1M-100K</code></strong>：开源采集硬件与十万小时商用友好预训练底座。</li>
+<li><strong>本地规范对照</strong>：data-platform.md、research-open-ecosystem-2026.md。</li>
+</ul>
+<h3 id="_8">本章用到的数学原理与公式清单</h3>
+<ol>
+<li><strong>语义质检 VLM 持续并发槽</strong>：<span class="arithmatex">\(S_{\text{VLM}} = \left\lceil \dfrac{H_{\text{raw}} \cdot p_{\text{rule}} \cdot c_{\text{slot}}}{720} \cdot \gamma_{\text{headroom}} \right\rceil\)</span></li>
+<li><strong>年增向量存储估算</strong>：<span class="arithmatex">\(V_{\text{GB}} = \dfrac{12 \cdot H_{\text{usable}} \cdot N_{\text{seg/h}} \cdot d \cdot 4}{1024^3}\)</span></li>
+<li><strong>单新任务上线全成本</strong>：<span class="arithmatex">\(C_{\text{launch}} = \dfrac{H_{\text{target}}}{p_{\text{raw}}} c_{\text{cap}} + H_{\text{target}}(c_{\text{vlm}} + c_{\text{review}}) + G_{\text{ft}} c_{\text{gpu}}\)</span></li>
+</ol><nav class="pager"><a href="21-nvidia-groot2-data-pipeline.html">← 21 · NVIDIA GR00T 2 数据路线全拆解：Human-1M、开源硬件三件套与 X-Adapt</a><span></span></nav>
+</main></div>
+<footer>来自个人学习仓库的对话讲义，含练习作答记录。源码：<a href="https://github.com/wikieden/embodied-data-pipeline">github.com/wikieden/embodied-data-pipeline</a>。更多讲义书：<a href="https://wikieden.github.io/ai-books/">Physical AI 0-1-♾️（合集）</a><br>联系与合作：<a href="mailto:wikieden@gmail.com">wikieden@gmail.com</a>（讲义勘误与建议、课程 / 企业内训、内容合作与转载授权）· 赞助请发邮件联系</footer>
+<script>(function(){var d=document.documentElement,K=["s","m","l","xl"];
+function save(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}
+var s=document.getElementById("ab-theme");if(s){s.value=d.dataset.theme||"";s.onchange=function(){if(s.value)d.dataset.theme=s.value;else delete d.dataset.theme;save("ab-theme",s.value)}}
+document.querySelectorAll("[data-fs-step]").forEach(function(b){b.onclick=function(){var i=K.indexOf(d.dataset.fs||"m")+(+b.dataset.fsStep);i=Math.max(0,Math.min(K.length-1,i));d.dataset.fs=K[i];save("ab-fs",K[i])}});
+var nb=document.getElementById("nav-toggle"),side=document.querySelector("nav.side");if(nb&&side){nb.onclick=function(){side.classList.toggle("open")}}
+var cur=side&&side.querySelector(".cur");if(cur)cur.scrollIntoView({block:"center"});
+})();</script>
+</body></html>

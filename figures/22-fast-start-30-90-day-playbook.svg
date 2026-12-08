@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="325" viewBox="0 0 760 325">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="bold">22 · 机器人模型 0 → 30 → 90 天冷启动捷径与商用开源工具箱</text>
+<text x="16.0" y="315.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">避开「先自建大平台、先从零训大基座」两大天坑：用 CC-BY-4.0 / Apache-2.0 底座 + 开源硬件 30 天跑通首版真机闭环</text>
+<rect x="18.0" y="48.0" width="724.0" height="134.0" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4" stroke-dasharray="5 4" opacity="0.55"/>
+<text x="28.0" y="66.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#16a34a" text-anchor="start" font-weight="bold">三步冷启动作战节奏（每步都有可验收真机里程碑）</text>
+<rect x="32.0" y="78.0" width="212.0" height="92.0" rx="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.4" opacity="1"/>
+<text x="138.0" y="102.6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#1f2937" text-anchor="middle" font-weight="bold">Day 1–30 · 跑通最小闭环</text>
+<text x="138.0" y="116.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.1" fill="#4b5563" text-anchor="middle" font-weight="normal">• 3D 打印 GEAR UMI / Quest3 遥操</text>
+<text x="138.0" y="128.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.1" fill="#4b5563" text-anchor="middle" font-weight="normal">• rosbag2 MCAP + LeRobot v3 + Rerun</text>
+<text x="138.0" y="140.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.1" fill="#4b5563" text-anchor="middle" font-weight="normal">• 采 30–50 h + LoRA 微调 π0.5/GR00T</text>
+<text x="138.0" y="153.1" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.1" fill="#4b5563" text-anchor="middle" font-weight="normal">• 过首轮真机 20 次盲测</text>
+<rect x="274.0" y="78.0" width="212.0" height="92.0" rx="8" fill="#e0ecff" stroke="#2563eb" stroke-width="1.4" opacity="1"/>
+<text x="380.0" y="102.6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#1f2937" text-anchor="middle" font-weight="bold">Day 31–60 · 上质检与残差 RL</text>
+<text x="380.0" y="116.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.1" fill="#4b5563" text-anchor="middle" font-weight="normal">• 接入 CPU 规则段 QC + 组隔离防漏</text>
+<text x="380.0" y="128.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.1" fill="#4b5563" text-anchor="middle" font-weight="normal">• 混入 Human-1M-100K / YUBI 打底</text>
+<text x="380.0" y="140.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.1" fill="#4b5563" text-anchor="middle" font-weight="normal">• 卡在 50% 上 HIL-SERL 触觉残差</text>
+<text x="380.0" y="153.1" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.1" fill="#4b5563" text-anchor="middle" font-weight="normal">• 单任务 1–2 h 真机冲上 85%+</text>
+<rect x="516.0" y="78.0" width="212.0" height="92.0" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4" opacity="1"/>
+<text x="622.0" y="102.6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#1f2937" text-anchor="middle" font-weight="bold">Day 61–90 · 建飞轮与 T1 部署</text>
+<text x="622.0" y="116.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.1" fill="#4b5563" text-anchor="middle" font-weight="normal">• 上线 D5 环形缓冲 [-30s,+60s]</text>
+<text x="622.0" y="128.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.1" fill="#4b5563" text-anchor="middle" font-weight="normal">• 建 pgvector 挖掘 + loop 回退账本</text>
+<text x="622.0" y="140.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.1" fill="#4b5563" text-anchor="middle" font-weight="normal">• 启动站点 T1 共享自主与远程坐席</text>
+<text x="622.0" y="153.1" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.1" fill="#4b5563" text-anchor="middle" font-weight="normal">• 按数据门（≥1e3 h）决定自训 S 档</text>
+<line x1="244.0" y1="124.0" x2="274.0" y2="124.0" stroke="#4b5563" stroke-width="1.6"/>
+<polygon points="274.0,124.0 266.1,128.2 266.1,119.8" fill="#4b5563" stroke="#4b5563" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="486.0" y1="124.0" x2="516.0" y2="124.0" stroke="#4b5563" stroke-width="1.6"/>
+<polygon points="516.0,124.0 508.1,128.2 508.1,119.8" fill="#4b5563" stroke="#4b5563" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="18.0" y="196.0" width="724.0" height="96.0" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4" stroke-dasharray="5 4" opacity="0.55"/>
+<text x="28.0" y="214.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#ea580c" text-anchor="start" font-weight="bold">可直接商用的现成数据与开源工具箱（严防 CC-BY-NC 污染商用权重）</text>
+<rect x="32.0" y="224.0" width="164.0" height="56.0" rx="8" fill="#ffffff" stroke="#9ca3af" stroke-width="1.4" opacity="1"/>
+<text x="114.0" y="242.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10" fill="#1f2937" text-anchor="middle" font-weight="bold">商用友好现成数据</text>
+<text x="114.0" y="255.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.0" fill="#4b5563" text-anchor="middle" font-weight="normal">Human-1M-100K (CC-BY-4.0)</text>
+<text x="114.0" y="268.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.0" fill="#4b5563" text-anchor="middle" font-weight="normal">Egocentric-10K · DROID · YUBI</text>
+<rect x="208.0" y="224.0" width="164.0" height="56.0" rx="8" fill="#ffffff" stroke="#9ca3af" stroke-width="1.4" opacity="1"/>
+<text x="290.0" y="242.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10" fill="#1f2937" text-anchor="middle" font-weight="bold">开放权重基础模型</text>
+<text x="290.0" y="255.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.0" fill="#4b5563" text-anchor="middle" font-weight="normal">OpenPI (π0 / π0.5, Apache)</text>
+<text x="290.0" y="268.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.0" fill="#4b5563" text-anchor="middle" font-weight="normal">SmolVLA · GR00T · RDT2</text>
+<rect x="384.0" y="224.0" width="164.0" height="56.0" rx="8" fill="#ffffff" stroke="#9ca3af" stroke-width="1.4" opacity="1"/>
+<text x="466.0" y="242.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10" fill="#1f2937" text-anchor="middle" font-weight="bold">开源采集硬件原型</text>
+<text x="466.0" y="255.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.0" fill="#4b5563" text-anchor="middle" font-weight="normal">GEAR UMI / DexUMI / Neck</text>
+<text x="466.0" y="268.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.0" fill="#4b5563" text-anchor="middle" font-weight="normal">Quest 3 + Isaac Teleop</text>
+<rect x="560.0" y="224.0" width="164.0" height="56.0" rx="8" fill="#ffffff" stroke="#9ca3af" stroke-width="1.4" opacity="1"/>
+<text x="642.0" y="242.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10" fill="#1f2937" text-anchor="middle" font-weight="bold">最小数据管线栈</text>
+<text x="642.0" y="255.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.0" fill="#4b5563" text-anchor="middle" font-weight="normal">MCAP + LeRobot v3 + Rerun</text>
+<text x="642.0" y="268.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.0" fill="#4b5563" text-anchor="middle" font-weight="normal">Prefect + Postgres/pgvector</text>
+</svg>

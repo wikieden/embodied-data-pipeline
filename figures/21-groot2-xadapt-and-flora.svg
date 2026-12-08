@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="325" viewBox="0 0 760 325">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="bold">21 · GR00T 2 X-Adapt 四条零遥操迁移路线 与 Flora / GearArena 闭环</text>
+<text x="16.0" y="315.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">核心配方：无机器人演示定「做什么」，目标本体无任务 play 数据定「用什么身体」，跨本体预训练把两者接上</text>
+<rect x="18.0" y="48.0" width="724.0" height="146.0" rx="10" fill="#e0ecff" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="5 4" opacity="0.55"/>
+<text x="28.0" y="66.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#2563eb" text-anchor="start" font-weight="bold">X-Adapt 四条零目标遥操迁移路线（不靠目标任务遥操作）</text>
+<rect x="32.0" y="78.0" width="164.0" height="104.0" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4" opacity="1"/>
+<text x="114.0" y="108.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.2" fill="#1f2937" text-anchor="middle" font-weight="bold">① 人手 + 动捕手套</text>
+<text x="114.0" y="121.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.2" fill="#1f2937" text-anchor="middle" font-weight="bold">→ Dexter (Sharpa)</text>
+<text x="114.0" y="134.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.1" fill="#4b5563" text-anchor="middle" font-weight="normal">头+腕 GMSL + Manus</text>
+<text x="114.0" y="146.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.1" fill="#4b5563" text-anchor="middle" font-weight="normal">指尖 IK 重定向</text>
+<text x="114.0" y="159.1" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.1" fill="#4b5563" text-anchor="middle" font-weight="normal">+ 1:1 本体 play 数据</text>
+<rect x="208.0" y="78.0" width="164.0" height="104.0" rx="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.4" opacity="1"/>
+<text x="290.0" y="108.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.2" fill="#1f2937" text-anchor="middle" font-weight="bold">② GEAR UMI</text>
+<text x="290.0" y="121.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.2" fill="#1f2937" text-anchor="middle" font-weight="bold">→ YAM 双臂</text>
+<text x="290.0" y="134.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.1" fill="#4b5563" text-anchor="middle" font-weight="normal">鱼眼腕图重渲染</text>
+<text x="290.0" y="146.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.1" fill="#4b5563" text-anchor="middle" font-weight="normal">动作改写 YAM 空间</text>
+<text x="290.0" y="159.1" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.1" fill="#4b5563" text-anchor="middle" font-weight="normal">+ YAM play（10–20条可成）</text>
+<rect x="384.0" y="78.0" width="164.0" height="104.0" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4" opacity="1"/>
+<text x="466.0" y="108.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.2" fill="#1f2937" text-anchor="middle" font-weight="bold">③ GEAR DexUMI</text>
+<text x="466.0" y="121.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.2" fill="#1f2937" text-anchor="middle" font-weight="bold">→ XHAND / Sharpa</text>
+<text x="466.0" y="134.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.1" fill="#4b5563" text-anchor="middle" font-weight="normal">同构 XHAND 零 play</text>
+<text x="466.0" y="146.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.1" fill="#4b5563" text-anchor="middle" font-weight="normal">跨手 Sharpa 重投影 31°</text>
+<text x="466.0" y="159.1" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.1" fill="#4b5563" text-anchor="middle" font-weight="normal">绿色掩码模型内修复</text>
+<rect x="560.0" y="78.0" width="164.0" height="104.0" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4" opacity="1"/>
+<text x="642.0" y="108.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.2" fill="#1f2937" text-anchor="middle" font-weight="bold">④ 单段人类视频</text>
+<text x="642.0" y="121.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.2" fill="#1f2937" text-anchor="middle" font-weight="bold">→ 仿真 → 真机</text>
+<text x="642.0" y="134.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.1" fill="#4b5563" text-anchor="middle" font-weight="normal">V2D 重建 + CHORD</text>
+<text x="642.0" y="146.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.1" fill="#4b5563" text-anchor="middle" font-weight="normal">仿真 RL 扰动扩 1.5k 条</text>
+<text x="642.0" y="159.1" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.1" fill="#4b5563" text-anchor="middle" font-weight="normal">零样本真机敲钉 9/10</text>
+<rect x="18.0" y="206.0" width="354.0" height="86.0" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4" stroke-dasharray="5 4" opacity="0.55"/>
+<text x="28.0" y="224.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#ea580c" text-anchor="start" font-weight="bold">Flora 自动化标注引擎（两天重标 40 万小时）</text>
+<rect x="32.0" y="234.0" width="326.0" height="46.0" rx="8" fill="#ffffff" stroke="#9ca3af" stroke-width="1.4" opacity="1"/>
+<text x="195.0" y="253.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10" fill="#1f2937" text-anchor="middle" font-weight="bold">TempSeg（切段）+ Captioner（写词）+ Rewarder（打分）</text>
+<text x="195.0" y="266.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.1" fill="#4b5563" text-anchor="middle" font-weight="normal">GRPO 可验证奖励微调；按 T1(总目标)+T2(1–10s 动作段) 同步入库</text>
+<rect x="388.0" y="206.0" width="354.0" height="86.0" rx="10" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.4" stroke-dasharray="5 4" opacity="0.55"/>
+<text x="398.0" y="224.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#0d9488" text-anchor="start" font-weight="bold">GearArena 盲测 Elo 与 PB 级流式摄取</text>
+<rect x="402.0" y="234.0" width="326.0" height="46.0" rx="8" fill="#ffffff" stroke="#9ca3af" stroke-width="1.4" opacity="1"/>
+<text x="565.0" y="253.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10" fill="#1f2937" text-anchor="middle" font-weight="bold">同场景 2–4 checkpoint 盲测排位（抵消站点漂移）</text>
+<text x="565.0" y="266.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.1" fill="#4b5563" text-anchor="middle" font-weight="normal">Bradley-Terry Elo + 场景聚簇 Bootstrap；32K 变长打包填充率 94.5%</text>
+</svg>

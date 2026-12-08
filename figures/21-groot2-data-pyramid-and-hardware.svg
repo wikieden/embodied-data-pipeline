@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="325" viewBox="0 0 760 325">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="bold">21 · NVIDIA GR00T 2 三源预训练金字塔 与 开源数据硬件三件套</text>
+<text x="16.0" y="315.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">Human-1M-100K (CC-BY-4.0) 开源十万小时打底座；GEAR UMI / DexUMI / Neck 开源硬件把无机器人采集标准化</text>
+<rect x="18.0" y="48.0" width="366.0" height="240.0" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4" stroke-dasharray="5 4" opacity="0.55"/>
+<text x="28.0" y="66.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#16a34a" text-anchor="start" font-weight="bold">GR00T 2 三源预训练金字塔（非比例重采样）</text>
+<rect x="34.0" y="78.0" width="334.0" height="58.0" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4" opacity="1"/>
+<text x="201.0" y="97.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.2" fill="#1f2937" text-anchor="middle" font-weight="bold">底座：Human-1M 人类第一视角（402.7k h / 13.75M 条）</text>
+<text x="201.0" y="111.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.1" fill="#4b5563" text-anchor="middle" font-weight="normal">已开源 100K h 子集（CC-BY-4.0，LeRobot v3，40.6 万任务簇）</text>
+<text x="201.0" y="123.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.1" fill="#4b5563" text-anchor="middle" font-weight="normal">生产质检放行 561K h / 拒收 461K h（~45% 拦截率）</text>
+<rect x="34.0" y="148.0" width="334.0" height="54.0" rx="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.4" opacity="1"/>
+<text x="201.0" y="171.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.2" fill="#1f2937" text-anchor="middle" font-weight="bold">中层：UMI-10K 手持夹爪（10,184 h / 942k 条）</text>
+<text x="201.0" y="185.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.1" fill="#4b5563" text-anchor="middle" font-weight="normal">2,897 任务 × 49 技能词表；站侧(11%)+Agent(16%)+金标准三级过滤</text>
+<rect x="34.0" y="214.0" width="334.0" height="60.0" rx="8" fill="#e0ecff" stroke="#2563eb" stroke-width="1.4" opacity="1"/>
+<text x="201.0" y="234.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.2" fill="#1f2937" text-anchor="middle" font-weight="bold">塔尖：6 源真机遥操（23.5k h / 1.16M 条）</text>
+<text x="201.0" y="248.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.1" fill="#4b5563" text-anchor="middle" font-weight="normal">YAM 18.7k · Sharpa 2.9k · Wuji 1.3k · G1 275h · DROID 350h</text>
+<text x="201.0" y="260.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.1" fill="#4b5563" text-anchor="middle" font-weight="normal">灵巧手仅占 18% 小时，重采样抬至 35% 训练样本权重！</text>
+<rect x="400.0" y="48.0" width="342.0" height="240.0" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4" stroke-dasharray="5 4" opacity="0.55"/>
+<text x="410.0" y="66.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#7c3aed" text-anchor="start" font-weight="bold">开源硬件三件套（GR00T-DataHardwarePrototypes）</text>
+<rect x="414.0" y="78.0" width="314.0" height="58.0" rx="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.4" opacity="1"/>
+<text x="571.0" y="97.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.2" fill="#1f2937" text-anchor="middle" font-weight="bold">GEAR UMI（手持夹爪）</text>
+<text x="571.0" y="111.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.1" fill="#4b5563" text-anchor="middle" font-weight="normal">3D 打印 TPU 柔顺铰链 + MGN9 滑轨 + 编码器</text>
+<text x="571.0" y="123.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.1" fill="#4b5563" text-anchor="middle" font-weight="normal">OAK-4P + 8MP 触发相机，无间隙恒定力传递</text>
+<rect x="414.0" y="146.0" width="314.0" height="58.0" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4" opacity="1"/>
+<text x="571.0" y="165.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.2" fill="#1f2937" text-anchor="middle" font-weight="bold">GEAR DexUMI（穿戴外骨骼）</text>
+<text x="571.0" y="179.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.1" fill="#4b5563" text-anchor="middle" font-weight="normal">1:1 复刻 16-DoF XHAND + RCM 四连杆 + 30 通道力觉</text>
+<text x="571.0" y="191.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.1" fill="#4b5563" text-anchor="middle" font-weight="normal">绿色阳极底盘配 WAM-Native Inpainting 免离线抠图</text>
+<rect x="414.0" y="214.0" width="314.0" height="58.0" rx="8" fill="#e0ecff" stroke="#2563eb" stroke-width="1.4" opacity="1"/>
+<text x="571.0" y="233.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.2" fill="#1f2937" text-anchor="middle" font-weight="bold">GEAR Neck（3-DoF 主动云台）</text>
+<text x="571.0" y="247.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.1" fill="#4b5563" text-anchor="middle" font-weight="normal">偏航±90°/横滚±30°/俯仰±45° + SHW5G 60fps 双目</text>
+<text x="571.0" y="259.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.1" fill="#4b5563" text-anchor="middle" font-weight="normal">Televiz 本地 3-DoF 重投影消除遥操眩晕</text>
+</svg>

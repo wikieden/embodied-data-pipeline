@@ -1,0 +1,58 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21 · NVIDIA GR00T 2 三源数据金字塔与 X-Adapt 路线探索器</title><link rel="stylesheet" href="anim.css"></head><body><main>
+<h1>21 · NVIDIA GR00T 2 三源数据金字塔与 X-Adapt 路线探索器</h1>
+<p class="sub">《具身数据采集与管线》第 21 章 · <a href="../lessons/21-nvidia-groot2-data-pipeline.html">回到讲义</a></p>
+<div class="row"><button id="play">▶ 播放</button><button id="step">单步</button><button id="reset">重置</button></div>
+<div class="panel"><svg id="svg" viewBox="0 0 700 270"></svg></div>
+<div class="stats">
+  <div class="stat"><div class="l">当前迁移路线</div><div class="v" id="stRoute">-</div></div>
+  <div class="stat"><div class="l">是否需本体 Play 数据</div><div class="v" id="stPlay">-</div></div>
+  <div class="stat"><div class="l">代表真机零遥操表现</div><div class="v" id="stRes">-</div></div>
+</div>
+<p class="note">展示 GR00T 2 的四条 X-Adapt 零目标遥操路线：演示定义「做什么」、目标本体无任务 play 数据定义「用什么身体」；当外骨骼与目标手 1:1 同构（GEAR DexUMI → XHAND）时，甚至连 play 数据都不需要。</p>
+</main><script src="anim.js"></script><script>
+const svg=$('svg');
+const routes=[
+  {name:'① 人手 + 动捕手套 → Dexter (Sharpa)', hw:'头+腕 GMSL + PICO 6-DoF + Manus 手套', prep:'指尖对指尖闭式 IK 重定向，视频不改', play:'是（1:1 采样 play 池）', res:'滤纸 65% / 抛包裹 65%（基线 0%）', col:'#ea580c'},
+  {name:'② GEAR UMI 手持夹爪 → YAM 双臂', hw:'3D 打印 TPU 柔顺铰链 + OAK-4P + 编码器', prep:'鱼眼腕图重渲染对齐 YAM 视角 + 动作改写', play:'是（补齐 YAM 外观统计）', res:'传送带 86% / 10–20 条可成', col:'#0d9488'},
+  {name:'③ GEAR DexUMI → XHAND / Sharpa', hw:'16-DoF RCM 外骨骼 + 30 通道力觉 + 绿底盘', prep:'WAM-Native 绿色随机化（免 ProPainter）', play:'同构 XHAND 否 / 跨手 Sharpa 是', res:'划火柴/香蕉酸奶 60–80%（基线 0%）', col:'#7c3aed'},
+  {name:'④ 单段人类视频 → 仿真 → 真机', hw:'仅 1 段人类操作视频（无需机器人）', prep:'V2D 3D 重建 → CHORD 仿真 RL 扩 1.5k 条', play:'否（全仿真渲染随机化）', res:'敲钉子真机零样本 9 / 10', col:'#16a34a'},
+];
+let cur=0;
+function render(k){
+  cur=k; clear(svg);
+  const r=routes[k];
+  txt(`GR00T 2 X-Adapt 路线 ${k+1}/4：${r.name}`,{x:18,y:24,'font-weight':'600'},svg);
+  // Left: pyramid reminder
+  el('rect',{x:22,y:44,width:220,height:198,rx:8,fill:'#f8fafc',stroke:'var(--line)'},svg);
+  txt('三源预训练底座（共享）',{x:132,y:68,'text-anchor':'middle','font-weight':'600'},svg);
+  [
+    {t:'Human-1M (402.7k h)', s:'开源 100K h (CC-BY-4.0)', c:'#ea580c'},
+    {t:'UMI-10K (10.2k h)', s:'GEAR UMI 三级过滤', c:'#0d9488'},
+    {t:'6 源遥操 (23.5k h)', s:'灵巧手 18%h → 35% 权重', c:'#2563eb'},
+  ].forEach((b,i)=>{
+    el('rect',{x:34,y:82+i*50,width:196,height:42,rx:6,fill:'#ffffff',stroke:b.c,'stroke-width':1.5},svg);
+    txt(b.t,{x:132,y:100+i*50,'text-anchor':'middle','font-weight':'600',class:'m'},svg);
+    txt(b.s,{x:132,y:116+i*50,'text-anchor':'middle',class:'m'},svg);
+  });
+  // Right: active route flow
+  el('rect',{x:262,y:44,width:416,height:198,rx:8,fill:'#ffffff',stroke:r.col,'stroke-width':2},svg);
+  txt('零目标遥操迁移流水线',{x:470,y:70,'text-anchor':'middle','font-weight':'600',fill:r.col},svg);
+  [
+    {l:'采集硬件 / 输入', v:r.hw},
+    {l:'几何与外观对齐', v:r.prep},
+    {l:'目标本体 Play 池', v:r.play},
+    {l:'真机零遥操结果', v:r.res},
+  ].forEach((row,i)=>{
+    const y=96+i*36;
+    el('rect',{x:278,y:y-14,width:384,height:28,rx:5,fill:'#f8fafc',stroke:'var(--line)'},svg);
+    txt(row.l+'：'+row.v,{x:288,y:y+4,class:'m'},svg);
+  });
+  $('stRoute').textContent=r.name.split('：')[0];
+  $('stPlay').textContent=r.play;
+  $('stRes').textContent=r.res;
+  $('stRes').className='v good';
+}
+setupPlayer({reset(){render(0)},next(){if(cur>=3)return false;render(cur+1);return true}},1400);
+</script><a href="https://wikieden.github.io/ai-books/" style="position:fixed;right:12px;bottom:12px;z-index:99;padding:4px 10px;border-radius:14px;background:rgba(127,127,127,.18);color:inherit;font:13px/1.6 system-ui,sans-serif;text-decoration:none">← 全部讲义书</a>
+</body></html>

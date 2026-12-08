@@ -935,6 +935,92 @@ footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font-
 <li>加入日期：2026-12-08</li>
 <li>复习记录：未复习</li>
 </ul>
+<h3 id="dp61-physicalai-human-1m-100kcc-by-40-gr00t-2">DP61 · PhysicalAI-Human-1M-100K（CC-BY-4.0）与 GR00T 2 非比例重采样</h3>
+<p>NVIDIA 开源的 <code>PhysicalAI-Human-1M-100K</code> 包含哪些核心标注与格式优势？GR00T 2 在 6 源真机遥操预训练里为什么要做非比例重采样？</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li><code>PhysicalAI-Human-1M-100K</code>（<code>CC-BY-4.0</code> 商用友好）含 10 万小时 / 340 万条 episode / 40.6 万任务簇，原生采用 <strong>LeRobot v3.0</strong> 分片，附带 6-DoF 头部 SLAM、双手 21 点 3D 关键点以及 <code>T1</code> 总目标 + <code>T2</code>（1–10 s）连续动作切段，且经过 45% 严格质检淘汰。</li>
+<li>真机 23.5k h 里灵巧手（Sharpa + Wuji）仅占 <code>17.6%</code> 小时，若按小时均匀采样会被占比 <code>79.7%</code> 的 YAM 夹爪淹没；非比例提权把灵巧手采样权重抬到 <code>34.6%</code>（Wuji 提权 <code>2.62×</code>），保住精细多指梯度。</li>
+</ul>
+</details>
+<ul>
+<li>来源：<a href="lessons/21-nvidia-groot2-data-pipeline.html">第 21 章 · NVIDIA GR00T 2 数据路线全拆解</a></li>
+<li>加入日期：2026-12-08</li>
+<li>复习记录：未复习</li>
+</ul>
+<h3 id="dp62-gr00t-datahardwareprototypes">DP62 · GR00T-DataHardwarePrototypes 三件开源采集硬件原型</h3>
+<p><code>NVlabs/GR00T-DataHardwarePrototypes</code> 开源的 GEAR UMI、GEAR DexUMI 和 GEAR Neck 各自用什么工程巧思解决了传统采集的痛点？</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li><strong>GEAR UMI</strong>：桌面 3D 打印 PLA + 预应力 TPU 90A 柔顺铰链 + MGN9 滑轨 + 磁编码器测宽 + OAK-4P，消除销轴回程间隙并实现全行程恒定力放大；</li>
+<li><strong>GEAR DexUMI</strong>：1:1 复刻 16-DoF XHAND 的 RCM 四连杆外骨骼 + 30 通道指尖三轴力觉 + 绿色阳极氧化底盘配模型内外观随机化（WAM-Native Inpainting），省去 ProPainter 离线抠图；</li>
+<li><strong>GEAR Neck</strong>：3-DoF 主动云台颈部 + <code>SHW5G</code> 60 fps 双目 GMSL2 + Televiz 头显端 3-DoF 本地重投影，消除移动头视遥操眩晕。</li>
+</ul>
+</details>
+<ul>
+<li>来源：<a href="lessons/21-nvidia-groot2-data-pipeline.html">第 21 章 · NVIDIA GR00T 2 数据路线全拆解</a></li>
+<li>加入日期：2026-12-08</li>
+<li>复习记录：未复习</li>
+</ul>
+<h3 id="dp63-gr00t-2-x-adaptplay-play">DP63 · GR00T 2 X-Adapt「演示定任务、Play 定身体」与免 Play 条件</h3>
+<p>简述 X-Adapt 零目标遥操迁移的统一公式，并说明为什么 <code>GEAR DexUMI → XHAND</code> 不需要目标本体 <code>play</code> 数据，而 <code>GEAR UMI → YAM</code> 和 <code>DexUMI → Sharpa</code> 必须配 <code>play</code> 数据？</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li>核心配方：无机器人演示定义「任务怎么展开」，目标本体无任务 <code>play</code> 数据定义「这副身体长什么样、怎么动」，跨本体预训练把两者接上。</li>
+<li><code>GEAR DexUMI → XHAND</code> 做到 1:1 关节、触觉、相机位姿同构，且绿色底盘在模型内随机化消除外观差，故零 <code>play</code> 数据即可后训练；而 <code>UMI → YAM</code> 和 <code>DexUMI → Sharpa</code> 存在硬件与相机视角差，必须重渲染/重投影腕图并配目标本体 <code>play</code> 数据补齐外观与动作统计。</li>
+</ul>
+</details>
+<ul>
+<li>来源：<a href="lessons/21-nvidia-groot2-data-pipeline.html">第 21 章 · NVIDIA GR00T 2 数据路线全拆解</a></li>
+<li>加入日期：2026-12-08</li>
+<li>复习记录：未复习</li>
+</ul>
+<h3 id="dp64-vs">DP64 · 机器人公司自建数据平台的「自建 vs 采购/开源」硬边界</h3>
+<p>机器人公司自建数据平台时，哪四类能力必须自建并锁进自有代码仓，哪四类底座应优先采购或直接复用开源？为什么质检规则段必须第一个交付？</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li><strong>必须自建</strong>：统一数据契约与血缘 Lineage、质检规则与状态机、采集任务包与标注规范仓、训练配方/挖掘查询快照与 <code>loop</code> 回退账本；</li>
+<li><strong>优先采购/开源</strong>：对象存储（S3/MinIO）与 PostgreSQL、DAG 编排（Prefect/Dagster）、向量库（pgvector → Milvus/Qdrant）、可视化与标注 UI（Rerun/Foxglove/Label Studio）。</li>
+<li>质检规则段不依赖任何大模型、只有 1 台样机时就能上线，第一天就能拦掉 30%+ 脏数据止损。</li>
+</ul>
+</details>
+<ul>
+<li>来源：<a href="lessons/22-building-company-platform-and-fast-start.html">第 22 章 · 机器人公司自建数据平台考量与快速起手捷径</a></li>
+<li>加入日期：2026-12-08</li>
+<li>复习记录：未复习</li>
+</ul>
+<h3 id="dp65-h0h1h2-vlm-1e7">DP65 · 平台容量 H0/H1/H2 拐点（VLM 并发槽与 1e7 向量切档）</h3>
+<p>为什么具身数据平台最先打满的往往是 VLM 语义质检并发槽和向量索引而非硬盘？写出 H1（3,000 h/月）与 H2（30,000 h/月）的典型切档依据。</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li>规则段放行 70% 后，每小时四路视频语义质检约耗 <code>1.4 槽·h</code>，留 <code>1.5×</code> 余量：H1（3,000 h/月）约需 <strong>7 个持续 VLM 并发槽</strong>，年增向量约 <code>8.85M &lt; 1e7</code>，<code>pgvector</code> 仍够用；</li>
+<li>到 H2（30,000 h/月）需 <code>62</code> 个 VLM 并发槽、年增向量 <code>88.5M</code>，跨过 <code>1e7</code>（一千万）拐点必须切换至 Milvus / Qdrant 集群。</li>
+</ul>
+</details>
+<ul>
+<li>来源：<a href="lessons/22-building-company-platform-and-fast-start.html">第 22 章 · 机器人公司自建数据平台考量与快速起手捷径</a></li>
+<li>加入日期：2026-12-08</li>
+<li>复习记录：未复习</li>
+</ul>
+<h3 id="dp66-3090">DP66 · 机器人模型 30–90 天快速冷启动五大捷径与商用防火墙</h3>
+<p>写出资源有限的机器人团队在 30–90 天内快速训出真机模型的五条捷径，并列出至少三项商用安全（Apache-2.0 / CC-BY-4.0）的现成数据、模型与硬件资产。</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li>五大捷径：① <code>&lt;1,000 h</code> 绝不从零预训练，直接 LoRA/微调开放基座；② 用商用友好开源大语料打底座，自家只采 30–150 h 高纯对齐锚与 play 数据；③ 直接 3D 打印 GEAR UMI / 复用 GEAR DexUMI &amp; Quest 3 遥操；④ 第 1 周用 <code>MCAP + LeRobot v3 + Rerun + Prefect + pgvector</code> 零自研搭最小管线栈；⑤ 接触任务纯 BC 卡在 50–60% 时直接切 LeRobot 内置 HIL-SERL 残差 RL（1–2 h 真机冲 90%+）。</li>
+<li>商用安全资产：<code>PhysicalAI-Human-1M-100K</code>（CC-BY-4.0）、<code>Egocentric-10K</code> / <code>DROID</code> / <code>YUBI</code>、<code>OpenPI (pi0/pi0.5)</code> / <code>SmolVLA</code>、<code>NVlabs/GR00T-DataHardwarePrototypes</code>（严防 <code>CC-BY-NC</code> 数据混入商用权重）。</li>
+</ul>
+</details>
+<ul>
+<li>来源：<a href="lessons/22-building-company-platform-and-fast-start.html">第 22 章 · 机器人公司自建数据平台考量与快速起手捷径</a></li>
+<li>加入日期：2026-12-08</li>
+<li>复习记录：未复习</li>
+</ul>
 </main>
 <footer>来自个人学习仓库的对话讲义，含练习作答记录。源码：<a href="https://github.com/wikieden/embodied-data-pipeline">github.com/wikieden/embodied-data-pipeline</a>。更多讲义书：<a href="https://wikieden.github.io/ai-books/">Physical AI 0-1-♾️（合集）</a><br>联系与合作：<a href="mailto:wikieden@gmail.com">wikieden@gmail.com</a>（讲义勘误与建议、课程 / 企业内训、内容合作与转载授权）· 赞助请发邮件联系</footer>
 <script>(function(){var d=document.documentElement,K=["s","m","l","xl"];

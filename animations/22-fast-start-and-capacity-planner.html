@@ -1,0 +1,64 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>22 · 机器人公司数据平台容量拐点与冷启动规划器</title><link rel="stylesheet" href="anim.css"></head><body><main>
+<h1>22 · 机器人公司数据平台容量拐点与冷启动规划器</h1>
+<p class="sub">《具身数据采集与管线》第 22 章 · <a href="../lessons/22-building-company-platform-and-fast-start.html">回到讲义</a></p>
+<div class="row">
+  <button id="play">▶ 播放</button><button id="step">单步</button><button id="reset">重置</button>
+  <label>月入湖原始小时 <input id="hrs" type="range" min="100" max="30000" step="100" value="3000"> <b id="hrsV">3,000 h</b></label>
+</div>
+<div class="panel"><svg id="svg" viewBox="0 0 700 265"></svg></div>
+<div class="stats">
+  <div class="stat"><div class="l">平台规模档位</div><div class="v" id="stTier">-</div></div>
+  <div class="stat"><div class="l">语义质检 VLM 并发槽</div><div class="v" id="stSlots">-</div></div>
+  <div class="stat"><div class="l">向量索引选型</div><div class="v" id="stVec">-</div></div>
+</div>
+<p class="note">拖动月原始入湖小时数，直观看到平台的三档拐点：H0（≤300 h）单机即可，H1（3,000 h）约需 7 个 VLM 持续并发槽、pgvector 仍够用，H2（30,000 h）年增向量突破 1e7 拐点必须切 Milvus / Qdrant。</p>
+</main><script src="anim.js"></script><script>
+const svg=$('svg');
+const presets=[300, 3000, 12000, 30000];
+let cur=0;
+function drawFor(rawH){
+  $('hrs').value=rawH; $('hrsV').textContent=rawH.toLocaleString()+' h';
+  clear(svg);
+  const toVlm = rawH * 0.70;
+  const slots = Math.ceil((toVlm * 1.4 / 720) * 1.5);
+  const yrVecM = (toVlm * 0.65 * 12 * 540) / 1e6;
+  const yrGb = (yrVecM * 1e6 * 1024 * 4) / (1024**3);
+  const tier = rawH<=300?'H0 单机起步':(rawH<=3500?'H1 产线成长':'H2 规模工厂');
+  const vecDb = yrVecM<10?'pgvector（零额外运维）':'Milvus / Qdrant（>1e7 拐点）';
+
+  txt(`月原始入湖 ${rawH.toLocaleString()} h → 平台架构档位：${tier}`,{x:18,y:24,'font-weight':'600'},svg);
+  const cards=[
+    {t:'① 规则段先拦 30%', v:`${toVlm.toFixed(0)} h 进 VLM`, s:'CPU 确定性拦截坏片', c:'#2563eb'},
+    {t:'② VLM 并发槽 (×1.5余量)', v:`${slots} 槽并发`, s:'1.4 槽·h / 视频小时', c:'#ea580c'},
+    {t:'③ 年增向量与体积', v:`${yrVecM.toFixed(2)}M (${yrGb.toFixed(1)} GB)`, s:vecDb, c:yrVecM<10?'#16a34a':'#7c3aed'},
+  ];
+  cards.forEach((c,i)=>{
+    const x=22+i*224;
+    el('rect',{x,y:44,width:210,height:88,rx:8,fill:'#f8fafc',stroke:c.c,'stroke-width':1.8},svg);
+    txt(c.t,{x:x+105,y:68,'text-anchor':'middle',class:'m'},svg);
+    txt(c.v,{x:x+105,y:96,'text-anchor':'middle','font-weight':'700',fill:c.c},svg);
+    txt(c.s,{x:x+105,y:118,'text-anchor':'middle',class:'m'},svg);
+  });
+  // Fast-start 30-60-90 bar
+  txt('快速冷启动三步捷径（先借开源底座跑通 ROI，绝不盲目重造轮子）',{x:22,y:160,'font-weight':'600'},svg);
+  [
+    {d:'Day 1–30', t:'GEAR UMI + MCAP + LeRobot v3 + OpenPI 微调', c:'#0d9488'},
+    {d:'Day 31–60', t:'混入 Human-1M-100K (CC-BY) + HIL-SERL 残差 RL', c:'#2563eb'},
+    {d:'Day 61–90', t:'D5 环形回流 + pgvector 挖掘 + T1 共享自主部署', c:'#7c3aed'},
+  ].forEach((b,i)=>{
+    const x=22+i*224;
+    el('rect',{x,y:172,width:210,height:74,rx:8,fill:'#ffffff',stroke:b.c,'stroke-width':1.4},svg);
+    txt(b.d,{x:x+12,y:194,'font-weight':'600',fill:b.c},svg);
+    txt(b.t.slice(0,16),{x:x+12,y:216,class:'m'},svg);
+    txt(b.t.slice(16),{x:x+12,y:234,class:'m'},svg);
+  });
+  $('stTier').textContent=tier;
+  $('stSlots').textContent=slots+' 个持续并发槽';
+  $('stVec').textContent=vecDb;
+  $('stVec').className='v '+(yrVecM<10?'good':'');
+}
+$('hrs').oninput=()=>drawFor(+$('hrs').value);
+setupPlayer({reset(){cur=0;drawFor(presets[0])},next(){if(cur>=presets.length-1)return false;cur++;drawFor(presets[cur]);return true}},1400);
+</script><a href="https://wikieden.github.io/ai-books/" style="position:fixed;right:12px;bottom:12px;z-index:99;padding:4px 10px;border-radius:14px;background:rgba(127,127,127,.18);color:inherit;font:13px/1.6 system-ui,sans-serif;text-decoration:none">← 全部讲义书</a>
+</body></html>
