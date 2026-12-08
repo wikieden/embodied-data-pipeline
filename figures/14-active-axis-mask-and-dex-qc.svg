@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="315" viewBox="0 0 760 315">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="bold">14 · 主动驱动轴掩码铁律 与 空气假捏合/堵转过压双杀 QC 门</text>
+<text x="16.0" y="305.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">被动耦合指节严禁标成 action_mask=1；QC 同时拦截「指令闭合但零触觉」和「满电流零速超 1.5 s」</text>
+<rect x="18.0" y="46.0" width="344.0" height="228.0" rx="10" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.4" stroke-dasharray="5 4" opacity="0.55"/>
+<text x="28.0" y="64.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#0d9488" text-anchor="start" font-weight="bold">入湖契约：只编码主动驱动轴（防死锁指令）</text>
+<rect x="34.0" y="78.0" width="148.0" height="56.0" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4" opacity="1"/>
+<text x="108.0" y="96.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#1f2937" text-anchor="middle" font-weight="bold">主动驱动轴 (6A / 7A)</text>
+<text x="108.0" y="110.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#4b5563" text-anchor="middle" font-weight="normal">action_mask = 1</text>
+<text x="108.0" y="123.6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#4b5563" text-anchor="middle" font-weight="normal">模型唯一预测目标</text>
+<rect x="198.0" y="78.0" width="148.0" height="56.0" rx="8" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.4" opacity="1"/>
+<text x="272.0" y="96.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#1f2937" text-anchor="middle" font-weight="bold">被动耦合节 (连杆从动)</text>
+<text x="272.0" y="110.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#4b5563" text-anchor="middle" font-weight="normal">action_mask = 0</text>
+<text x="272.0" y="123.6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#4b5563" text-anchor="middle" font-weight="normal">只进 state 校验残差</text>
+<rect x="34.0" y="154.0" width="312.0" height="102.0" rx="8" fill="#ffffff" stroke="#9ca3af" stroke-width="1.4" opacity="1"/>
+<text x="190.0" y="182.6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#1f2937" text-anchor="middle" font-weight="bold">模态与血缘分离纪律</text>
+<text x="190.0" y="196.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#4b5563" text-anchor="middle" font-weight="normal">• effort(电机电流估算力矩) ≠ tactile(指尖触觉阵列)</text>
+<text x="190.0" y="209.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#4b5563" text-anchor="middle" font-weight="normal">• 相机语义槽位补齐 palm_left / palm_right</text>
+<text x="190.0" y="222.6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#4b5563" text-anchor="middle" font-weight="normal">• 耦合残差 |q_pas - g(q_act)| &gt; ε 立即标坏标定</text>
+<text x="190.0" y="235.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#4b5563" text-anchor="middle" font-weight="normal">• 重定向版本与手型几何 SHA-256 强制入 lineage</text>
+<rect x="382.0" y="46.0" width="360.0" height="228.0" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4" stroke-dasharray="5 4" opacity="0.55"/>
+<text x="392.0" y="64.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#ea580c" text-anchor="start" font-weight="bold">灵巧专属双杀 QC 门（50 步 = 2.5 s 示例）</text>
+<line x1="430.0" y1="212.0" x2="720.0" y2="212.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="424.0" y="216.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">0.0</text>
+<line x1="430.0" y1="169.3" x2="720.0" y2="169.3" stroke="#e5e7eb" stroke-width="1"/>
+<text x="424.0" y="173.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">0.8</text>
+<line x1="430.0" y1="126.7" x2="720.0" y2="126.7" stroke="#e5e7eb" stroke-width="1"/>
+<text x="424.0" y="130.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">1.6</text>
+<line x1="430.0" y1="84.0" x2="720.0" y2="84.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="424.0" y="88.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">2.4</text>
+<line x1="430.0" y1="84.0" x2="430.0" y2="212.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="430.0" y="227.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">0</text>
+<line x1="488.0" y1="84.0" x2="488.0" y2="212.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="488.0" y="227.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">0.5</text>
+<line x1="546.0" y1="84.0" x2="546.0" y2="212.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="546.0" y="227.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">1.0</text>
+<line x1="604.0" y1="84.0" x2="604.0" y2="212.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="604.0" y="227.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">1.5</text>
+<line x1="662.0" y1="84.0" x2="662.0" y2="212.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="662.0" y="227.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">2.0</text>
+<line x1="720.0" y1="84.0" x2="720.0" y2="212.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="720.0" y="227.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">2.5</text>
+<line x1="430.0" y1="212.0" x2="720.0" y2="212.0" stroke="#1f2937" stroke-width="1.3"/>
+<line x1="430.0" y1="84.0" x2="430.0" y2="212.0" stroke="#1f2937" stroke-width="1.3"/>
+<text x="575.0" y="244.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="normal">时间 (s)</text>
+<text transform="translate(390.0,148.0) rotate(-90)" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle">电流 (A) / 触觉 (N)</text>
+<rect x="430.0" y="84.0" width="58.0" height="128.0" rx="8" fill="#fef9c3" stroke="none" stroke-width="1.4" opacity="0.65"/>
+<rect x="488.0" y="84.0" width="232.0" height="128.0" rx="8" fill="#fee2e2" stroke="none" stroke-width="1.4" opacity="0.55"/>
+<polyline points="430.0,201.3 488.0,201.3 488.0,105.3 720.0,105.3" fill="none" stroke="#dc2626" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<polyline points="430.0,212.0 488.0,212.0 488.0,148.0 720.0,148.0" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 3" opacity="1"/>
+<text x="459.0" y="97.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#ca8a04" text-anchor="middle" font-weight="bold">空气假捏
+20%</text>
+<text x="604.0" y="97.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="bold">满流堵转 2.0s &gt; 1.5s ✗</text>
+<line x1="436.0" y1="244.0" x2="458.0" y2="244.0" stroke="#dc2626" stroke-width="2.5"/>
+<text x="464.0" y="248.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10" fill="#1f2937" text-anchor="start" font-weight="normal">电机电流 (A)</text>
+<line x1="436.0" y1="258.0" x2="458.0" y2="258.0" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="5 3"/>
+<text x="464.0" y="262.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10" fill="#1f2937" text-anchor="start" font-weight="normal">指尖触觉 (N)</text>
+</svg>

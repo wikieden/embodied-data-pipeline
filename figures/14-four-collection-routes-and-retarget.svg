@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="315" viewBox="0 0 760 315">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="bold">14 · 灵巧手四条数采路线 与 对捏向量（Pinch-Vector）IK 重定向</text>
+<text x="16.0" y="305.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">异构遥操直接拷贝人手关节角会因虎口宽度差异留下 9 mm 捏空缝；对捏向量重定向自动压回 0 mm</text>
+<rect x="18.0" y="46.0" width="350.0" height="228.0" rx="10" fill="#e0ecff" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="5 4" opacity="0.55"/>
+<text x="28.0" y="64.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#2563eb" text-anchor="start" font-weight="bold">四条灵巧数采路线权衡</text>
+<rect x="34.0" y="74.0" width="318.0" height="40.0" rx="8" fill="#e0ecff" stroke="#2563eb" stroke-width="1.4" opacity="1"/>
+<text x="193.0" y="97.1" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#1f2937" text-anchor="middle" font-weight="bold">① VR/数据手套遥操 — 通用，但缺力反馈且必过重定向</text>
+<rect x="34.0" y="122.0" width="318.0" height="40.0" rx="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.4" opacity="1"/>
+<text x="193.0" y="145.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#1f2937" text-anchor="middle" font-weight="bold">② 穿戴同构外骨骼 — TwinDEX 7A2P 零重定向，自报 5.3× ⚠️</text>
+<rect x="34.0" y="170.0" width="318.0" height="40.0" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4" opacity="1"/>
+<text x="193.0" y="193.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#1f2937" text-anchor="middle" font-weight="bold">③ 人类视频 + 伪标 — EgoDex/EgoScale 20k h 打底座</text>
+<rect x="34.0" y="218.0" width="318.0" height="40.0" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4" opacity="1"/>
+<text x="193.0" y="241.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#1f2937" text-anchor="middle" font-weight="bold">④ 混合末端条件化 — Generalist 式换末端采接触物理</text>
+<rect x="386.0" y="46.0" width="356.0" height="228.0" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5 4" opacity="0.55"/>
+<text x="396.0" y="64.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#dc2626" text-anchor="start" font-weight="bold">异构重定向核心账：直接拷角度 vs 对捏向量 IK</text>
+<rect x="404.0" y="78.0" width="320.0" height="74.0" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4" opacity="1"/>
+<text x="564.0" y="105.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#1f2937" text-anchor="middle" font-weight="bold">直接拷关节角（θ = 60°）：灾难性留缝 9.0 mm！</text>
+<text x="564.0" y="119.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#4b5563" text-anchor="middle" font-weight="normal">人手 (L=60, 虎口 60 mm) 弯 60° 刚好闭合 (0.0 mm)</text>
+<text x="564.0" y="132.6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#4b5563" text-anchor="middle" font-weight="normal">机械手 (L=65, 虎口 74 mm) 弯 60° → 74 - 130·0.5 = 9.0 mm</text>
+<rect x="404.0" y="172.0" width="320.0" height="84.0" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4" opacity="1"/>
+<text x="564.0" y="198.1" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#1f2937" text-anchor="middle" font-weight="bold">对捏向量 IK 重定向：锁死拇食相对间距</text>
+<text x="564.0" y="212.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#4b5563" text-anchor="middle" font-weight="normal">min Σ w_i‖f_i(q)-s·p_i‖² + w_pinch‖(f_t-f_idx)-α(p_t-p_idx)‖²</text>
+<text x="564.0" y="225.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#4b5563" text-anchor="middle" font-weight="normal">自动解出机械手应弯 θ* = arccos(74/130) = 55.3°</text>
+<text x="564.0" y="238.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#4b5563" text-anchor="middle" font-weight="normal">指尖误差压回 0.0 mm，同时约束指间防自碰</text>
+</svg>

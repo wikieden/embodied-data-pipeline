@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="315" viewBox="0 0 760 315">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="bold">15 · 新灵巧手 L0–L3 四级适配阶梯 与 高频残差阻抗 RL 闭环</text>
+<text x="16.0" y="305.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">纯模仿学习在精细接触上常卡在 40%；叠加 100–200 Hz 限幅触觉残差或块级优势重加权可冲上 90%+</text>
+<rect x="20.0" y="54.0" width="166.0" height="74.0" rx="8" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.4" opacity="1"/>
+<text x="103.0" y="81.6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="bold">L0 免重训编排</text>
+<text x="103.0" y="96.6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#4b5563" text-anchor="middle" font-weight="normal">VLM 盯视频流</text>
+<text x="103.0" y="109.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#4b5563" text-anchor="middle" font-weight="normal">完成度+部位指点</text>
+<rect x="204.0" y="54.0" width="166.0" height="74.0" rx="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.4" opacity="1"/>
+<text x="287.0" y="81.6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="bold">L1 换头/LoRA</text>
+<text x="287.0" y="96.6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#4b5563" text-anchor="middle" font-weight="normal">50–200 条同构</text>
+<text x="287.0" y="109.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#4b5563" text-anchor="middle" font-weight="normal">10–50 GPU·h 激活</text>
+<rect x="388.0" y="54.0" width="166.0" height="74.0" rx="8" fill="#e0ecff" stroke="#2563eb" stroke-width="1.4" opacity="1"/>
+<text x="471.0" y="81.6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="bold">L2 人类视频桥接</text>
+<text x="471.0" y="96.6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#4b5563" text-anchor="middle" font-weight="normal">EgoScale 20k h</text>
+<text x="471.0" y="109.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#4b5563" text-anchor="middle" font-weight="normal">→50h+4h (+54%)</text>
+<rect x="572.0" y="54.0" width="166.0" height="74.0" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4" opacity="1"/>
+<text x="655.0" y="81.6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="bold">L3 触觉闭环 RL</text>
+<text x="655.0" y="96.6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#4b5563" text-anchor="middle" font-weight="normal">HIL-SERL / CLIFT</text>
+<text x="655.0" y="109.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#4b5563" text-anchor="middle" font-weight="normal">40% → 90%+ 破顶</text>
+<line x1="186.0" y1="91.0" x2="204.0" y2="91.0" stroke="#4b5563" stroke-width="1.6"/>
+<polygon points="204.0,91.0 196.1,95.2 196.1,86.8" fill="#4b5563" stroke="#4b5563" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="370.0" y1="91.0" x2="388.0" y2="91.0" stroke="#4b5563" stroke-width="1.6"/>
+<polygon points="388.0,91.0 380.1,95.2 380.1,86.8" fill="#4b5563" stroke="#4b5563" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="554.0" y1="91.0" x2="572.0" y2="91.0" stroke="#4b5563" stroke-width="1.6"/>
+<polygon points="572.0,91.0 564.1,95.2 564.1,86.8" fill="#4b5563" stroke="#4b5563" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="20.0" y="148.0" width="720.0" height="128.0" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4" stroke-dasharray="5 4" opacity="0.55"/>
+<text x="30.0" y="166.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#7c3aed" text-anchor="start" font-weight="bold">L3 高频触觉残差阻抗架构（Residual RL 冲破纯 BC 接触天花板）</text>
+<rect x="40.0" y="182.0" width="186.0" height="72.0" rx="8" fill="#e0ecff" stroke="#2563eb" stroke-width="1.4" opacity="1"/>
+<text x="133.0" y="208.6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="bold">基础 VLA 动作块</text>
+<text x="133.0" y="223.6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#4b5563" text-anchor="middle" font-weight="normal">20–50 Hz 名义位形 q_base</text>
+<text x="133.0" y="236.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#4b5563" text-anchor="middle" font-weight="normal">管大方向与视觉语义</text>
+<rect x="276.0" y="182.0" width="206.0" height="72.0" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4" opacity="1"/>
+<text x="379.0" y="208.6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="bold">高频触觉残差头 (Residual RL)</text>
+<text x="379.0" y="223.6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#4b5563" text-anchor="middle" font-weight="normal">100–200 Hz 吃指尖力误差</text>
+<text x="379.0" y="236.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#4b5563" text-anchor="middle" font-weight="normal">输出安全限幅 Δq ∈ [-δ_max,+δ_max]</text>
+<rect x="532.0" y="182.0" width="188.0" height="72.0" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4" opacity="1"/>
+<text x="626.0" y="208.6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="bold">合成安全目标 q_exec</text>
+<text x="626.0" y="223.6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#4b5563" text-anchor="middle" font-weight="normal">q_base + clip(Δq_res)</text>
+<text x="626.0" y="236.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#4b5563" text-anchor="middle" font-weight="normal">喂给 1 kHz 阻抗环执行</text>
+<line x1="226.0" y1="218.0" x2="532.0" y2="218.0" stroke="#4b5563" stroke-width="1.6"/>
+<polygon points="532.0,218.0 524.1,222.2 524.1,213.8" fill="#4b5563" stroke="#4b5563" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="356.0" y="175.5" width="46.0" height="14.5" rx="3" fill="#ffffff" stroke="none" stroke-width="1.4" opacity="0.9"/>
+<text x="379.0" y="185.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#4b5563" text-anchor="middle" font-weight="normal">名义轨迹</text>
+<line x1="482.0" y1="218.0" x2="532.0" y2="218.0" stroke="#4b5563" stroke-width="1.6"/>
+<polygon points="532.0,218.0 524.1,222.2 524.1,213.8" fill="#4b5563" stroke="#4b5563" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="487.2" y="203.0" width="39.6" height="15.0" rx="3" fill="#ffffff" stroke="none" stroke-width="1.4" opacity="0.9"/>
+<text x="507.0" y="213.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10" fill="#4b5563" text-anchor="middle" font-weight="normal">+ 残差</text>
+</svg>

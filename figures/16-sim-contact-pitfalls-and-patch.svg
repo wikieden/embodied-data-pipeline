@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="315" viewBox="0 0 760 315">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="bold">16 · 多指仿真四大物理失真：点接触抗扭为 0 与凸分解穿模陷阱</text>
+<text x="16.0" y="305.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">刚体点接触算不出软指腹压出的抗扭摩擦斑，反而常因穿模弹力制造出真机绝不存在的「粘手假成功」</text>
+<rect x="18.0" y="48.0" width="350.0" height="224.0" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4" stroke-dasharray="5 4" opacity="0.55"/>
+<text x="28.0" y="66.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#ea580c" text-anchor="start" font-weight="bold">点接触失真 vs 软指腹接触斑抗扭模型</text>
+<rect x="34.0" y="78.0" width="318.0" height="78.0" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4" opacity="1"/>
+<text x="193.0" y="107.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#1f2937" text-anchor="middle" font-weight="bold">理想刚体点接触（多数仿真默认）</text>
+<text x="193.0" y="121.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#4b5563" text-anchor="middle" font-weight="normal">接触半径 R_patch = 0 → 轴向抗扭力矩 τ_max = 0</text>
+<text x="193.0" y="134.6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#4b5563" text-anchor="middle" font-weight="normal">无法仅靠双指腹搓转瓶盖，或需调出虚假超高摩擦</text>
+<rect x="34.0" y="174.0" width="318.0" height="82.0" rx="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.4" opacity="1"/>
+<text x="193.0" y="199.1" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#1f2937" text-anchor="middle" font-weight="bold">真实硅胶软指腹（接触斑半径 R_patch）</text>
+<text x="193.0" y="213.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#4b5563" text-anchor="middle" font-weight="normal">τ_max = (2/3) · μ_t · R_patch · F_n</text>
+<text x="193.0" y="226.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#4b5563" text-anchor="middle" font-weight="normal">例：μ_t=0.8, R=8 mm, F_n=5 N → 抗扭 0.0213 N·m</text>
+<text x="193.0" y="239.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#4b5563" text-anchor="middle" font-weight="normal">决定手内旋拧与薄片防滑的真实物理门槛</text>
+<rect x="388.0" y="48.0" width="354.0" height="224.0" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4" stroke-dasharray="5 4" opacity="0.55"/>
+<text x="398.0" y="66.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#7c3aed" text-anchor="start" font-weight="bold">另外三大灵巧仿真失真与防骗健康度门</text>
+<rect x="404.0" y="78.0" width="322.0" height="92.0" rx="8" fill="#ffffff" stroke="#9ca3af" stroke-width="1.4" opacity="1"/>
+<text x="565.0" y="101.6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#1f2937" text-anchor="middle" font-weight="bold">三大常见失真源</text>
+<text x="565.0" y="115.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#4b5563" text-anchor="middle" font-weight="normal">1. 缺失腱绳/丝杠死区迟滞与电机热限流</text>
+<text x="565.0" y="128.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#4b5563" text-anchor="middle" font-weight="normal">2. 粗网格凸分解导致薄片穿模「粘手假抓」</text>
+<text x="565.0" y="141.6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#4b5563" text-anchor="middle" font-weight="normal">3. 光学/压阻触觉原始电压 Sim2Real 鸿沟巨大</text>
+<text x="565.0" y="154.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#4b5563" text-anchor="middle" font-weight="normal">   （应改用：二值接触掩码 + 法向力分位数分桶）</text>
+<rect x="404.0" y="184.0" width="322.0" height="72.0" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4" opacity="1"/>
+<text x="565.0" y="204.1" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#1f2937" text-anchor="middle" font-weight="bold">仿真放行三项物理健康度硬自检</text>
+<text x="565.0" y="218.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#4b5563" text-anchor="middle" font-weight="normal">• 指间/指物穿模帧占比 &lt; 0.5%</text>
+<text x="565.0" y="231.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#4b5563" text-anchor="middle" font-weight="normal">• 抬升多向摇晃测试（Shake Test）不掉</text>
+<text x="565.0" y="244.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#4b5563" text-anchor="middle" font-weight="normal">• 接触冲量尖峰异常率受控</text>
+</svg>

@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17 · 灵巧手真机评测协议：分阶段进度、力安全与百次热衰减 · 具身数据采集与管线</title>
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
+<style>:root{--bg:#fbfbfa;--fg:#1f2328;--mute:#5d6470;--line:#e3e5e8;--card:#fff;--acc:#2f6fdf;--code:#f2f3f5;--quote:#f4f6fa;--fs:16px}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#15181d;--fg:#e4e7ec;--mute:#9aa3b2;--line:#2c323b;--card:#1c2026;--acc:#7aa7ff;--code:#22272f;--quote:#1b2029}}
+:root[data-theme="light"]{--bg:#fbfbfa;--fg:#1f2328;--mute:#5d6470;--line:#e3e5e8;--card:#fff;--acc:#2f6fdf;--code:#f2f3f5;--quote:#f4f6fa}
+:root[data-theme="dark"]{--bg:#15181d;--fg:#e4e7ec;--mute:#9aa3b2;--line:#2c323b;--card:#1c2026;--acc:#7aa7ff;--code:#22272f;--quote:#1b2029}
+:root[data-theme="sepia"]{--bg:#f6efe1;--fg:#3b3127;--mute:#7a6a58;--line:#e2d6bf;--card:#fbf6ec;--acc:#a0522d;--code:#ece2cd;--quote:#efe5d2}
+:root[data-theme="green"]{--bg:#e3eddf;--fg:#22301f;--mute:#566650;--line:#c9d8c3;--card:#eef5eb;--acc:#2e7d4f;--code:#d6e4d0;--quote:#dae7d5}
+:root[data-theme="navy"]{--bg:#0f1a2b;--fg:#dde6f3;--mute:#93a4bd;--line:#23324a;--card:#15233a;--acc:#6cc4ff;--code:#1a2a44;--quote:#16243b}
+:root[data-fs="s"]{--fs:15px}
+:root[data-fs="m"]{--fs:16px}
+:root[data-fs="l"]{--fs:18px}
+:root[data-fs="xl"]{--fs:20px}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:var(--fs)/1.75 -apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif}
+a{color:var(--acc)}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header.top .in{max-width:860px;margin:0 auto;padding:10px 16px;display:flex;gap:6px 16px;align-items:center;flex-wrap:wrap;font-size:14px}
+header.top .brand{font-weight:600;color:var(--fg);text-decoration:none;margin-right:auto}
+header.top a{text-decoration:none}
+.prefs{display:inline-flex;gap:4px;align-items:center}
+.prefs button,.prefs select,#nav-toggle{font:inherit;font-size:13px;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:2px 8px;cursor:pointer}
+main{max-width:860px;margin:0 auto;padding:24px 16px 72px;overflow-wrap:anywhere}
+h1{font-size:1.75em;line-height:1.35;margin:8px 0 16px} h2{font-size:1.375em;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)} h3{font-size:1.125em;margin:28px 0 8px}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1180px;margin:0 auto}
+.layout main{margin:0;max-width:880px}
+nav.side{position:sticky;top:49px;align-self:start;max-height:calc(100vh - 49px);overflow-y:auto;padding:20px 8px 40px 16px;border-right:1px solid var(--line);font-size:14px;line-height:1.5}
+nav.side .h{font-weight:600;color:var(--mute);margin:4px 8px 8px;font-size:13px}
+nav.side a{display:block;padding:5px 8px;border-radius:6px;color:var(--fg);text-decoration:none}
+nav.side a:hover{background:var(--code)} nav.side a.cur{background:var(--quote);color:var(--acc);font-weight:600}
+nav.side a .n{color:var(--mute);margin-right:6px;font-variant-numeric:tabular-nums}
+#nav-toggle{display:none}
+@media (max-width:960px){.layout{display:block} nav.side{display:none;position:fixed;z-index:6;top:49px;left:0;bottom:0;width:min(300px,85vw);max-height:none;background:var(--bg);box-shadow:2px 0 12px rgba(0,0,0,.2)} nav.side.open{display:block} #nav-toggle{display:inline-block}}
+.run{display:flex;flex-wrap:wrap;align-items:center;gap:4px 0;margin:4px 0 12px}
+.run details{flex-basis:100%;margin:6px 0 0;font-size:.94em}
+img{max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff}
+blockquote{margin:16px 0;padding:10px 16px;background:var(--quote);border-left:3px solid var(--acc);border-radius:4px;color:var(--mute)}
+blockquote p{margin:4px 0}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.9em}
+pre{background:var(--code);padding:12px 14px;border-radius:8px;overflow-x:auto} pre code{padding:0;background:none}
+table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%;margin:12px 0;font-size:.94em}
+th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{background:var(--code)}
+details{border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin:8px 0;background:var(--card)}
+details[open]{padding-bottom:10px} summary{cursor:pointer;color:var(--acc);font-weight:500}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.btn{display:inline-block;margin:4px 8px 4px 0;padding:6px 14px;border:1px solid var(--acc);border-radius:999px;text-decoration:none;font-size:14px}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:16px 0}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;color:inherit;text-decoration:none}
+.card:hover{border-color:var(--acc)} .card img{border:0;border-bottom:1px solid var(--line);border-radius:0;aspect-ratio:16/10;object-fit:contain;width:100%}
+.card .no{color:var(--mute);font-size:13px;padding:8px 12px 0} .card .t{padding:0 12px 12px;font-weight:500;line-height:1.5}
+.lead{font-size:1.06em;color:var(--mute)}
+footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font-size:13px}
+</style>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"],["$$","$$"]],processEscapes:true,processEnvironments:true}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+</head><body>
+<header class="top"><div class="in">
+<button type="button" id="nav-toggle" aria-label="打开章节列表">☰ 章节</button><a class="brand" href="../index.html">具身数据采集与管线</a>
+<a href="../lessons/index.html">讲义目录</a>
+<a href="../animations/index.html">动画</a>
+<a href="../review.html">复习卡片</a>
+<a href="../lessons/appendix-glossary.html">缩写表</a>
+<a href="https://wikieden.github.io/ai-books/glossary.html">全局词汇</a>
+<a href="https://wikieden.github.io/ai-books/">← 全部讲义书</a>
+<span class="prefs" title="字号与主题"><button type="button" data-fs-step="-1" aria-label="字号变小">A−</button><button type="button" data-fs-step="1" aria-label="字号变大">A+</button><select id="ab-theme" aria-label="主题色"><option value="">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option><option value="sepia">米黄护眼</option><option value="green">豆沙绿护眼</option><option value="navy">夜蓝</option></select></span>
+</div></header>
+<div class="layout"><nav class="side" aria-label="章节"><div class="h">具身数据采集与管线</div><a href="index.html">讲义目录</a><a href="01-data-flywheel-and-tracks.html"><span class="n">1</span>01 · 具身数据飞轮全景与四轨架构</a><a href="02-capture-devices-and-isomorphism.html"><span class="n">2</span>02 · 采集设备构型学：手持夹爪、穿戴手套与外骨骼灵巧手</a><a href="03-teleop-takeover-and-sim-amplification.html"><span class="n">3</span>03 · 真机遥操作、接管打点与仿真增殖</a><a href="04-clock-domains-and-time-sync.html"><span class="n">4</span>04 · 多流时间基准与跨时钟域同步</a><a href="05-onboard-recorder-and-mcap-storage.html"><span class="n">5</span>05 · 机上录制端与 MCAP 采集态容器</a><a href="06-ingest-and-lerobot-v3-schema.html"><span class="n">6</span>06 · 入湖流水线（Ingest）与 LeRobotDataset v3 训练态映射</a><a href="07-cascaded-qc-and-cleaning-gates.html"><span class="n">7</span>07 · 级联质量门与清洗算法选型</a><a href="08-subtask-segmentation-and-pseudo-labels.html"><span class="n">8</span>08 · 子任务分割、事后分层标注与人类视频伪标签工厂</a><a href="09-dedup-rebalancing-and-leakage-guard.html"><span class="n">9</span>09 · 向量去重、四轴多样性再平衡与防评测泄漏</a><a href="10-industry-recipes-and-data-model-tiers.html"><span class="n">10</span>10 · 数据怎么喂模型：业界预训练配方分歧与收敛</a><a href="11-mixing-laws-scaling-fitter-and-fleet-loop.html"><span class="n">11</span>11 · 配比律、缩放拟合器与四阶段训练及真机回流</a><a href="12-eval-audit-and-ecosystem.html"><span class="n">12</span>12 · 评测协议、厂商数字审计与开源数据生态总复盘</a><a href="13-dexterous-hand-hardware-and-control.html"><span class="n">13</span>13 · 灵巧手构型、传动非线性与接触阻抗控制</a><a href="14-dexterous-data-collection-and-qc.html"><span class="n">14</span>14 · 灵巧手数据采集、对捏重定向与专属质检门</a><a href="15-dexterous-model-adaptation-and-rl.html"><span class="n">15</span>15 · 灵巧手跨本体模型适配与触觉闭环后训练</a><a href="16-dexterous-sim-eval-and-calibration.html"><span class="n">16</span>16 · 灵巧手仿真评测：接触物理失真、迟滞注入与探针校准</a><a href="17-dexterous-real-world-eval-protocol.html" class="cur"><span class="n">17</span>17 · 灵巧手真机评测协议：分阶段进度、力安全与百次热衰减</a><a href="appendix-glossary.html">附录 · 缩写与术语表</a></nav><main>
+<h1 id="17">17 · 灵巧手真机评测协议：分阶段进度、力安全与百次热衰减</h1><div class="run"><a class="btn" href="../animations/17-paired-ab-and-thermal-endurance.html">▶ 打开本章可交互动画</a><a class="btn" href="https://colab.research.google.com/github/wikieden/embodied-data-pipeline/blob/main/code/notebooks/ch17_dexterous_real_eval.ipynb" target="_blank" rel="noopener">在 Colab 运行本章代码</a><a class="btn" href="../code/notebooks/ch17_dexterous_real_eval.ipynb" download>下载 notebook</a><details><summary>本地运行</summary><pre><code>git clone https://github.com/wikieden/embodied-data-pipeline
+cd embodied-data-pipeline/code/notebooks
+pip install jupyterlab torch numpy
+jupyter lab ch17_dexterous_real_eval.ipynb</code></pre><p>也可以下载后直接用 VS Code 打开 .ipynb 运行。需要 GPU 的章节在 Colab 里选「代码执行程序 → 更改运行时类型 → GPU」。</p></details></div>
+<blockquote>
+<p><strong>本章回答</strong>：为什么在灵巧手项目里只报一个「真机成功率 80%」既掩盖真正的技术瓶颈、又可能烧坏十几万的硬件？怎样用四阶接触进度分、力安全上下界红线、同初态配对 McNemar 检验和百次连续热衰减回归，搭建一套工业级真机验收协议？</p>
+<p>讲解日期：2026-12-07 · <a href="../lessons/16-dexterous-sim-eval-and-calibration.html">← 上一章：16 灵巧手仿真评测与校准</a> · <a href="../lessons/index.html">目录</a></p>
+<p>对应原文：eval-protocol.md L1–L82、research-open-ecosystem-2026.md L110–L123、research-sensor-layouts.md L72–L75</p>
+<p>本章缩写：SR（Success Rate：任务成功率）、MCAP（Modular Container for Autonomous Platforms：分块多模态录制容器）、OOD（Out-of-Distribution：分布外）</p>
+</blockquote>
+<hr />
+<h2 id="_1">讲解</h2>
+<h3 id="1">1. 超越二值成败：四阶接触进度分与力安全上下界窗口</h3>
+<p>传统二值成功率（成功=1，失败=0）在灵巧手真机上极其迟钝且危险：
+- 模型 A 拧灯泡旋进 3 圈只差最后 <span class="arithmatex">\(30^\circ\)</span> 没点亮，模型 B 伸手直接把灯泡碰歪——二值 SR 都是 <code>0%</code>，算法团队完全不知道问题出在视觉对准还是手内搓转！
+- 模型 C 抓起纸杯完成了搬运，却把纸杯捏扁了一半、食指空心杯电机满流堵转升到 <span class="arithmatex">\(85^\circ\text{C}\)</span>——二值 SR 竟给它打了 <code>100%</code>！</p>
+<p><img alt="灵巧手真机四阶接触进度分与力安全上下界窗口" src="../figures/17-staged-progress-and-force-safety.png" /></p>
+<p>因此工业级灵巧手真机评测强制采用<strong>「四阶接触进度分 + 力安全一票否决」</strong>双轨打分（每条试验全程录原始 MCAP 并绑定机读 <code>protocol.yaml</code>）：
+1. <strong>四阶接触任务进度分（Staged Contact Rubric）</strong>：
+   - <strong><code>0.25</code> 预抓取对准（Pre-shape）</strong>：手腕到达工作包络、手指展开到匹配目标功能部位的预成型姿态；
+   - <strong><code>0.50</code> 稳定建接触（Contact Establish）</strong>：指尖触碰目标且无弹飞、无明显打滑；
+   - <strong><code>0.75</code> 手内操作推进（In-hand Manipulation）</strong>：完成旋拧、搓起、翻面或插装推进；
+   - <strong><code>1.00</code> 机械到位与安全撤手（Seating &amp; Clean Release）</strong>：确认锁紧/放到位，且松手撤离时不带出、不磕碰周边物体。
+2. <strong>力安全一票否决红线</strong>：凡出现<strong>易碎物破损/永久形变</strong>（纸杯压瘪 <span class="arithmatex">\(&gt;3\text{ mm}\)</span>、鸡蛋裂纹）或<strong>电机过流堵转超时</strong>，无论任务是否搬到位，<strong>该次试验得分强制归 <code>0.0</code></strong> 并计入 <strong>过载违例率（Overload Rate）</strong>！在 <code>ch17_dexterous_real_eval.py</code> 中，正常拧紧差撤手得 <code>0.75</code>，而捏瘪纸杯直接一票否决记 <code>0.0</code>。</p>
+<blockquote>
+<p><strong>一句话小结</strong>：四阶进度分定位算法卡在哪一毫米，力安全一票否决守住易碎品与十几万灵巧手的硬件寿命。</p>
+</blockquote>
+<hr />
+<h3 id="2-mcnemar">2. 几何×材质九宫格盲测 与 同初态配对 McNemar 检验省一半试验量</h3>
+<p>灵巧手绝不能只在「一个硬塑料方块」上测 20 次就宣称泛化，必须跑通<strong>几何 × 材质九宫格盲测矩阵</strong>：
+- <strong>三类物理对象</strong>：① 刚性规则体（积木/瓶罐）、② 薄片与细杆小件（卡片/排线/螺丝刀）、③ 柔性易碎滑腻体（纸杯/鸡蛋/垃圾袋）；
+- <strong>三档泛化梯度</strong>：① 分布内已见物体、② 同类未见新物体、③ 极端初始位姿与光照扰动。</p>
+<p>第 12 章我们算过，独立双组真机测试要检出 <span class="arithmatex">\(15\text{–}20\text{ pp}\)</span> 提升往往需要每组 80 次以上（双组共 160 次，真机跑断腿）。灵巧手真机评测的减方差神技是<strong>固定模具卡板同初态配对盲测 A/B + 精确 McNemar 检验</strong>（配对统计推导见 <a href="https://wikieden.github.io/math-and-eval-stats/lessons/04-paired-comparison.html">《数学与实验统计》第 04 章</a>）：
+- 预先在工作台放透明定位卡板，让策略 A（旧）和策略 B（新）在<strong>完全相同的 40 个初始摆位与物体组合</strong>上成对盲测（评测员不知道当前跑的是 A 还是 B）；
+- 只看两策略结果不同的<strong>不一致配对数</strong>：<span class="arithmatex">\(b\)</span> 为「B 胜 A 败」的对数，<span class="arithmatex">\(c\)</span> 为「A 胜 B 败」的对数。双侧精确 McNemar 检验 <span class="arithmatex">\(p\)</span> 值为：
+  $<span class="arithmatex">\(p = 2 \sum_{i=0}^{\min(b, c)} \binom{b+c}{i} \left(\frac{1}{2}\right)^{b+c}\)</span>$</p>
+<p><strong>手算例子（对照 <code>ch17_dexterous_real_eval.py</code>）</strong>：同初态配对跑 <span class="arithmatex">\(n = 40\)</span> 对，其中 22 对双双成功、7 对双双失败、<strong><span class="arithmatex">\(b = 10\)</span> 对新策略胜出、<span class="arithmatex">\(c = 1\)</span> 对旧策略胜出</strong>（净胜 <span class="arithmatex">\(+22.5\text{ pp}\)</span>）：
+- 按配对 McNemar 精确计算：<span class="arithmatex">\(p = 2 \times \frac{\binom{11}{0} + \binom{11}{1}}{2^{11}} = 2 \times \frac{1 + 11}{2048} = \mathbf{0.0117} &lt; 0.05\)</span>——<strong>仅用 40 对就拿到高度显著的放行结论，比独立随机抽样省下一半真机工时！</strong></p>
+<p><img alt="几何×材质九宫格配对盲测与百次连续循环热衰减回归" src="../figures/17-material-matrix-and-thermal-drift.png" /></p>
+<blockquote>
+<p><strong>一句话小结</strong>：九宫格覆盖硬/薄/软三类物理难关，固定卡板同初态配对 McNemar 检验把真机盲测工时直接砍半。</p>
+</blockquote>
+<hr />
+<h3 id="3">3. 百次连续循环热衰减与腱绳松弛回归（告别「冷机宣传片」）</h3>
+<p>灵巧手评测最容易造假、也最容易在客户现场翻车的指标，叫<strong>长时热衰减与腱绳蠕变</strong>：
+- 微型空心杯电机塞在狭小手掌里散热极差，连续抓取 30 分钟后绕组温升触发电流降额（Thermal Derating），同时腱绳轻微拉长，导致指尖闭合位置整体飘移 2–3 mm！
+- 如果团队每次只录冷机前 10 次挑最帅的 1 条发宣传视频，一上产线跑满 4 小时班次就会灾难性崩盘。</p>
+<p>工业级交付验收必须增加<strong>百次连续无休循环耐久回归</strong>：
+1. 不停机连续执行 100 次核心灵巧任务，按每 20 次切分为 5 个连续时间块（Block 1–5）；
+2. 对 5 块真机成功率做线性回归，求<strong>热衰减斜率 <span class="arithmatex">\(\beta_{\text{drift}}\)</span>（单位：百分点 / 20 次循环）</strong>，同时记录静态维持电流的爬升趋势（借鉴 Dyna 车队电流硬件退化指数）；
+3. <strong>硬门槛</strong>：<span class="arithmatex">\(\beta_{\text{drift}} \ge -3.0\text{ pp/20 次}\)</span> 且第 5 块无热保护报警才算耐久合格！</p>
+<p><strong>手算例子（对照 <code>ch17_dexterous_real_eval.py</code>）</strong>：5 块 20 次循环成功率依次为 <code>[85%, 82%, 78%, 74%, 69%]</code>（冷机 85% 看起来不错，第 5 块已掉到 69%），线性拟合斜率 <span class="arithmatex">\(\beta_{\text{drift}} = \mathbf{-4.0\text{ pp/20 次}} &lt; -3.0\)</span>，自动判定 <strong><code>endurance_pass = False</code></strong>，直接打回硬件团队改进手掌风道与腱绳自张紧机构！</p>
+<hr />
+<h4 id="17_1">全书 17 章收官全景</h4>
+<p>至此，我们完整走完了<strong>《具身数据采集与管线》</strong>五大篇章：
+- <strong>第一部分（Ch01–03）</strong>：四轨数据飞轮算账、采集设备五因子构型、真机遥操接管打点与仿真增殖；
+- <strong>第二部分（Ch04–06）</strong>：曝光中点纳秒级跨时钟同步、抗断电 MCAP 与分组存储、幂等入湖与 96 维掩码契约；
+- <strong>第三部分（Ch07–09）</strong>：永不删 raw 的 L1–L4 级联清洗漏斗、物理锚点切分与人类视频伪标签工厂、两层去重与组隔离防泄漏；
+- <strong>第四部分（Ch10–12）</strong>：五大预训练配方与早期骨化档位、<code>scaling-fitter</code> 预算方向盘与车队 OOD 回流、消融功效与许可证防火墙；
+- <strong>第五部分（Ch13–17）</strong>：灵巧手机械回差与 1 kHz 饱和阻抗控制、对捏重定向与双杀 QC 门、指尖雅可比损失与 L0–L3 触觉残差闭环、多指仿真迟滞校准，以及真机四维进度与百次热衰减验收。</p>
+<blockquote>
+<p><strong>一句话小结</strong>：跑得过冷机前 10 次只是演示，扛得住四阶进度、力安全、九宫格盲测与百次连续热衰减，才配交付产线。</p>
+</blockquote>
+<hr />
+<h3 id="4">4. 真实工程场景代码</h3>
+<pre><code class="language-python">import numpy as np
+from ch17_dexterous_real_eval import score_staged_dexterous_trial, mcnemar_exact_pvalue, thermal_degradation_audit
+
+print(&quot;四阶进度:&quot;, score_staged_dexterous_trial(True, True, True, False),
+      &quot;| 安全一票否决:&quot;, score_staged_dexterous_trial(True, True, True, True, safety_violation=True))
+print(&quot;同初态配对 McNemar (b=10, c=1) p =&quot;, mcnemar_exact_pvalue(10, 1))
+print(&quot;百次热衰减审计:&quot;, thermal_degradation_audit(
+    np.array([1.0, 1.0, 0.75, 0.50, 1.0, 0.75, 0.25, 1.0]),
+    np.array([0, 0, 0, 1, 0, 0, 0, 0], dtype=bool),
+    np.array([0.85, 0.82, 0.78, 0.74, 0.69]),
+))
+</code></pre>
+<h3 id="_2">动画演示</h3>
+<p><img alt="真机百次连续循环热衰减与耐久验收" src="../animations/17-paired-ab-and-thermal-endurance.gif" /></p>
+<p><a href="../animations/17-paired-ab-and-thermal-endurance.html">打开可交互动画：动态观察百次连续循环热衰减斜率如何揪出散热与腱绳松弛短板</a></p>
+<hr />
+<h2 id="_3">练习与作答记录</h2>
+<h3 id="1-mcnemar">练习 1（精确 McNemar 手算）</h3>
+<p>在同初态固定卡板盲测中，新旧两套灵巧策略各测 30 对：其中 16 对双双成功、6 对双双失败、7 对仅新策略成功（<span class="arithmatex">\(b=7\)</span>）、1 对仅旧策略成功（<span class="arithmatex">\(c=1\)</span>）。请用本章精确公式手算双侧 <span class="arithmatex">\(p\)</span> 值，判断是否达到 <span class="arithmatex">\(p &lt; 0.05\)</span> 显著放行标准。</p>
+<blockquote>
+<p><strong>你的作答</strong>：（待作答）</p>
+</blockquote>
+<h3 id="2">练习 2（四阶进度分排障）</h3>
+<p>策略 V1 在 40 次「单手从桌面搓起卡片并插入卡槽」盲测中，各阶段止步分布为：0 分 2 次、0.25 分 4 次、0.50 分 24 次、0.75 分 6 次、1.00 分 4 次。请计算它的二值 SR 与平均四阶进度分，并指出算法与数据团队下一周最应该优先攻克哪一个物理环节？</p>
+<blockquote>
+<p><strong>你的作答</strong>：（待作答）</p>
+</blockquote>
+<h3 id="3_1">练习 3（为什么百次循环不能中途停机冷却？）</h3>
+<p>某硬件供应商建议把 100 次耐久评测拆成「每天冷机测 20 次、连续测 5 天」。从灵巧手物理失效机理出发，指出这种拆法会掩盖哪两类致命工程缺陷？</p>
+<blockquote>
+<p><strong>你的作答</strong>：（待作答）</p>
+</blockquote>
+<hr />
+<h2 id="_4">口诀</h2>
+<blockquote>
+<p><strong>四阶进度查卡点，捏碎堵转一票清；同位配对省半量，百次热衰见真金。</strong></p>
+</blockquote>
+<p>本章复习卡片：<a href="../review.html#第五部分灵巧手与模型适配专篇ch13ch17">DP49、DP50、DP51</a></p>
+<hr />
+<h2 id="_5">附录 · 延伸阅读</h2>
+<h3 id="_6">推荐读物（★ 先读）</h3>
+<ul>
+<li>★ <strong>RoboArena</strong>（UC Berkeley / Stanford 等 7 校, <code>arXiv:2506.18123</code>）：真机分布式双盲成对比较评测协议与方差控制方法。</li>
+<li><strong>RoboChallenge Table30</strong>（Dexmal + Hugging Face, <code>arXiv:2510.17950</code>）：公开真机基准引入细粒度任务进度分（Progress Score）的实践标杆。</li>
+<li><strong>配对比较与 McNemar 检验推导</strong>：详见 <a href="https://wikieden.github.io/math-and-eval-stats/lessons/04-paired-comparison.html">《数学与实验统计》第 04 章配对比较</a>。</li>
+</ul>
+<h3 id="_7">本章用到的数学原理</h3>
+<ul>
+<li>分段有序里程碑评分、精确二项分布 McNemar 配对检验、普通最小二乘斜率退化回归。</li>
+</ul>
+<h3 id="_8">公式清单</h3>
+<ul>
+<li>双侧精确 McNemar 检验：<span class="arithmatex">\(p = 2\sum_{i=0}^{\min(b,c)}\binom{b+c}{i}\left(\frac{1}{2}\right)^{b+c}\)</span></li>
+<li>热衰减耐久验收：<span class="arithmatex">\(\beta_{\text{drift}} \ge -3.0\text{ pp / 20 cycles}\)</span></li>
+</ul>
+<h3 id="_9">代码对照：把本章的数字用代码算一遍</h3>
+<ul>
+<li>本地脚本：ch17_dexterous_real_eval.py</li>
+<li>交互 Notebook：ch17_dexterous_real_eval.ipynb</li>
+</ul>
+<pre><code class="language-text">正常拧紧差最后撤手: 0.75
+捏瘪纸杯安全归零: 0.0
+同初态配对 McNemar (b=10, c=1) p = 0.0117
+百次热衰减审计: {'mean_progress': 0.7812, 'overload_rate_pct': 12.5, 'thermal_drift_pp_per_20cycles': -4.0, 'endurance_pass': False}
+</code></pre><nav class="pager"><a href="16-dexterous-sim-eval-and-calibration.html">← 16 · 灵巧手仿真评测：接触物理失真、迟滞注入与探针校准</a><span></span></nav>
+</main></div>
+<footer>来自个人学习仓库的对话讲义，含练习作答记录。源码：<a href="https://github.com/wikieden/embodied-data-pipeline">github.com/wikieden/embodied-data-pipeline</a>。更多讲义书：<a href="https://wikieden.github.io/ai-books/">Physical AI 0-1-♾️（合集）</a><br>联系与合作：<a href="mailto:wikieden@gmail.com">wikieden@gmail.com</a>（讲义勘误与建议、课程 / 企业内训、内容合作与转载授权）· 赞助请发邮件联系</footer>
+<script>(function(){var d=document.documentElement,K=["s","m","l","xl"];
+function save(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}
+var s=document.getElementById("ab-theme");if(s){s.value=d.dataset.theme||"";s.onchange=function(){if(s.value)d.dataset.theme=s.value;else delete d.dataset.theme;save("ab-theme",s.value)}}
+document.querySelectorAll("[data-fs-step]").forEach(function(b){b.onclick=function(){var i=K.indexOf(d.dataset.fs||"m")+(+b.dataset.fsStep);i=Math.max(0,Math.min(K.length-1,i));d.dataset.fs=K[i];save("ab-fs",K[i])}});
+var nb=document.getElementById("nav-toggle"),side=document.querySelector("nav.side");if(nb&&side){nb.onclick=function(){side.classList.toggle("open")}}
+var cur=side&&side.querySelector(".cur");if(cur)cur.scrollIntoView({block:"center"});
+})();</script>
+</body></html>

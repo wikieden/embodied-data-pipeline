@@ -72,7 +72,7 @@ footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font-
 <h1 id="_1">《具身数据采集与管线》复习卡片</h1>
 <blockquote>
 <p>间隔复习规则：新卡片第 1 天复习，答对后间隔依次拉长到 3 天 → 7 天 → 14 天 → 30 天；答错或卡壳重置回 1 天。<br />
-本书卡片编号 <code>DP01</code>–<code>DP36</code>（共 36 张，每章 3 张）。</p>
+本书卡片编号 <code>DP01</code>–<code>DP51</code>（共 51 张，每章 3 张）。</p>
 </blockquote>
 <hr />
 <h2 id="ch01ch03">第一部分：四轨飞轮与采集硬件（Ch01–Ch03）</h2>
@@ -588,6 +588,220 @@ footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font-
 </details>
 <ul>
 <li>来源：<a href="lessons/12-eval-audit-and-ecosystem.html">第 12 章 · 评测协议、厂商数字审计与开源数据生态总复盘</a></li>
+<li>加入日期：2026-12-07</li>
+<li>复习记录：未复习</li>
+</ul>
+<hr />
+<h2 id="ch13ch17">第五部分：灵巧手与模型适配专篇（Ch13–Ch17）</h2>
+<h3 id="dp37">DP37 · 灵巧手传动回差放大公式与纯位置控制困境</h3>
+<p>写出电机/腱绳死区传到指尖的开环放大公式 <span class="arithmatex">\(\Delta x_{\text{tip}}\)</span>，并说明为什么纯位置控制在灵巧手上要么空气捏空、要么堵转烧电机。</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li>公式：<span class="arithmatex">\(\Delta x_{\text{tip}} \approx L \cdot G \cdot \delta_{\text{dead}}\)</span>（<span class="arithmatex">\(L\)</span> 为指长、<span class="arithmatex">\(G\)</span> 为传动放大比、<span class="arithmatex">\(\delta_{\text{dead}}\)</span> 为电机/腱绳弧度死区）。例如 <span class="arithmatex">\(L=65\text{ mm}, G=3.5, \delta=1.2^\circ\)</span> 时单指误差已达 <span class="arithmatex">\(4.76\text{ mm}\)</span>，双指叠加近 <span class="arithmatex">\(10\text{ mm}\)</span>。</li>
+<li>若按刚体几何下发刚好接触位置，抓薄片必捏空；若为吃掉回差强行向内多压，碰硬物即顶死过流堵转或压碎易碎品。</li>
+</ul>
+</details>
+<ul>
+<li>来源：<a href="lessons/13-dexterous-hand-hardware-and-control.html">第 13 章 · 灵巧手构型、传动非线性与接触阻抗控制</a></li>
+<li>加入日期：2026-12-07</li>
+<li>复习记录：未复习</li>
+</ul>
+<h3 id="dp38-force-closure-1-khz">DP38 · 多指力闭合（Force Closure）与 1 kHz 虚拟穿透阻抗环</h3>
+<p>为什么二指共线抓取拧灯泡必打滑而三指以上能稳拧？写出底层 1 kHz 饱和虚拟穿透阻抗控制律。</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li>二指共线接触（<span class="arithmatex">\(0^\circ, 180^\circ\)</span>）无法形成平面纯法向力闭合，遇到绕轴旋拧阻力矩极易打滑；三指以上非共线摩擦锥满足 <span class="arithmatex">\(G f = -w_{\text{ext}}, |f_{t,i}| \le \mu f_{n,i}\)</span> 才能锁死扭矩。</li>
+<li>饱和虚拟穿透阻抗律：<span class="arithmatex">\(F_{\text{cmd}} = \operatorname{clip}\bigl(K_p \Delta x - K_d \dot{x},\; 0,\; F_{\max}\bigr)\)</span>，允许高层把目标设在表面内侧几毫米吃掉回差，底层用刚度与上限 <span class="arithmatex">\(F_{\max}\)</span> 保护易碎物体与电机。</li>
+</ul>
+</details>
+<ul>
+<li>来源：<a href="lessons/13-dexterous-hand-hardware-and-control.html">第 13 章 · 灵巧手构型、传动非线性与接触阻抗控制</a></li>
+<li>加入日期：2026-12-07</li>
+<li>复习记录：未复习</li>
+</ul>
+<h3 id="dp39-3-g">DP39 · 掌心广角相机与 3 g 指尖触觉的作用</h3>
+<p>在灵巧手硬件已有头部和腕部相机的情况下，为什么仍要内嵌掌心广角相机与 3 g 灵敏度指尖触觉？</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li>抓取接触瞬间手背和手指会彻底挡住机器人头部相机的视线，掌心广角相机提供不可替代的手内冗余视野；</li>
+<li>3 g（约 0.03 N）级指尖触觉让底层闭环在视觉完全遮挡时依然能精准感知初接触与微滑移。</li>
+</ul>
+</details>
+<ul>
+<li>来源：<a href="lessons/13-dexterous-hand-hardware-and-control.html">第 13 章 · 灵巧手构型、传动非线性与接触阻抗控制</a></li>
+<li>加入日期：2026-12-07</li>
+<li>复习记录：未复习</li>
+</ul>
+<h3 id="dp40-pinch-vectorik">DP40 · 对捏向量（Pinch-Vector）IK 重定向</h3>
+<p>异构遥操作灵巧手时，为什么不能直接拷贝人手关节角 <span class="arithmatex">\(q^r \leftarrow q^h\)</span>？对捏向量重定向核心锁死了哪一项？</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li>人手与机械手的虎口宽度和指长不同，直接拷贝闭合角度会在机械手指尖留出 8–10 mm 大缝导致捏空薄片。</li>
+<li>对捏向量 IK 在优化目标中对拇指与四指指尖的<strong>相对向量差</strong> <span class="arithmatex">\((f_{\text{th}}^r(q) - f_{\text{idx}}^r(q)) - \alpha(p_{\text{th}}^h - p_{\text{idx}}^h)\)</span> 赋高权重，宁可牺牲绝对坐标几毫米也要保证捏合时指尖间距精准归零，同时约束指间防自碰。</li>
+</ul>
+</details>
+<ul>
+<li>来源：<a href="lessons/14-dexterous-data-collection-and-qc.html">第 14 章 · 灵巧手数据采集、对捏重定向与专属质检门</a></li>
+<li>加入日期：2026-12-07</li>
+<li>复习记录：未复习</li>
+</ul>
+<h3 id="dp41">DP41 · 灵巧手入湖契约：主动轴唯一编码与模态分离</h3>
+<p>欠驱动五指手或 7A2P 三指手入湖时，被动耦合指节为什么严禁置 <code>action_mask = 1</code>？<code>effort</code> 与 <code>tactile</code> 为什么要分列存储？</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li>被动指节由连杆/腱绳机械从动决定，若放进动作预测掩码，模型必然输出违反机械耦合关系的不可达目标，引起底层剧烈抖动；被动角只进 <code>state</code> 校验耦合残差 <span class="arithmatex">\(|q_{\text{pas}} - g(q_{\text{act}})| \le \epsilon\)</span>。</li>
+<li><code>effort</code> 是受齿轮摩擦污染的电机电流估算力矩，<code>tactile</code> 是指尖真实局部接触力阵列，两者物理噪声完全不同，必须分列为独立可空模态。</li>
+</ul>
+</details>
+<ul>
+<li>来源：<a href="lessons/14-dexterous-data-collection-and-qc.html">第 14 章 · 灵巧手数据采集、对捏重定向与专属质检门</a></li>
+<li>加入日期：2026-12-07</li>
+<li>复习记录：未复习</li>
+</ul>
+<h3 id="dp42-qc">DP42 · 灵巧专属双杀 QC 门（空气假捏合与过压堵转）</h3>
+<p>无力反馈 VR 手套遥操采出来的灵巧数据最常见哪两类毒样本？双杀 QC 门怎么定量拦截？</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li><strong>空气假捏合</strong>：动作指令要求闭合（<code>cmd_closed=True</code>），但指尖触觉读数 <span class="arithmatex">\(&lt; 0.03\text{ N}\)</span>（3 g），说明压根没捏到物体；</li>
+<li><strong>过压堵转</strong>：操作员盲攥导致电机电流持续 <span class="arithmatex">\(\ge I_{\text{stall}}\)</span> 且关节速度 <span class="arithmatex">\(\approx 0\)</span> 超过 <span class="arithmatex">\(1.5\text{ s}\)</span>，需打 <code>reject_stall_overload</code> 拦截或把过深虚拟穿透自动回中裁剪。</li>
+</ul>
+</details>
+<ul>
+<li>来源：<a href="lessons/14-dexterous-data-collection-and-qc.html">第 14 章 · 灵巧手数据采集、对捏重定向与专属质检门</a></li>
+<li>加入日期：2026-12-07</li>
+<li>复习记录：未复习</li>
+</ul>
+<h3 id="dp43-mse-22-dof">DP43 · 为什么均匀关节 MSE 训不好 22-DoF 灵巧手？</h3>
+<p>写出指尖雅可比 + 接触阶段加权损失 <span class="arithmatex">\(\mathcal{L}_{\text{dex}}\)</span>，解释它解决了均匀关节 MSE 的哪两个致命盲区。</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li>盲区一：杠杆臂 30 倍错配（肩肘偏 <span class="arithmatex">\(1^\circ\)</span> 指尖飞 10 mm，指末节偏 <span class="arithmatex">\(1^\circ\)</span> 仅动 0.35 mm，大臂梯度淹没指尖）；盲区二：接触闭合关键帧仅占全轨迹不到 10%，被空中摆臂稀释。</li>
+<li>公式：<span class="arithmatex">\(\mathcal{L}_{\text{dex}} = \frac{1}{H}\sum_t (1+\gamma c_t)\bigl(\|\hat{q}_t-q_t\|_W^2 + \lambda_{\text{tip}}\|\operatorname{FK}(\hat{q}_t)-\operatorname{FK}(q_t)\|_2^2\bigr)\)</span>，同时放大接触阶段权重和指尖空间误差。</li>
+</ul>
+</details>
+<ul>
+<li>来源：<a href="lessons/15-dexterous-model-adaptation-and-rl.html">第 15 章 · 灵巧手跨本体模型适配与触觉闭环后训练</a></li>
+<li>加入日期：2026-12-07</li>
+<li>复习记录：未复习</li>
+</ul>
+<h3 id="dp44-l0l3">DP44 · 新灵巧手 L0–L3 四级适配配方</h3>
+<p>按数据量与任务接触难度，概括 L0–L3 四级灵巧手适配方案各自的做法与适用场景。</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li><strong>L0</strong>：免重训顶层 VLM 连续视频流验收 + 部位级指点（0 条真机微调）；</li>
+<li><strong>L1</strong>：冻结 VLM，50–200 条同构轨迹换具身 MLP 头或 96D 掩码槽位微调；</li>
+<li><strong>L2</strong>：大规模人类视频预训练底座（EgoScale 20k h）+ 极少量真机（4 h）桥接中训练；</li>
+<li><strong>L3</strong>：在模仿基座上叠加 HIL-SERL 高频触觉残差 RL 或块级优势重加权（RECAP / CLIFT），冲破纯 BC 40% 接触天花板至 90%+。</li>
+</ul>
+</details>
+<ul>
+<li>来源：<a href="lessons/15-dexterous-model-adaptation-and-rl.html">第 15 章 · 灵巧手跨本体模型适配与触觉闭环后训练</a></li>
+<li>加入日期：2026-12-07</li>
+<li>复习记录：未复习</li>
+</ul>
+<h3 id="dp45-residual-rl">DP45 · 高频触觉残差阻抗策略（Residual RL）</h3>
+<p>为什么在基础 VLA 动作块上叠加 100–200 Hz 限幅触觉残差 <span class="arithmatex">\(\Delta q_{\text{res}} \in [-\delta_{\max}, +\delta_{\max}]\)</span> 比端到端直接用 RL 从零训五指手更安全高效？</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li>基础 VLA（20–50 Hz）已解决视觉语义和大方向轨迹，轻量触觉残差网络（100–200 Hz）只需学针对接触力误差的毫米级纠偏，样本效率高几个数量级；</li>
+<li>严格限幅 <span class="arithmatex">\(\operatorname{clip}(\Delta q_{\text{res}}, -\delta_{\max}, +\delta_{\max})\)</span> 保证即使探索初期输出随机动作，也不会把昂贵灵巧手拉出安全包络。</li>
+</ul>
+</details>
+<ul>
+<li>来源：<a href="lessons/15-dexterous-model-adaptation-and-rl.html">第 15 章 · 灵巧手跨本体模型适配与触觉闭环后训练</a></li>
+<li>加入日期：2026-12-07</li>
+<li>复习记录：未复习</li>
+</ul>
+<h3 id="dp46">DP46 · 灵巧手多指仿真的四大接触失真陷阱</h3>
+<p>为什么五指手在仿真里 90% 上真机常跌到 20%？列出四大接触物理失真源与软指腹抗扭公式。</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li>四大失真：① 刚体点接触漏算软指腹扭转摩擦（真实硅胶接触斑 <span class="arithmatex">\(\tau_{\max} = \frac{2}{3}\mu_t R_{\text{patch}} F_n\)</span>），且粗网格穿模产生「粘手假抓」；② 缺失腱绳/丝杠死区迟滞与热限流；③ 手内交替接触大步长发散；④ 触觉原始电压 Sim2Real 鸿沟巨大（应改用二值接触掩码 + 分位数力桶）。</li>
+</ul>
+</details>
+<ul>
+<li>来源：<a href="lessons/16-dexterous-sim-eval-and-calibration.html">第 16 章 · 灵巧手仿真评测：接触物理失真、迟滞注入与探针校准</a></li>
+<li>加入日期：2026-12-07</li>
+<li>复习记录：未复习</li>
+</ul>
+<h3 id="dp47">DP47 · 执行器迟滞辨识注入与仿真接触健康度自检</h3>
+<p>怎样把真机灵巧手的回差与滞后搬进仿真？仿真场景准入每日 CI 前必须过哪三项接触健康度自检？</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li>用真机扫频辨识死区 <span class="arithmatex">\(\delta_{\text{dead}}\)</span> 和一阶滞后 <span class="arithmatex">\(\alpha_{\text{lag}}\)</span>，插在仿真 PD 前端：<span class="arithmatex">\(u_{\text{eff}}(t) = (1-\alpha_{\text{lag}})u_{\text{eff}}(t-1) + \alpha_{\text{lag}}\operatorname{Backlash}(q_{\text{cmd}}(t), \delta_{\text{dead}})\)</span>，并随机化摩擦 <span class="arithmatex">\(\mu \in [0.35, 1.2]\)</span>。</li>
+<li>三自检：① 网格穿模帧占比 <span class="arithmatex">\(&lt; 0.5\%\)</span>；② 抬升多向摇晃测试（Shake Test）防虚抓；③ 接触冲量尖峰受控。</li>
+</ul>
+</details>
+<ul>
+<li>来源：<a href="lessons/16-dexterous-sim-eval-and-calibration.html">第 16 章 · 灵巧手仿真评测：接触物理失真、迟滞注入与探针校准</a></li>
+<li>加入日期：2026-12-07</li>
+<li>复习记录：未复习</li>
+</ul>
+<h3 id="dp48">DP48 · 灵巧仿真探针准入与职责边界</h3>
+<p>Sim-Real 排序探针的两条准入红线是什么？在灵巧手项目里仿真评测能做什么、绝不能替代什么？</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li>准入红线：4–5 个候选策略在仿真与真机盲测上的 <strong>Pearson <span class="arithmatex">\(r \ge 0.80\)</span></strong> 且 <strong><span class="arithmatex">\(\text{MMRV} \le 0.05\)</span></strong>（防止仿真把真机最差策略排成第一）。</li>
+<li>职责边界：仿真擅长千倍并发筛选运动学可达性、防自碰与粗略多指协调，但<strong>绝不能替代薄片搓起、螺纹咬合与易碎捏取的真机接触终审</strong>。</li>
+</ul>
+</details>
+<ul>
+<li>来源：<a href="lessons/16-dexterous-sim-eval-and-calibration.html">第 16 章 · 灵巧手仿真评测：接触物理失真、迟滞注入与探针校准</a></li>
+<li>加入日期：2026-12-07</li>
+<li>复习记录：未复习</li>
+</ul>
+<h3 id="dp49">DP49 · 真机四阶接触进度分与力安全一票否决</h3>
+<p>写出灵巧手真机评测的四阶接触进度分里程碑，并说明为什么要叠加「力安全一票否决」。</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li>四阶里程碑：<code>0.25</code> 预抓取手型对准 → <code>0.50</code> 稳定建接触无弹飞 → <code>0.75</code> 手内旋拧/搓转推进 → <code>1.00</code> 机械到位锁紧并安全撤手无带出。</li>
+<li>凡发生易碎品破损/永久压瘪或电机过流堵转，即使完成搬运也强制判 <strong><code>0.0</code> 分</strong>并记过载违例率，避免策略靠蛮力毁坏硬件。</li>
+</ul>
+</details>
+<ul>
+<li>来源：<a href="lessons/17-dexterous-real-world-eval-protocol.html">第 17 章 · 灵巧手真机评测协议：分阶段进度、力安全与百次热衰减</a></li>
+<li>加入日期：2026-12-07</li>
+<li>复习记录：未复习</li>
+</ul>
+<h3 id="dp50-mcnemar">DP50 · 同初态配对盲测 McNemar 检验为什么省一半真机工时？</h3>
+<p>写出同初始摆位配对盲测的双侧精确 McNemar 检验公式，并解释它为什么比独立双组抽样功效高得多。</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li>固定定位卡板让新旧策略在完全相同的初始摆位上成对盲测，抵消了「摆位本身难易波动」引入的巨大方差；只看不一致配对 <span class="arithmatex">\(b\)</span>（新胜旧败）与 <span class="arithmatex">\(c\)</span>（旧胜新败）：
+  $<span class="arithmatex">\(p = 2\sum_{i=0}^{\min(b,c)}\binom{b+c}{i}\left(\frac{1}{2}\right)^{b+c}\)</span>$</li>
+<li>例如 <span class="arithmatex">\(n=40\)</span> 对出现 <span class="arithmatex">\(b=10, c=1\)</span> 时 <span class="arithmatex">\(p = 0.0117 &lt; 0.05\)</span> 即可显著放行，比独立抽样省一半真机工时。</li>
+</ul>
+</details>
+<ul>
+<li>来源：<a href="lessons/17-dexterous-real-world-eval-protocol.html">第 17 章 · 灵巧手真机评测协议：分阶段进度、力安全与百次热衰减</a></li>
+<li>加入日期：2026-12-07</li>
+<li>复习记录：未复习</li>
+</ul>
+<h3 id="dp51">DP51 · 百次连续循环热衰减与腱绳松弛回归</h3>
+<p>为什么灵巧手验收必须连续无休跑满 100 次循环而不能拆成 5 天每天冷机跑 20 次？写出热衰减合格线。</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li>微型空心杯电机在手掌内连续运行 30 分钟以上会因温升触发电流降额，腱绳也会产生张力蠕变导致指尖零点漂移；拆成冷机短测会完全掩盖这两类产线致命退化。</li>
+<li>按每 20 次分 5 块拟合成功率斜率，要求 <strong><span class="arithmatex">\(\beta_{\text{drift}} \ge -3.0\text{ pp / 20 cycles}\)</span></strong> 且无热保护报警才算耐久合格。</li>
+</ul>
+</details>
+<ul>
+<li>来源：<a href="lessons/17-dexterous-real-world-eval-protocol.html">第 17 章 · 灵巧手真机评测协议：分阶段进度、力安全与百次热衰减</a></li>
 <li>加入日期：2026-12-07</li>
 <li>复习记录：未复习</li>
 </ul>

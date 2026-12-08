@@ -1,0 +1,41 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>15 · 灵巧手 L0–L3 适配阶梯与接触加权损失</title><link rel="stylesheet" href="anim.css"></head><body><main>
+<h1>15 · 灵巧手 L0–L3 适配阶梯与接触加权损失</h1>
+<p class="sub">《具身数据采集与管线》第 15 章 · <a href="../lessons/15-dexterous-model-adaptation-and-rl.html">回到讲义</a></p>
+<div class="row"><button id="play">▶ 播放</button><button id="step">单步</button><button id="reset">重置</button>
+<button id="l0">L0 编排</button><button id="l1">L1 换头</button><button id="l2">L2 人类桥接</button><button id="l3">L3 残差RL</button></div>
+<div class="panel"><svg id="svg" viewBox="0 0 700 265"></svg></div>
+<div class="stats">
+  <div class="stat"><div class="l">当前适配层级</div><div class="v" id="stLvl">-</div></div>
+  <div class="stat"><div class="l">拧灯泡/薄片真机 SR</div><div class="v good" id="stSr">-</div></div>
+  <div class="stat"><div class="l">数据与算力门槛</div><div class="v" id="stReq">-</div></div>
+</div>
+<p class="note">纯模仿微调（L1）能快速搞定刚体抓取，但精细旋拧与薄片操作常卡在 40%；叠加人类视频桥接（L2）与高频触觉残差 RL（L3）后，接触密集任务冲破 90%。</p>
+</main><script src="anim.js"></script><script>
+const svg=$('svg');
+const lvls=[
+  {n:'L0 免重训编排',sr:[45,15,10],req:'0 条真机 · VLM 验收',c:'#6b7280'},
+  {n:'L1 换头/LoRA',sr:[82,48,38],req:'50–200 条 · 10–50h',c:'#1d9e75'},
+  {n:'L2 人类视频桥接',sr:[90,72,62],req:'20k h 人类 + 4 h 真机',c:'#2563eb'},
+  {n:'L3 触觉残差 RL',sr:[96,91,92],req:'+1.5 h 真机闭环 RL',c:'#534ab7'},
+];
+const tasks=['刚体抓放','薄片/卡片搓起','拧灯泡/系袋口'];
+let cur=0;
+function render(k){
+  cur=k; clear(svg);
+  const L=lvls[k];
+  txt(`${L.n} — 三类灵巧接触任务真机成功率对比（叠加雅可比接触加权损失）`,{x:20,y:24,'font-weight':'600'},svg);
+  tasks.forEach((t,i)=>{
+    const y=56+i*62, v=L.sr[i];
+    txt(t,{x:24,y:y+24,'font-weight':'600'},svg);
+    el('rect',{x:164,y:y+4,width:430,height:30,rx:6,fill:'var(--bg)',stroke:'var(--line)'},svg);
+    el('rect',{x:164,y:y+4,width:v/100*430,height:30,rx:6,fill:L.c,opacity:'0.88'},svg);
+    txt(`${v}%`,{x:608,y:y+25,'font-weight':'600'},svg);
+  });
+  $('stLvl').textContent=L.n;$('stSr').textContent=L.sr[2]+'%';$('stReq').textContent=L.req;
+  [0,1,2,3].forEach(i=>$('l'+i).classList.toggle('on',i===k));
+}
+[0,1,2,3].forEach(i=>$('l'+i).onclick=()=>render(i));
+setupPlayer({reset(){render(0)},next(){if(cur>=3)return false;render(cur+1);return true}},1100);
+</script><a href="https://wikieden.github.io/ai-books/" style="position:fixed;right:12px;bottom:12px;z-index:99;padding:4px 10px;border-radius:14px;background:rgba(127,127,127,.18);color:inherit;font:13px/1.6 system-ui,sans-serif;text-decoration:none">← 全部讲义书</a>
+</body></html>

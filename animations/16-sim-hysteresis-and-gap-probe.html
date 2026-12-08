@@ -1,0 +1,43 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>16 · 灵巧仿真迟滞校准与 Sim-Real 探针</title><link rel="stylesheet" href="anim.css"></head><body><main>
+<h1>16 · 灵巧仿真迟滞校准与 Sim-Real 探针</h1>
+<p class="sub">《具身数据采集与管线》第 16 章 · <a href="../lessons/16-dexterous-sim-eval-and-calibration.html">回到讲义</a></p>
+<div class="row"><button id="play">▶ 播放</button><button id="step">单步</button><button id="reset">重置</button>
+<button id="m0">未校准刚体仿真</button><button id="m1">注入迟滞+软垫摩擦</button></div>
+<div class="panel"><svg id="svg" viewBox="0 0 700 265"></svg></div>
+<div class="stats">
+  <div class="stat"><div class="l">Pearson r (≥0.80)</div><div class="v" id="stR">-</div></div>
+  <div class="stat"><div class="l">排名违背 MMRV</div><div class="v" id="stM">-</div></div>
+  <div class="stat"><div class="l">是否准入每日 CI</div><div class="v" id="stCi">-</div></div>
+</div>
+<p class="note">未注入死区迟滞的刚体仿真在薄片/旋拧任务上虚高 25–30 pp，甚至把真机最差策略排成第一（r=-0.40）；校准执行器与摩擦后 r=0.99、MMRV=0，仿真才真正可信。</p>
+</main><script src="anim.js"></script><script>
+const svg=$('svg');
+const modes=[
+  {t:'未校准理想刚体仿真：虚高且排序严重翻转！',pts:[[88,34,'P1'],[92,52,'P2'],[85,68,'P3']],r:'-0.40',m:'0.28',ok:false,c:'#dc2626'},
+  {t:'注入死区回差 + 软指腹扭转摩擦校准后：排序完全对齐！',pts:[[38,34,'P1'],[56,52,'P2'],[71,68,'P3'],[84,80,'P4']],r:'0.99',m:'0.00',ok:true,c:'#16a34a'},
+];
+let cur=0;
+function render(k){
+  cur=k; clear(svg);
+  const M=modes[k];
+  txt(M.t,{x:20,y:24,'font-weight':'600'},svg);
+  const mx=x=>80+(x-20)/80*560, my=y=>224-(y-20)/80*175;
+  el('line',{x1:80,y1:224,x2:640,y2:224,stroke:'var(--line)'},svg);
+  el('line',{x1:80,y1:49,x2:80,y2:224,stroke:'var(--line)'},svg);
+  el('line',{x1:mx(25),y1:my(25),x2:mx(95),y2:my(95),stroke:'var(--muted)','stroke-dasharray':'5 4'},svg);
+  M.pts.forEach(([sx,sy,lbl])=>{
+    el('circle',{cx:mx(sx),cy:my(sy),r:8,fill:M.c,opacity:'0.88'},svg);
+    txt(`${lbl} (${sx}%, ${sy}%)`,{x:mx(sx)+12,y:my(sy)+4,class:'m'},svg);
+  });
+  txt('仿真成功率 (%) →',{x:360,y:252,'text-anchor':'middle',class:'m'},svg);
+  txt('真机 SR',{x:36,y:135,'text-anchor':'middle',class:'m'},svg);
+  $('stR').textContent=M.r;$('stM').textContent=M.m;
+  $('stCi').textContent=M.ok?'✓ 准入 CI':'✗ 禁止入 CI';
+  $('stCi').className='v '+(M.ok?'good':'bad');
+  [0,1].forEach(i=>$('m'+i).classList.toggle('on',i===k));
+}
+[0,1].forEach(i=>$('m'+i).onclick=()=>render(i));
+setupPlayer({reset(){render(0)},next(){if(cur>=1)return false;render(1);return true}},1400);
+</script><a href="https://wikieden.github.io/ai-books/" style="position:fixed;right:12px;bottom:12px;z-index:99;padding:4px 10px;border-radius:14px;background:rgba(127,127,127,.18);color:inherit;font:13px/1.6 system-ui,sans-serif;text-decoration:none">← 全部讲义书</a>
+</body></html>

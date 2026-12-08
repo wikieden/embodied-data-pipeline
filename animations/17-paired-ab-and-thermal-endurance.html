@@ -1,0 +1,45 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17 · 真机百次连续循环热衰减与耐久验收</title><link rel="stylesheet" href="anim.css"></head><body><main>
+<h1>17 · 真机百次连续循环热衰减与耐久验收</h1>
+<p class="sub">《具身数据采集与管线》第 17 章 · <a href="../lessons/17-dexterous-real-world-eval-protocol.html">回到讲义</a></p>
+<div class="row"><button id="play">▶ 播放</button><button id="step">单步</button><button id="reset">重置</button></div>
+<div class="panel"><svg id="svg" viewBox="0 0 700 265"></svg></div>
+<div class="stats">
+  <div class="stat"><div class="l">已测连续循环</div><div class="v" id="stCyc">-</div></div>
+  <div class="stat"><div class="l">冷机 vs 热机 SR</div><div class="v" id="stDrop">-</div></div>
+  <div class="stat"><div class="l">热衰减斜率验收</div><div class="v" id="stEnd">-</div></div>
+</div>
+<p class="note">微型空心杯电机温升与腱绳蠕变会让第 81–100 次热机成功率较冷机狂掉 16 个点（-4.0 pp/20次）。跑满 100 次连续循环才能区分「宣传片」和「产线可用」。</p>
+</main><script src="anim.js"></script><script>
+const svg=$('svg');
+const bad=[85,82,78,74,69], good=[86,85,86,84,85];
+let cur=0;
+function render(k){
+  cur=k; clear(svg);
+  txt(`百次连续抓拧循环监控（每块 20 次）：已跑 ${(k+1)*20} / 100 次`,{x:20,y:24,'font-weight':'600'},svg);
+  const mx=i=>90+i*130, my=y=>224-(y-55)/40*168;
+  el('line',{x1:80,y1:224,x2:630,y2:224,stroke:'var(--line)'},svg);
+  el('line',{x1:80,y1:52,x2:80,y2:224,stroke:'var(--line)'},svg);
+  const pB=[], pG=[];
+  for(let i=0;i<=k;i++){
+    pB.push(`${mx(i)},${my(bad[i]).toFixed(1)}`);
+    pG.push(`${mx(i)},${my(good[i]).toFixed(1)}`);
+  }
+  el('polyline',{points:pG.join(' '),fill:'none',stroke:'#16a34a','stroke-width':3,'stroke-dasharray':'6 3'},svg);
+  el('polyline',{points:pB.join(' '),fill:'none',stroke:'#dc2626','stroke-width':3},svg);
+  for(let i=0;i<=k;i++){
+    el('circle',{cx:mx(i),cy:my(bad[i]),r:5.5,fill:'#dc2626'},svg);
+    txt(bad[i]+'%',{x:mx(i),y:my(bad[i])+18,'text-anchor':'middle',class:'m'},svg);
+    el('circle',{cx:mx(i),cy:my(good[i]),r:5,fill:'#16a34a'},svg);
+    txt(good[i]+'%',{x:mx(i),y:my(good[i])-10,'text-anchor':'middle',class:'m'},svg);
+    txt(`块${i+1}`,{x:mx(i),y:246,'text-anchor':'middle',class:'m'},svg);
+  }
+  $('stCyc').textContent=`${(k+1)*20} / 100`;
+  $('stDrop').textContent=`85% → ${bad[k]}%`;
+  const fail=k>=3;
+  $('stEnd').textContent=fail?'-4.0 pp/块 ✗ 超红线':'监测中 (门槛 -3.0)';
+  $('stEnd').className='v '+(fail?'bad':'good');
+}
+setupPlayer({reset(){render(0)},next(){if(cur>=4)return false;render(cur+1);return true}},1100);
+</script><a href="https://wikieden.github.io/ai-books/" style="position:fixed;right:12px;bottom:12px;z-index:99;padding:4px 10px;border-radius:14px;background:rgba(127,127,127,.18);color:inherit;font:13px/1.6 system-ui,sans-serif;text-decoration:none">← 全部讲义书</a>
+</body></html>

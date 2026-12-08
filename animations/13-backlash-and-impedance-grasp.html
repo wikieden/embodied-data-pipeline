@@ -1,0 +1,47 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>13 · 腱绳回差与虚拟穿透阻抗抓握模拟器</title><link rel="stylesheet" href="anim.css"></head><body><main>
+<h1>13 · 腱绳回差与虚拟穿透阻抗抓握模拟器</h1>
+<p class="sub">《具身数据采集与管线》第 13 章 · <a href="../lessons/13-dexterous-hand-hardware-and-control.html">回到讲义</a></p>
+<div class="row"><button id="play">▶ 播放</button><button id="step">单步</button><button id="reset">重置</button>
+<label>虚拟穿透 Δx (mm) <input id="sPen" type="range" min="0" max="12" value="0"></label></div>
+<div class="panel"><svg id="svg" viewBox="0 0 700 265"></svg></div>
+<div class="stats">
+  <div class="stat"><div class="l">虚拟穿透深度</div><div class="v" id="stPen">0 mm</div></div>
+  <div class="stat"><div class="l">饱和阻抗输出力</div><div class="v" id="stF">0.0 N</div></div>
+  <div class="stat"><div class="l">易碎物体状态</div><div class="v" id="stObj">-</div></div>
+</div>
+<p class="note">单指回差高达 4.76 mm，纯位置控制极易捏空薄片或压碎鸡蛋；采用带 6.0 N 上限的 1 kHz 虚拟穿透阻抗控制，既补偿回差又保护硬件与易碎物体。</p>
+</main><script src="anim.js"></script><script>
+const svg=$('svg'),sPen=$('sPen');
+const seq=[0,2,4,6,8,10];let idx=0;
+function render(pen){
+  clear(svg);
+  const fRaw=0.8*pen, fClip=Math.min(6.0,fRaw);
+  txt(`虚拟穿透 Δx = ${pen} mm | 纯位置理想力 = ${fRaw.toFixed(1)} N | 饱和阻抗力 = ${fClip.toFixed(1)} N (上限 6.0 N)`,{x:16,y:24,'font-weight':'600'},svg);
+  // Draw fingers & object
+  const gap=Math.max(0, 6-pen*0.8);
+  el('rect',{x:160-gap*5,y:76,width:56,height:110,rx:12,fill:'#2563eb',opacity:'0.85'},svg);
+  el('rect',{x:316+gap*5,y:76,width:56,height:110,rx:12,fill:'#2563eb',opacity:'0.85'},svg);
+  txt('拇指',{x:188-gap*5,y:136,'text-anchor':'middle',style:'fill:#fff','font-weight':'600'},svg);
+  txt('食指',{x:344+gap*5,y:136,'text-anchor':'middle',style:'fill:#fff','font-weight':'600'},svg);
+  const status=pen<2?'欠力打滑':(pen<=7?'稳夹安全区 ✓':'饱和限幅保护 ✓');
+  const col=pen<2?'#ca8a04':'#16a34a';
+  el('ellipse',{cx:266,cy:131,rx:42,ry:52,fill:pen<2?'#fef9c3':'#dcfce7',stroke:col,'stroke-width':2.5},svg);
+  txt('易碎杯',{x:266,y:135,'text-anchor':'middle','font-weight':'600'},svg);
+
+  // Force bar on right
+  el('rect',{x:430,y:66,width:240,height:132,rx:10,fill:'var(--bg)',stroke:'var(--line)'},svg);
+  txt('接触力安全窗口 [1.5 N, 6.0 N]',{x:550,y:90,'text-anchor':'middle','font-weight':'600'},svg);
+  el('rect',{x:454,y:112,width:192,height:24,rx:5,fill:'#f3f4f6',stroke:'var(--line)'},svg);
+  el('rect',{x:454,y:112,width:Math.min(192,fClip/8*192),height:24,rx:5,fill:col,opacity:'0.88'},svg);
+  el('line',{x1:454+6/8*192,y1:104,x2:454+6/8*192,y2:144,stroke:'#dc2626','stroke-width':2,'stroke-dasharray':'3 2'},svg);
+  txt('F_max=6N',{x:454+6/8*192,y:160,'text-anchor':'middle',class:'m'},svg);
+  txt(pen>=8?'已触发力饱和：防捏碎与堵转！':'未饱和：按 F = Kp·Δx 线性增力',{x:550,y:184,'text-anchor':'middle',class:'m'},svg);
+
+  $('stPen').textContent=pen+' mm';$('stF').textContent=fClip.toFixed(1)+' N';
+  $('stObj').textContent=status;$('stObj').className='v '+(pen<2?'bad':'good');
+}
+sPen.oninput=()=>render(+sPen.value);
+setupPlayer({reset(){idx=0;sPen.value=seq[0];render(seq[0])},next(){if(idx>=seq.length-1)return false;idx++;sPen.value=seq[idx];render(seq[idx]);return true}},1100);
+</script><a href="https://wikieden.github.io/ai-books/" style="position:fixed;right:12px;bottom:12px;z-index:99;padding:4px 10px;border-radius:14px;background:rgba(127,127,127,.18);color:inherit;font:13px/1.6 system-ui,sans-serif;text-decoration:none">← 全部讲义书</a>
+</body></html>
