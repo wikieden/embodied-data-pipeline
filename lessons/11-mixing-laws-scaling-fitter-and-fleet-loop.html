@@ -101,9 +101,9 @@ jupyter lab ch11_scaling_and_fleet.ipynb</code></pre><p>也可以下载后直接
 2. 同时按「扩新场景」「扩新物体」「老场景重复录」做分轴切分消融，估计每新增一批数据的边际降损 <span class="arithmatex">\(\Delta \hat{L}_k\)</span> 与对应采集账单 <span class="arithmatex">\(\text{Cost}_k\)</span>，计算每千美元投入产出比（ROI）：
    $<span class="arithmatex">\(\text{ROI}_k = \frac{\Delta \hat{L}_k}{\text{Cost}_k} \times 1000\)</span>$</p>
 <p>手算例子（对照 <code>ch11_scaling_and_fleet.py</code>）：
-- 扩新场景：花 $4,000 预计降损 <span class="arithmatex">\(0.042 \implies \text{ROI} = \mathbf{0.0105}/\text{k\$}\)</span>；
-- 扩新物体：花 $2,500 预计降损 <span class="arithmatex">\(0.030 \implies \text{ROI} = \mathbf{0.0120}/\text{k\$}\)</span>（<strong>最高，自动生成下一周采购新物体采集工单！</strong>）；
-- 老场景重复录：花 $1,500 仅降损 <span class="arithmatex">\(0.006 \implies \text{ROI} = \mathbf{0.0040}/\text{k\$}\)</span>（立即砍单）。</p>
+- 扩新场景：花 4,000 美元预计降损 <span class="arithmatex">\(0.042 \implies \text{ROI} = \mathbf{0.0105}/\text{kUSD}\)</span>；
+- 扩新物体：花 2,500 美元预计降损 <span class="arithmatex">\(0.030 \implies \text{ROI} = \mathbf{0.0120}/\text{kUSD}\)</span>（<strong>最高，自动生成下一周采购新物体采集工单！</strong>）；
+- 老场景重复录：花 1,500 美元仅降损 <span class="arithmatex">\(0.006 \implies \text{ROI} = \mathbf{0.0040}/\text{kUSD}\)</span>（立即砍单）。</p>
 <blockquote>
 <p><strong>一句话小结</strong>：单场景死磕过阈值即归零；用 <code>scaling-fitter</code> 算分轴边际 ROI，把每一块钱都投在幂律斜率最陡的轴上。</p>
 </blockquote>
@@ -141,7 +141,7 @@ print(&quot;OOD 报警:&quot;, detect_ood_signals(chunk_jump=0.22, knn_dist=0.60
 <hr />
 <h2 id="_3">练习与作答记录</h2>
 <h3 id="1scaling-fitter">练习 1（<code>scaling-fitter</code> 派单决策）</h3>
-<p>假设下一轮预算评估中：租 5 个新家庭厨房需 $6,000，预计验证损失下降 <span class="arithmatex">\(0.054\)</span>；采购 80 件新日用百货需 $2,000，预计验证损失下降 <span class="arithmatex">\(0.022\)</span>；新增 4 名新操作员需 $3,000，预计验证损失下降 <span class="arithmatex">\(0.024\)</span>。请算三轴的每千美元 ROI，并给出优先派单顺序。</p>
+<p>假设下一轮预算评估中：租 5 个新家庭厨房需 6,000 美元，预计验证损失下降 <span class="arithmatex">\(0.054\)</span>；采购 80 件新日用百货需 2,000 美元，预计验证损失下降 <span class="arithmatex">\(0.022\)</span>；新增 4 名新操作员需 3,000 美元，预计验证损失下降 <span class="arithmatex">\(0.024\)</span>。请算三轴的每千美元 ROI，并给出优先派单顺序。</p>
 <blockquote>
 <p><strong>你的作答</strong>：（待作答）</p>
 </blockquote>

@@ -85,22 +85,22 @@ jupyter lab ch07_cascaded_qc.ipynb</code></pre><p>也可以下载后直接用 VS
 <p>医院体检绝不会一上来就给每个健康人直接做 5000 元的全身 PET-CT，而是先量体温血压（几块钱），异常再拍 X 光，最后才上 CT。具身数据清洗（Curation）一模一样：</p>
 <ul>
 <li><strong>铁律：只打 <code>quality_flags[]</code>，永不物理删除原始 raw！</strong> 同时把每道门的代码版本、阈值配置和所用 AI 模型权重的 SHA-256 写进数据血缘表（lineage）。理由很简单：今天被旧版手姿模型判失败的 2000 小时视频，半年后换新版模型可能一夜之间全部抢救回来；而且做清洗阈值消融时，只有保留 raw 才能随时回滚重算。</li>
-<li><strong>四层级联成本金字塔（L1 → L4）</strong>：按单小时算力成本从近乎 $0 到 $2.40 递增排列，前一层拦掉的坏片绝不送进下一层烧 GPU：</li>
-<li><strong>L1（CPU 传统几何与信号规则，~$0.02/h）</strong>：丢帧缺流、直方图过曝/欠曝、Laplacian 方差模糊度、首尾与中间帧级静止裁剪、关节速度/加加速度（Jerk）99.9% 离群与目标本体 IK 可达性。</li>
-<li><strong>L2（轻量视觉检测，~$0.15/h）</strong>：EgoBlur 人脸/车牌隐私脱敏、手部可见率、多设备群体马氏距离抓坏标定。</li>
-<li><strong>L3（几何与重模型，~$0.80/h）</strong>：SLAM 回环漂移检测、3D 手部关键点追踪、RAFT 光流运动一致性。</li>
-<li><strong>L4（VLM 联系图粗筛 + 细检，~$2.40/h）</strong>：把单段关键帧拼成 <span class="arithmatex">\(4\times 4\)</span> 联系图（Contact Sheet）一次喂给 VLM 判跨模态语义一致性（比如指令说「拿起水杯」但夹爪全程没合），可疑片段再抽高帧率细检，最终抽样进<strong>真机开环物理回放终极门</strong>（X Square 路线）。</li>
+<li><strong>四层级联成本金字塔（L1 → L4）</strong>：按单小时算力成本从近乎 0 美元到 2.40 美元递增排列，前一层拦掉的坏片绝不送进下一层烧 GPU：</li>
+<li><strong>L1（CPU 传统几何与信号规则，~0.02 美元/h）</strong>：丢帧缺流、直方图过曝/欠曝、Laplacian 方差模糊度、首尾与中间帧级静止裁剪、关节速度/加加速度（Jerk）99.9% 离群与目标本体 IK 可达性。</li>
+<li><strong>L2（轻量视觉检测，~0.15 美元/h）</strong>：EgoBlur 人脸/车牌隐私脱敏、手部可见率、多设备群体马氏距离抓坏标定。</li>
+<li><strong>L3（几何与重模型，~0.80 美元/h）</strong>：SLAM 回环漂移检测、3D 手部关键点追踪、RAFT 光流运动一致性。</li>
+<li><strong>L4（VLM 联系图粗筛 + 细检，~2.40 美元/h）</strong>：把单段关键帧拼成 <span class="arithmatex">\(4\times 4\)</span> 联系图（Contact Sheet）一次喂给 VLM 判跨模态语义一致性（比如指令说「拿起水杯」但夹爪全程没合），可疑片段再抽高帧率细检，最终抽样进<strong>真机开环物理回放终极门</strong>（X Square 路线）。</li>
 </ul>
 <p><img alt="四层级联质量门（L1→L4）成本漏斗" src="../figures/07-cascaded-cost-funnel.png" /></p>
 <h4 id="ch07_cascaded_qcpy">手算级联省钱账（对照 <code>ch07_cascaded_qc.py</code>）</h4>
-<p>处理 <strong>10,000 小时</strong>原始数据，若四层单价分别为 <span class="arithmatex">\((\$0.02, \$0.15, \$0.80, \$2.40)/\text{h}\)</span>，每层放行率分别为 <span class="arithmatex">\((0.65, 0.815, 0.85, 0.89)\)</span>：
-- <strong>不做级联（全量跑 L1–L4）</strong>：<span class="arithmatex">\(10000 \times (0.02 + 0.15 + 0.80 + 2.40) = \mathbf{\$33{,}700}\)</span>。
+<p>处理 <strong>10,000 小时</strong>原始数据，若四层单价分别为 <span class="arithmatex">\((0.02, 0.15, 0.80, 2.40)\text{ USD/h}\)</span>，每层放行率分别为 <span class="arithmatex">\((0.65, 0.815, 0.85, 0.89)\)</span>：
+- <strong>不做级联（全量跑 L1–L4）</strong>：<span class="arithmatex">\(10000 \times (0.02 + 0.15 + 0.80 + 2.40) = \mathbf{33{,}700\text{ USD}}\)</span>。
 - <strong>四层级联</strong>：
-  - L1 跑 10,000 h → $200，剩 6,500 h；
-  - L2 跑 6,500 h → $975，剩 5,297.5 h；
-  - L3 跑 5,297.5 h → $4,238，剩 4,502.9 h；
-  - L4 跑 4,502.9 h → $10,806.9，最终精锐 <strong>4,007.6 h</strong>；
-  - 总账单仅 <strong>$16,219.9</strong>，直接省下 <strong>51.87%</strong>（$17,480）算力费！</p>
+  - L1 跑 10,000 h → 200 美元，剩 6,500 h；
+  - L2 跑 6,500 h → 975 美元，剩 5,297.5 h；
+  - L3 跑 5,297.5 h → 4,238 美元，剩 4,502.9 h；
+  - L4 跑 4,502.9 h → 10,806.9 美元，最终精锐 <strong>4,007.6 h</strong>；
+  - 总账单仅 <strong>16,219.9 美元</strong>，直接省下 <strong>51.87%</strong>（17,480 美元）算力费！</p>
 <blockquote>
 <p><strong>一句话小结</strong>：原始资产永不物理删除，用「便宜规则前置」的四级漏斗直接砍掉一半 GPU 清洗账单。</p>
 </blockquote>
@@ -142,7 +142,7 @@ print(&quot;Jerk 毛刺拦截:&quot;, kinematic_qc_metrics(pos, dt=0.01, jerk_li
 <hr />
 <h2 id="_3">练习与作答记录</h2>
 <h3 id="1">练习 1（级联漏斗重算）</h3>
-<p>如果把 L1 的 CPU 规则进一步加强，使得 L1 放行率从 <span class="arithmatex">\(0.65\)</span> 降到 <span class="arithmatex">\(0.50\)</span>（其余三层放行率和单价不变），10,000 小时原始数据的总清洗成本会从 $16,219.9 降到多少美元？</p>
+<p>如果把 L1 的 CPU 规则进一步加强，使得 L1 放行率从 <span class="arithmatex">\(0.65\)</span> 降到 <span class="arithmatex">\(0.50\)</span>（其余三层放行率和单价不变），10,000 小时原始数据的总清洗成本会从 16,219.9 美元降到多少美元？</p>
 <blockquote>
 <p><strong>你的作答</strong>：（待作答）</p>
 </blockquote>

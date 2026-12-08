@@ -82,7 +82,7 @@ jupyter lab ch01_flywheel_ledger.ipynb</code></pre><p>也可以下载后直接�
 <hr />
 <h2 id="_1">讲解</h2>
 <h3 id="1">1. 为什么单一真机遥操作撑不起通用泛化？</h3>
-<p>先把机器人训练想成学做菜。如果只雇米其林大厨站在同一台造价数十万的机器人旁边手把手遥操作（teleoperation），每一小时动作的物理精度确实最高，但单价动辄 $150–$200/小时，而且机器人数量有限，一年也攒不出几万小时，更不可能把机器人搬进一万个陌生家庭的厨房。</p>
+<p>先把机器人训练想成学做菜。如果只雇米其林大厨站在同一台造价数十万的机器人旁边手把手遥操作（teleoperation），每一小时动作的物理精度确实最高，但单价动辄 150–200 美元/小时，而且机器人数量有限，一年也攒不出几万小时，更不可能把机器人搬进一万个陌生家庭的厨房。</p>
 <p>真正能跑通规模化的工业数据引擎，都会拆成<strong>两条腿</strong>：
 - <strong>精度腿</strong>（如 Figure 03 真机遥操作与车队回流）：提供与目标本体 100% 一致的动力学、接触力与视觉观测，把策略「锚定」在真实物理世界上。
 - <strong>规模腿</strong>（手持/穿戴同构采集器、大规模第一视角人类视频、仿真合成增殖）：把单小时成本压低 1–2 个数量级，用来覆盖海量的场景、物体与长尾技能。</p>
@@ -111,19 +111,19 @@ jupyter lab ch01_flywheel_ledger.ipynb</code></pre><p>也可以下载后直接�
 - <span class="arithmatex">\(\eta_k\)</span>：第 <span class="arithmatex">\(k\)</span> 轨相对精策划真机小时的等效折算系数（<code>robot</code> 取 <span class="arithmatex">\(1.0\)</span>）；
 - <span class="arithmatex">\(c_k\)</span>：第 <span class="arithmatex">\(k\)</span> 轨每原始小时的综合采集成本（美元）。</p>
 <h4 id="ch01_flywheel_ledgerpy">手算小数字例（与本章代码 <code>ch01_flywheel_ledger.py</code> 完全一致）</h4>
-<p>假设我们手头有 <strong>$30,000</strong> 采集预算，四轨典型工程参数如下：
-- <code>robot</code>：<span class="arithmatex">\(c=\$180/\text{h}, p=0.75, \eta=1.00\)</span>
-- <code>device</code>：<span class="arithmatex">\(c=\$35/\text{h}, p=0.65, \eta=0.55\)</span>
-- <code>human</code>：<span class="arithmatex">\(c=\$8/\text{h}, p=0.50, \eta=0.12\)</span>
-- <code>sim</code>：<span class="arithmatex">\(c=\$2.5/\text{h}, p=0.85, \eta=0.20\)</span></p>
+<p>假设我们手头有 <strong>30,000 美元</strong> 采集预算，四轨典型工程参数如下：
+- <code>robot</code>：<span class="arithmatex">\(c=180\text{ USD/h}, p=0.75, \eta=1.00\)</span>
+- <code>device</code>：<span class="arithmatex">\(c=35\text{ USD/h}, p=0.65, \eta=0.55\)</span>
+- <code>human</code>：<span class="arithmatex">\(c=8\text{ USD/h}, p=0.50, \eta=0.12\)</span>
+- <code>sim</code>：<span class="arithmatex">\(c=2.5\text{ USD/h}, p=0.85, \eta=0.20\)</span></p>
 <p>对比两种花法：
-1. <strong>全砸纯真机</strong>：可采 <span class="arithmatex">\(30000 / 180 = 166.67\text{ h}\)</span> 原始数据，过审 <span class="arithmatex">\(166.67 \times 0.75 = 125.0\text{ h}\)</span>，等效小时 <span class="arithmatex">\(H_{\text{eff}} = 125.0\text{ h}\)</span>，单价 <strong>$240.0/等效小时</strong>。
-2. <strong>四轨协同</strong>（<code>robot</code> 50 h + <code>device</code> 260 h + <code>human</code> 1000 h + <code>sim</code> 1560 h，总花费恰好 <span class="arithmatex">\(9000 + 9100 + 8000 + 3900 = \$30,000\)</span>）：
+1. <strong>全砸纯真机</strong>：可采 <span class="arithmatex">\(30000 / 180 = 166.67\text{ h}\)</span> 原始数据，过审 <span class="arithmatex">\(166.67 \times 0.75 = 125.0\text{ h}\)</span>，等效小时 <span class="arithmatex">\(H_{\text{eff}} = 125.0\text{ h}\)</span>，单价 <strong>240.0 美元/等效小时</strong>。
+2. <strong>四轨协同</strong>（<code>robot</code> 50 h + <code>device</code> 260 h + <code>human</code> 1000 h + <code>sim</code> 1560 h，总花费恰好 <span class="arithmatex">\(9000 + 9100 + 8000 + 3900 = 30{,}000\text{ USD}\)</span>）：
    - <code>robot</code>：<span class="arithmatex">\(50 \times 0.75 \times 1.00 = 37.50\text{ h}\)</span>
    - <code>device</code>：<span class="arithmatex">\(260 \times 0.65 \times 0.55 = 92.95\text{ h}\)</span>
    - <code>human</code>：<span class="arithmatex">\(1000 \times 0.50 \times 0.12 = 60.00\text{ h}\)</span>
    - <code>sim</code>：<span class="arithmatex">\(1560 \times 0.85 \times 0.20 = 265.20\text{ h}\)</span>
-   - 合计等效小时 <span class="arithmatex">\(H_{\text{eff}} = \mathbf{455.65\text{ h}}\)</span>（是纯真机的 <strong>3.65 倍</strong>！），单位成本降到 <strong>$65.84/等效小时</strong>。</p>
+   - 合计等效小时 <span class="arithmatex">\(H_{\text{eff}} = \mathbf{455.65\text{ h}}\)</span>（是纯真机的 <strong>3.65 倍</strong>！），单位成本降到 <strong>65.84 美元/等效小时</strong>。</p>
 <blockquote>
 <p><strong>一句话小结</strong>：同样 3 万美元，四轨协同不仅把等效训练小时抬高 3.6 倍，还同时拿到了海量真实家庭/工厂场景覆盖。</p>
 </blockquote>
