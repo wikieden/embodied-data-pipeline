@@ -1,0 +1,55 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>03 · MimicGen 物体相对增殖与驻留稀释</title><link rel="stylesheet" href="anim.css"></head><body><main>
+<h1>03 · MimicGen 物体相对增殖与驻留稀释</h1>
+<p class="sub">《具身数据采集与管线》第 03 章 · <a href="../lessons/03-teleop-takeover-and-sim-amplification.html">回到讲义</a></p>
+<div class="row"><button id="play">▶ 播放</button><button id="step">单步</button><button id="reset">重置</button>
+<label>新物体偏角 <input id="sAng" type="range" min="0" max="120" value="0"></label></div>
+<div class="panel"><svg id="svg" viewBox="0 0 700 270"></svg></div>
+<div class="stats">
+  <div class="stat"><div class="l">新物体旋转角</div><div class="v" id="stAng">0°</div></div>
+  <div class="stat"><div class="l">增殖轨迹保真度</div><div class="v good">刚体精确</div></div>
+  <div class="stat"><div class="l">去驻留动作信号保留</div><div class="v" id="stSig">100%</div></div>
+</div>
+<p class="note">左：固定物体相对轨迹 T_new = T_obj,new · T_obj,demo⁻¹ · T_ee,demo，一条种子演示自动适配任意新位姿。右：遥操犹豫停顿会把动作块平均速度稀释到 42%。</p>
+</main><script src="anim.js"></script><script>
+const svg=$('svg'),sAng=$('sAng');
+const steps=[0,25,50,75,90,115];let idx=0;
+function render(deg){
+  clear(svg);
+  const rad=deg*Math.PI/180;
+  el('rect',{x:16,y:16,width:330,height:236,rx:10,fill:'var(--bg)',stroke:'var(--line)'},svg);
+  txt('DexMimicGen 物体相对轨迹增殖',{x:30,y:38,'font-weight':'600'},svg);
+  const ox=195+35*Math.cos(rad), oy=145+25*Math.sin(rad);
+  // Demo ref
+  el('circle',{cx:130,cy:120,r:10,fill:'none',stroke:'var(--muted)','stroke-dasharray':'3 2'},svg);
+  txt('旧物体',{x:130,y:102,'text-anchor':'middle',class:'m'},svg);
+  // New obj + transformed trajectory
+  const pts=[];
+  for(let t=0;t<=1;t+=0.1){
+    const lx=-95*(1-t), ly=28*Math.sin(t*Math.PI);
+    const rx=ox+lx*Math.cos(rad)-ly*Math.sin(rad);
+    const ry=oy+lx*Math.sin(rad)+ly*Math.cos(rad);
+    pts.push(`${rx.toFixed(1)},${ry.toFixed(1)}`);
+  }
+  el('polyline',{points:pts.join(' '),fill:'none',stroke:'#534ab7','stroke-width':3},svg);
+  el('circle',{cx:ox,cy:oy,r:12,fill:'#1d9e75'},svg);
+  txt('新物体',{x:ox,y:oy-16,'text-anchor':'middle','font-weight':'600'},svg);
+
+  // Right: dwell dilution
+  el('rect',{x:362,y:16,width:322,height:236,rx:10,fill:'var(--bg)',stroke:'var(--line)'},svg);
+  txt('静止驻留段对 Action Chunk 梯度的稀释',{x:376,y:38,'font-weight':'600'},svg);
+  const dwellPct=Math.round(deg/120*65);
+  const retain=Math.round(100-dwellPct*0.9);
+  for(let i=0;i<10;i++){
+    const isDwell=i>=2 && i<2+Math.round(dwellPct/10);
+    const h=isDwell?10:95;
+    el('rect',{x:388+i*27,y:210-h,width:20,height:h,rx:3,fill:isDwell?'#d85a30':'#2563eb',opacity:'0.85'},svg);
+  }
+  txt(`驻留占比 ${dwellPct}% → 有效移动信号剩 ${retain}%`,{x:388,y:234,class:'m'},svg);
+  $('stAng').textContent=deg+'°';
+  $('stSig').textContent=retain+'%';
+}
+sAng.oninput=()=>render(+sAng.value);
+setupPlayer({reset(){idx=0;sAng.value=steps[0];render(steps[0])},next(){if(idx>=steps.length-1)return false;idx++;sAng.value=steps[idx];render(steps[idx]);return true}},1100);
+</script><a href="https://wikieden.github.io/ai-books/" style="position:fixed;right:12px;bottom:12px;z-index:99;padding:4px 10px;border-radius:14px;background:rgba(127,127,127,.18);color:inherit;font:13px/1.6 system-ui,sans-serif;text-decoration:none">← 全部讲义书</a>
+</body></html>

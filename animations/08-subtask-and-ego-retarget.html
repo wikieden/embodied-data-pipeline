@@ -1,0 +1,51 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>08 · 子任务两把尺子与头戴相机自运动解耦</title><link rel="stylesheet" href="anim.css"></head><body><main>
+<h1>08 · 子任务两把尺子与头戴相机自运动解耦</h1>
+<p class="sub">《具身数据采集与管线》第 08 章 · <a href="../lessons/08-subtask-segmentation-and-pseudo-labels.html">回到讲义</a></p>
+<div class="row"><button id="play">▶ 播放</button><button id="step">单步</button><button id="reset">重置</button></div>
+<div class="panel"><svg id="svg" viewBox="0 0 700 270"></svg></div>
+<div class="stats">
+  <div class="stat"><div class="l">Boundary F1</div><div class="v" id="stBF1">-</div></div>
+  <div class="stat"><div class="l">Segment F1@0.75</div><div class="v" id="stSF1">-</div></div>
+  <div class="stat"><div class="l">VIO 自运动解耦</div><div class="v good" id="stVio">-</div></div>
+</div>
+<p class="note">上半屏对比漏切中点时的 Boundary F1（88.9% 虚高）与 Segment F1@0.75（57.1% 精准报警）；下半屏展示乘以 VIO 相机位姿后，晃动的像素手腕轨迹恢复为平滑世界轨迹。</p>
+</main><script src="anim.js"></script><script>
+const svg=$('svg');
+const modes=[
+  {t:'状态 1：漏切中点（欠分割）+ 未解耦相机晃动',bf1:'88.9%',sf1:'57.1% ✗',vio:'未解耦（抖动大）',cutOk:false,decouple:false},
+  {t:'状态 2：加入夹爪跳变物理锚点 → 补齐切点',bf1:'100%',sf1:'100% ✓',vio:'未解耦（抖动大）',cutOk:true,decouple:false},
+  {t:'状态 3：乘 VIO 相机位姿 T_W←C · T_C←H 解耦',bf1:'100%',sf1:'100% ✓',vio:'已解耦（平稳）',cutOk:true,decouple:true},
+];
+let cur=0;
+function render(k){
+  cur=k; clear(svg);
+  const m=modes[k];
+  txt(m.t,{x:16,y:24,'font-weight':'600'},svg);
+  const gt=[[90,230,'1.抓杯'],[230,390,'2.倒水'],[390,550,'3.放回'],[550,670,'4.撤手']];
+  txt('真值',{x:24,y:66,'font-weight':'600'},svg);
+  gt.forEach(([a,b,l])=>{el('rect',{x:a,y:44,width:b-a-3,height:32,rx:6,fill:'#e0ecff',stroke:'#2563eb'},svg);txt(l,{x:(a+b)/2,y:64,'text-anchor':'middle'},svg)});
+  txt('预测',{x:24,y:112,'font-weight':'600'},svg);
+  const pr=m.cutOk?gt:[[90,230,'1.抓杯 ✓'],[230,550,'2.倒水+放回（漏切 IoU=0.50 ✗）'],[550,670,'3.撤手 ✓']];
+  pr.forEach(([a,b,l],i)=>{
+    const bad=!m.cutOk && i===1;
+    el('rect',{x:a,y:90,width:b-a-3,height:32,rx:6,fill:bad?'#fee2e2':'#dcfce7',stroke:bad?'#dc2626':'#16a34a'},svg);
+    txt(l,{x:(a+b)/2,y:110,'text-anchor':'middle'},svg);
+  });
+  txt('头戴视频手腕轨迹：',{x:24,y:164,'font-weight':'600'},svg);
+  const rawPts=[], cleanPts=[];
+  for(let i=0;i<=50;i++){
+    const x=40+i*12.5;
+    const base=210-32*Math.sin(i/50*Math.PI);
+    const jitter=18*Math.sin(i*1.3);
+    rawPts.push(`${x.toFixed(1)},${(base+jitter).toFixed(1)}`);
+    cleanPts.push(`${x.toFixed(1)},${base.toFixed(1)}`);
+  }
+  el('polyline',{points:rawPts.join(' '),fill:'none',stroke:'#d85a30','stroke-width':2,'stroke-dasharray':'4 3',opacity:m.decouple?'0.35':'0.95'},svg);
+  if(m.decouple) el('polyline',{points:cleanPts.join(' '),fill:'none',stroke:'#1d9e75','stroke-width':3},svg);
+  txt(m.decouple?'绿实线：T_W←H = T_W←C · T_C←H（消除头部晃动）':'橙虚线：相机系原始轨迹（混入头部剧烈晃动）',{x:40,y:252,class:'m'},svg);
+  $('stBF1').textContent=m.bf1;$('stSF1').textContent=m.sf1;$('stVio').textContent=m.vio;
+}
+setupPlayer({reset(){render(0)},next(){if(cur>=2)return false;render(cur+1);return true}},1200);
+</script><a href="https://wikieden.github.io/ai-books/" style="position:fixed;right:12px;bottom:12px;z-index:99;padding:4px 10px;border-radius:14px;background:rgba(127,127,127,.18);color:inherit;font:13px/1.6 system-ui,sans-serif;text-decoration:none">← 全部讲义书</a>
+</body></html>

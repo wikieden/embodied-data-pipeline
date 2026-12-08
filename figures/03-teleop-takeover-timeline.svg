@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 0 760 300">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="bold">03 · 混合 Episode 时间轴：自主运行、OOD 报警与人工接管窗口</text>
+<text x="16.0" y="290.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">接管打点延迟 ≤ 10 ms（1 个控制周期），接管前后 ±5 s 是 DAgger / RECAP 价值密度最高的纠错样本</text>
+<line x1="52.0" y1="126.0" x2="710.0" y2="126.0" stroke="#1f2937" stroke-width="2"/>
+<rect x="52.0" y="92.0" width="208.0" height="68.0" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5" opacity="1"/>
+<text x="156.0" y="130.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#1f2937" text-anchor="middle" font-weight="bold">自主运行段（策略正常）</text>
+<rect x="260.0" y="92.0" width="90.0" height="68.0" rx="6" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5" opacity="1"/>
+<text x="305.0" y="120.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#1f2937" text-anchor="middle" font-weight="bold">接管前 -5s</text>
+<text x="305.0" y="134.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#1f2937" text-anchor="middle" font-weight="bold">（偏移苗头）</text>
+<rect x="350.0" y="92.0" width="160.0" height="68.0" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5" opacity="1"/>
+<text x="430.0" y="130.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#1f2937" text-anchor="middle" font-weight="bold">人工接管段（黄金纠错动作）</text>
+<rect x="510.0" y="92.0" width="90.0" height="68.0" rx="6" fill="#e0ecff" stroke="#2563eb" stroke-width="1.5" opacity="1"/>
+<text x="555.0" y="120.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#1f2937" text-anchor="middle" font-weight="bold">交还后 +5s</text>
+<text x="555.0" y="134.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#1f2937" text-anchor="middle" font-weight="bold">（稳态验证）</text>
+<rect x="600.0" y="92.0" width="110.0" height="68.0" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5" opacity="1"/>
+<text x="655.0" y="130.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#1f2937" text-anchor="middle" font-weight="bold">继续自主</text>
+<line x1="350.0" y1="56.0" x2="350.0" y2="88.0" stroke="#dc2626" stroke-width="2"/>
+<polygon points="350.0,88.0 345.8,80.1 354.2,80.1" fill="#dc2626" stroke="#dc2626" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="234.4" y="42.0" width="231.3" height="16.0" rx="3" fill="#ffffff" stroke="none" stroke-width="1.4" opacity="0.9"/>
+<text x="350.0" y="53.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#dc2626" text-anchor="middle" font-weight="normal">/event/intervention: takeover_start</text>
+<line x1="510.0" y1="56.0" x2="510.0" y2="88.0" stroke="#2563eb" stroke-width="2"/>
+<polygon points="510.0,88.0 505.8,80.1 514.2,80.1" fill="#2563eb" stroke="#2563eb" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="467.7" y="42.0" width="84.6" height="16.0" rx="3" fill="#ffffff" stroke="none" stroke-width="1.4" opacity="0.9"/>
+<text x="510.0" y="53.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#2563eb" text-anchor="middle" font-weight="normal">takeover_end</text>
+<rect x="52.0" y="194.0" width="200.0" height="66.0" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4" opacity="1"/>
+<text x="152.0" y="217.1" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="bold">回流价值优先级 1</text>
+<text x="152.0" y="232.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10" fill="#4b5563" text-anchor="middle" font-weight="normal">奖励分类器正/负样本</text>
+<text x="152.0" y="246.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10" fill="#4b5563" text-anchor="middle" font-weight="normal">（OOD + 失败轨迹）</text>
+<rect x="280.0" y="194.0" width="200.0" height="66.0" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4" opacity="1"/>
+<text x="380.0" y="217.1" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="bold">回流价值优先级 2</text>
+<text x="380.0" y="232.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10" fill="#4b5563" text-anchor="middle" font-weight="normal">接管纠错段（±5 s 窗口）</text>
+<text x="380.0" y="246.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10" fill="#4b5563" text-anchor="middle" font-weight="normal">直接喂 DAgger / RECAP</text>
+<rect x="508.0" y="194.0" width="202.0" height="66.0" rx="8" fill="#e0ecff" stroke="#2563eb" stroke-width="1.4" opacity="1"/>
+<text x="609.0" y="217.1" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="bold">回流价值优先级 3</text>
+<text x="609.0" y="232.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10" fill="#4b5563" text-anchor="middle" font-weight="normal">成功自主段抽样 20%</text>
+<text x="609.0" y="246.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10" fill="#4b5563" text-anchor="middle" font-weight="normal">防分布偏移，失败不进 SFT</text>
+</svg>

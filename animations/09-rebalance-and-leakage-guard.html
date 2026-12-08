@@ -1,0 +1,46 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>09 · 幂采样重平衡与有效簇数 N_eff</title><link rel="stylesheet" href="anim.css"></head><body><main>
+<h1>09 · 幂采样重平衡与有效簇数 N_eff</h1>
+<p class="sub">《具身数据采集与管线》第 09 章 · <a href="../lessons/09-dedup-rebalancing-and-leakage-guard.html">回到讲义</a></p>
+<div class="row"><button id="play">▶ 播放</button><button id="step">单步</button><button id="reset">重置</button>
+<label>温度指数 p <input id="sP" type="range" min="0" max="100" value="100"></label></div>
+<div class="panel"><svg id="svg" viewBox="0 0 700 265"></svg></div>
+<div class="stats">
+  <div class="stat"><div class="l">幂采样指数 p</div><div class="v" id="stP">1.00</div></div>
+  <div class="stat"><div class="l">头部簇占比</div><div class="v" id="stTop">60.0%</div></div>
+  <div class="stat"><div class="l">有效簇数 N_eff</div><div class="v good" id="stNeff">3.08</div></div>
+</div>
+<p class="note">把幂指数 p 从 1.0（自然长尾）调到 0.5（RDT / Wall-OSS）或 0.43（π0）并加单簇上限 35%，长尾任务获得 3 倍曝光，有效簇数从 3.08 升到 4.49。</p>
+</main><script src="anim.js"></script><script>
+const svg=$('svg'),sP=$('sP');
+const counts=[600,220,100,50,30], names=['抓杯(600)','擦桌(220)','折衣(100)','拉链(50)','倒油(30)'];
+const presets=[100,75,50,43,25,0];let idx=0;
+function render(pInt){
+  clear(svg);
+  const p=pInt/100;
+  let w=counts.map(c=>Math.pow(c,p));
+  let s=w.reduce((a,b)=>a+b,0); w=w.map(x=>x/s);
+  const cap=p<0.9?0.35:1.0;
+  for(let it=0;it<15;it++){
+    let ex=0, underSum=0;
+    w.forEach((x,i)=>{if(x>cap){ex+=x-cap;w[i]=cap}else underSum+=x});
+    if(ex<1e-6)break;
+    w=w.map(x=>x<cap?x+ex*(x/underSum):x);
+  }
+  const H=-w.reduce((a,x)=>a+x*Math.log(Math.max(x,1e-9)),0);
+  const neff=Math.exp(H);
+  txt(`四轴任务簇采样权重（p = ${p.toFixed(2)}，${cap<1?'单簇上限 35%':'无上限'}）`,{x:20,y:24,'font-weight':'600'},svg);
+  w.forEach((val,i)=>{
+    const x=46+i*126, h=val*260;
+    el('rect',{x,y:215-h,width:84,height:h,rx:6,fill:i===0?'#d85a30':'#2563eb',opacity:'0.85'},svg);
+    txt((val*100).toFixed(1)+'%',{x:x+42,y:208-h,'text-anchor':'middle','font-weight':'600'},svg);
+    txt(names[i],{x:x+42,y:236,'text-anchor':'middle',class:'m'},svg);
+  });
+  $('stP').textContent=p.toFixed(2);
+  $('stTop').textContent=(w[0]*100).toFixed(1)+'%';
+  $('stNeff').textContent=neff.toFixed(2)+' / 5';
+}
+sP.oninput=()=>render(+sP.value);
+setupPlayer({reset(){idx=0;sP.value=presets[0];render(presets[0])},next(){if(idx>=presets.length-1)return false;idx++;sP.value=presets[idx];render(presets[idx]);return true}},1100);
+</script><a href="https://wikieden.github.io/ai-books/" style="position:fixed;right:12px;bottom:12px;z-index:99;padding:4px 10px;border-radius:14px;background:rgba(127,127,127,.18);color:inherit;font:13px/1.6 system-ui,sans-serif;text-decoration:none">← 全部讲义书</a>
+</body></html>

@@ -1,0 +1,54 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>02 · 采集设备五因子雷达探索器</title><link rel="stylesheet" href="anim.css"></head><body><main>
+<h1>02 · 采集设备五因子雷达探索器</h1>
+<p class="sub">《具身数据采集与管线》第 02 章 · <a href="../lessons/02-capture-devices-and-isomorphism.html">回到讲义</a></p>
+<div class="row"><button id="play">▶ 播放</button><button id="step">单步</button><button id="reset">重置</button>
+<button id="b0">UMI</button><button id="b1">Sunday 手套</button><button id="b2">TwinDEX</button><button id="b3">Aria Gen 2</button></div>
+<div class="panel"><svg id="svg" viewBox="0 0 700 285"></svg></div>
+<div class="stats">
+  <div class="stat"><div class="l">当前设备</div><div class="v" id="stDev">-</div></div>
+  <div class="stat"><div class="l">核心强项</div><div class="v" id="stPro">-</div></div>
+  <div class="stat"><div class="l">最大妥协</div><div class="v" id="stCon">-</div></div>
+</div>
+<p class="note">五因子不可能三角：没有全 5 分设备。UMI 强在本体不入画与低成本，TwinDEX 强在三指 7A2P 逐指真值，Aria Gen 2 强在自然度与规模。</p>
+</main><script src="anim.js"></script><script>
+const svg=$('svg');
+const labels=['F1 运动学同构','F2 本体不入画','F3 接触/力真值','F4 自然度成本','F5 灵巧 DoF'];
+const devs=[
+  {n:'UMI 手持夹爪',c:'#1d9e75',v:[4.5,5.0,3.5,3.5,1.5],pro:'零人手入画',con:'仅 1-DoF 夹爪'},
+  {n:'Sunday 孪生手套',c:'#2563eb',v:[4.0,2.5,3.0,4.0,2.0],pro:'双视角+轻便',con:'需 Skill Transform'},
+  {n:'TwinDEX 外骨骼',c:'#534ab7',v:[4.8,4.2,4.2,3.0,4.5],pro:'7A2P 逐指真值',con:'硬件穿戴门槛'},
+  {n:'Aria Gen 2 眼镜',c:'#d85a30',v:[1.5,1.5,1.0,5.0,5.0],pro:'百万小时规模',con:'无接触力真值'},
+];
+let cur=0;
+function render(k){
+  cur=k; clear(svg);
+  const d=devs[k], cx=210, cy=150, R=95;
+  for(let r=1;r<=5;r++){
+    const pts=[];
+    for(let i=0;i<5;i++){const a=-Math.PI/2+i*2*Math.PI/5;pts.push(`${cx+R*r/5*Math.cos(a)},${cy+R*r/5*Math.sin(a)}`)}
+    el('polygon',{points:pts.join(' '),fill:'none',stroke:'var(--line)','stroke-width':1},svg);
+  }
+  const poly=[];
+  for(let i=0;i<5;i++){
+    const a=-Math.PI/2+i*2*Math.PI/5;
+    el('line',{x1:cx,y1:cy,x2:cx+R*Math.cos(a),y2:cy+R*Math.sin(a),stroke:'var(--line)'},svg);
+    txt(labels[i],{x:cx+(R+24)*Math.cos(a),y:cy+(R+18)*Math.sin(a)+4,'text-anchor':'middle',class:'m'},svg);
+    poly.push(`${cx+R*(d.v[i]/5)*Math.cos(a)},${cy+R*(d.v[i]/5)*Math.sin(a)}`);
+  }
+  el('polygon',{points:poly.join(' '),fill:d.c,'fill-opacity':'0.28',stroke:d.c,'stroke-width':2.5},svg);
+  txt(d.n,{x:400,y:44,'font-weight':'600','font-size':'16'},svg);
+  d.v.forEach((val,i)=>{
+    const y=70+i*38;
+    txt(labels[i],{x:400,y:y+16,class:'m'},svg);
+    el('rect',{x:500,y:y+2,width:150,height:20,rx:5,fill:'var(--bg)',stroke:'var(--line)'},svg);
+    el('rect',{x:500,y:y+2,width:val/5*150,height:20,rx:5,fill:d.c,opacity:'0.85'},svg);
+    txt(val.toFixed(1),{x:660,y:y+16,'font-weight':'600'},svg);
+  });
+  $('stDev').textContent=d.n;$('stPro').textContent=d.pro;$('stCon').textContent=d.con;
+  [0,1,2,3].forEach(i=>$('b'+i).classList.toggle('on',i===k));
+}
+[0,1,2,3].forEach(i=>$('b'+i).onclick=()=>render(i));
+setupPlayer({reset(){render(0)},next(){if(cur>=3)return false;render(cur+1);return true}},1100);
+</script><a href="https://wikieden.github.io/ai-books/" style="position:fixed;right:12px;bottom:12px;z-index:99;padding:4px 10px;border-radius:14px;background:rgba(127,127,127,.18);color:inherit;font:13px/1.6 system-ui,sans-serif;text-decoration:none">← 全部讲义书</a>
+</body></html>

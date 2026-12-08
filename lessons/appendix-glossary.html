@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>附录 · 缩写与术语表 · 具身数据采集与管线</title>
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
+<style>:root{--bg:#fbfbfa;--fg:#1f2328;--mute:#5d6470;--line:#e3e5e8;--card:#fff;--acc:#2f6fdf;--code:#f2f3f5;--quote:#f4f6fa;--fs:16px}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#15181d;--fg:#e4e7ec;--mute:#9aa3b2;--line:#2c323b;--card:#1c2026;--acc:#7aa7ff;--code:#22272f;--quote:#1b2029}}
+:root[data-theme="light"]{--bg:#fbfbfa;--fg:#1f2328;--mute:#5d6470;--line:#e3e5e8;--card:#fff;--acc:#2f6fdf;--code:#f2f3f5;--quote:#f4f6fa}
+:root[data-theme="dark"]{--bg:#15181d;--fg:#e4e7ec;--mute:#9aa3b2;--line:#2c323b;--card:#1c2026;--acc:#7aa7ff;--code:#22272f;--quote:#1b2029}
+:root[data-theme="sepia"]{--bg:#f6efe1;--fg:#3b3127;--mute:#7a6a58;--line:#e2d6bf;--card:#fbf6ec;--acc:#a0522d;--code:#ece2cd;--quote:#efe5d2}
+:root[data-theme="green"]{--bg:#e3eddf;--fg:#22301f;--mute:#566650;--line:#c9d8c3;--card:#eef5eb;--acc:#2e7d4f;--code:#d6e4d0;--quote:#dae7d5}
+:root[data-theme="navy"]{--bg:#0f1a2b;--fg:#dde6f3;--mute:#93a4bd;--line:#23324a;--card:#15233a;--acc:#6cc4ff;--code:#1a2a44;--quote:#16243b}
+:root[data-fs="s"]{--fs:15px}
+:root[data-fs="m"]{--fs:16px}
+:root[data-fs="l"]{--fs:18px}
+:root[data-fs="xl"]{--fs:20px}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:var(--fs)/1.75 -apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif}
+a{color:var(--acc)}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header.top .in{max-width:860px;margin:0 auto;padding:10px 16px;display:flex;gap:6px 16px;align-items:center;flex-wrap:wrap;font-size:14px}
+header.top .brand{font-weight:600;color:var(--fg);text-decoration:none;margin-right:auto}
+header.top a{text-decoration:none}
+.prefs{display:inline-flex;gap:4px;align-items:center}
+.prefs button,.prefs select,#nav-toggle{font:inherit;font-size:13px;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:2px 8px;cursor:pointer}
+main{max-width:860px;margin:0 auto;padding:24px 16px 72px;overflow-wrap:anywhere}
+h1{font-size:1.75em;line-height:1.35;margin:8px 0 16px} h2{font-size:1.375em;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)} h3{font-size:1.125em;margin:28px 0 8px}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1180px;margin:0 auto}
+.layout main{margin:0;max-width:880px}
+nav.side{position:sticky;top:49px;align-self:start;max-height:calc(100vh - 49px);overflow-y:auto;padding:20px 8px 40px 16px;border-right:1px solid var(--line);font-size:14px;line-height:1.5}
+nav.side .h{font-weight:600;color:var(--mute);margin:4px 8px 8px;font-size:13px}
+nav.side a{display:block;padding:5px 8px;border-radius:6px;color:var(--fg);text-decoration:none}
+nav.side a:hover{background:var(--code)} nav.side a.cur{background:var(--quote);color:var(--acc);font-weight:600}
+nav.side a .n{color:var(--mute);margin-right:6px;font-variant-numeric:tabular-nums}
+#nav-toggle{display:none}
+@media (max-width:960px){.layout{display:block} nav.side{display:none;position:fixed;z-index:6;top:49px;left:0;bottom:0;width:min(300px,85vw);max-height:none;background:var(--bg);box-shadow:2px 0 12px rgba(0,0,0,.2)} nav.side.open{display:block} #nav-toggle{display:inline-block}}
+.run{display:flex;flex-wrap:wrap;align-items:center;gap:4px 0;margin:4px 0 12px}
+.run details{flex-basis:100%;margin:6px 0 0;font-size:.94em}
+img{max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff}
+blockquote{margin:16px 0;padding:10px 16px;background:var(--quote);border-left:3px solid var(--acc);border-radius:4px;color:var(--mute)}
+blockquote p{margin:4px 0}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.9em}
+pre{background:var(--code);padding:12px 14px;border-radius:8px;overflow-x:auto} pre code{padding:0;background:none}
+table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%;margin:12px 0;font-size:.94em}
+th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{background:var(--code)}
+details{border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin:8px 0;background:var(--card)}
+details[open]{padding-bottom:10px} summary{cursor:pointer;color:var(--acc);font-weight:500}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.btn{display:inline-block;margin:4px 8px 4px 0;padding:6px 14px;border:1px solid var(--acc);border-radius:999px;text-decoration:none;font-size:14px}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:16px 0}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;color:inherit;text-decoration:none}
+.card:hover{border-color:var(--acc)} .card img{border:0;border-bottom:1px solid var(--line);border-radius:0;aspect-ratio:16/10;object-fit:contain;width:100%}
+.card .no{color:var(--mute);font-size:13px;padding:8px 12px 0} .card .t{padding:0 12px 12px;font-weight:500;line-height:1.5}
+.lead{font-size:1.06em;color:var(--mute)}
+footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font-size:13px}
+</style>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"],["$$","$$"]],processEscapes:true,processEnvironments:true}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+</head><body>
+<header class="top"><div class="in">
+<button type="button" id="nav-toggle" aria-label="打开章节列表">☰ 章节</button><a class="brand" href="../index.html">具身数据采集与管线</a>
+<a href="../lessons/index.html">讲义目录</a>
+<a href="../animations/index.html">动画</a>
+<a href="../review.html">复习卡片</a>
+<a href="../lessons/appendix-glossary.html">缩写表</a>
+<a href="https://wikieden.github.io/ai-books/glossary.html">全局词汇</a>
+<a href="https://wikieden.github.io/ai-books/">← 全部讲义书</a>
+<span class="prefs" title="字号与主题"><button type="button" data-fs-step="-1" aria-label="字号变小">A−</button><button type="button" data-fs-step="1" aria-label="字号变大">A+</button><select id="ab-theme" aria-label="主题色"><option value="">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option><option value="sepia">米黄护眼</option><option value="green">豆沙绿护眼</option><option value="navy">夜蓝</option></select></span>
+</div></header>
+<div class="layout"><nav class="side" aria-label="章节"><div class="h">具身数据采集与管线</div><a href="index.html">讲义目录</a><a href="01-data-flywheel-and-tracks.html"><span class="n">1</span>01 · 具身数据飞轮全景与四轨架构</a><a href="02-capture-devices-and-isomorphism.html"><span class="n">2</span>02 · 采集设备构型学：手持夹爪、穿戴手套与外骨骼灵巧手</a><a href="03-teleop-takeover-and-sim-amplification.html"><span class="n">3</span>03 · 真机遥操作、接管打点与仿真增殖</a><a href="04-clock-domains-and-time-sync.html"><span class="n">4</span>04 · 多流时间基准与跨时钟域同步</a><a href="05-onboard-recorder-and-mcap-storage.html"><span class="n">5</span>05 · 机上录制端与 MCAP 采集态容器</a><a href="06-ingest-and-lerobot-v3-schema.html"><span class="n">6</span>06 · 入湖流水线（Ingest）与 LeRobotDataset v3 训练态映射</a><a href="07-cascaded-qc-and-cleaning-gates.html"><span class="n">7</span>07 · 级联质量门与清洗算法选型</a><a href="08-subtask-segmentation-and-pseudo-labels.html"><span class="n">8</span>08 · 子任务分割、事后分层标注与人类视频伪标签工厂</a><a href="09-dedup-rebalancing-and-leakage-guard.html"><span class="n">9</span>09 · 向量去重、四轴多样性再平衡与防评测泄漏</a><a href="10-industry-recipes-and-data-model-tiers.html"><span class="n">10</span>10 · 数据怎么喂模型：业界预训练配方分歧与收敛</a><a href="11-mixing-laws-scaling-fitter-and-fleet-loop.html"><span class="n">11</span>11 · 配比律、缩放拟合器与四阶段训练及真机回流</a><a href="12-eval-audit-and-ecosystem.html"><span class="n">12</span>12 · 评测协议、厂商数字审计与开源数据生态总复盘</a><a href="appendix-glossary.html" class="cur">附录 · 缩写与术语表</a></nav><main>
+<h1 id="_1">附录 · 缩写与术语表</h1>
+<blockquote>
+<p>本表汇总《具身数据采集与管线》全文出现的英文缩写与专业术语，并与全系列讲义书保持统一口径。</p>
+</blockquote>
+<h2 id="_2">缩写</h2>
+<table>
+<thead>
+<tr>
+<th>缩写</th>
+<th>全称</th>
+<th>意思</th>
+<th>第一次出现</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AV1</td>
+<td>AOMedia Video 1</td>
+<td>开放媒体联盟第一代免版税视频编码格式</td>
+<td><a href="../lessons/06-ingest-and-lerobot-v3-schema.html">第 06 章</a></td>
+</tr>
+<tr>
+<td>BC</td>
+<td>Behavior Cloning</td>
+<td>行为克隆（有监督模仿学习）</td>
+<td><a href="../lessons/03-teleop-takeover-and-sim-amplification.html">第 03 章</a></td>
+</tr>
+<tr>
+<td>BPE</td>
+<td>Byte-Pair Encoding</td>
+<td>字节对编码（高频模式合并分词）</td>
+<td><a href="../lessons/10-industry-recipes-and-data-model-tiers.html">第 10 章</a></td>
+</tr>
+<tr>
+<td>CRC</td>
+<td>Cyclic Redundancy Check</td>
+<td>循环冗余校验（检测磁盘或传输损坏）</td>
+<td><a href="../lessons/05-onboard-recorder-and-mcap-storage.html">第 05 章</a></td>
+</tr>
+<tr>
+<td>DAG</td>
+<td>Directed Acyclic Graph</td>
+<td>有向无环图（表达子任务依赖顺序）</td>
+<td><a href="../lessons/03-teleop-takeover-and-sim-amplification.html">第 03 章</a></td>
+</tr>
+<tr>
+<td>DCT</td>
+<td>Discrete Cosine Transform</td>
+<td>离散余弦变换（时域信号转频域压缩）</td>
+<td><a href="../lessons/10-industry-recipes-and-data-model-tiers.html">第 10 章</a></td>
+</tr>
+<tr>
+<td>DiT</td>
+<td>Diffusion Transformer</td>
+<td>扩散 Transformer（流匹配/扩散动作头骨干）</td>
+<td><a href="../lessons/10-industry-recipes-and-data-model-tiers.html">第 10 章</a></td>
+</tr>
+<tr>
+<td>DLQ</td>
+<td>Dead-Letter Queue</td>
+<td>死信队列（隔离多次重试仍失败的任务）</td>
+<td><a href="../lessons/06-ingest-and-lerobot-v3-schema.html">第 06 章</a></td>
+</tr>
+<tr>
+<td>DoF</td>
+<td>Degrees of Freedom</td>
+<td>自由度（独立可动关节或位姿维数）</td>
+<td><a href="../lessons/02-capture-devices-and-isomorphism.html">第 02 章</a></td>
+</tr>
+<tr>
+<td>EE</td>
+<td>End-Effector</td>
+<td>末端执行器（夹爪或灵巧手工作点）</td>
+<td><a href="../lessons/02-capture-devices-and-isomorphism.html">第 02 章</a></td>
+</tr>
+<tr>
+<td>FAST</td>
+<td>Frequency-space Action Sequence Tokenization</td>
+<td>频域动作序列分词</td>
+<td><a href="../lessons/10-industry-recipes-and-data-model-tiers.html">第 10 章</a></td>
+</tr>
+<tr>
+<td>FK</td>
+<td>Forward Kinematics</td>
+<td>正运动学（由关节角算末端位姿）</td>
+<td><a href="../lessons/08-subtask-segmentation-and-pseudo-labels.html">第 08 章</a></td>
+</tr>
+<tr>
+<td>FPS</td>
+<td>Frames Per Second</td>
+<td>帧率（每秒采集或解码帧数）</td>
+<td><a href="../lessons/04-clock-domains-and-time-sync.html">第 04 章</a></td>
+</tr>
+<tr>
+<td>FSDP</td>
+<td>Fully Sharded Data Parallel</td>
+<td>全分片数据并行</td>
+<td><a href="../lessons/10-industry-recipes-and-data-model-tiers.html">第 10 章</a></td>
+</tr>
+<tr>
+<td>GPIO</td>
+<td>General-Purpose Input/Output</td>
+<td>通用输入输出引脚（硬触发同步脉冲）</td>
+<td><a href="../lessons/04-clock-domains-and-time-sync.html">第 04 章</a></td>
+</tr>
+<tr>
+<td>HDR</td>
+<td>High Dynamic Range</td>
+<td>高动态范围（强光暗部同时保留细节）</td>
+<td><a href="../lessons/02-capture-devices-and-isomorphism.html">第 02 章</a></td>
+</tr>
+<tr>
+<td>IDM</td>
+<td>Inverse Dynamics Model</td>
+<td>逆动力学模型（由相邻帧反推伪动作）</td>
+<td><a href="../lessons/03-teleop-takeover-and-sim-amplification.html">第 03 章</a></td>
+</tr>
+<tr>
+<td>IK</td>
+<td>Inverse Kinematics</td>
+<td>逆运动学（由末端位姿反求关节角）</td>
+<td><a href="../lessons/07-cascaded-qc-and-cleaning-gates.html">第 07 章</a></td>
+</tr>
+<tr>
+<td>IMU</td>
+<td>Inertial Measurement Unit</td>
+<td>惯性测量单元（加速度计 + 陀螺仪）</td>
+<td><a href="../lessons/02-capture-devices-and-isomorphism.html">第 02 章</a></td>
+</tr>
+<tr>
+<td>IoU</td>
+<td>Intersection over Union</td>
+<td>交并比（两段区间或框的重叠度量）</td>
+<td><a href="../lessons/08-subtask-segmentation-and-pseudo-labels.html">第 08 章</a></td>
+</tr>
+<tr>
+<td>KL</td>
+<td>Kullback-Leibler Divergence</td>
+<td>KL 散度（两个概率分布的差异）</td>
+<td><a href="../lessons/10-industry-recipes-and-data-model-tiers.html">第 10 章</a></td>
+</tr>
+<tr>
+<td>LoRA</td>
+<td>Low-Rank Adaptation</td>
+<td>低秩微调（冻结主干只训低秩旁路）</td>
+<td><a href="../lessons/11-mixing-laws-scaling-fitter-and-fleet-loop.html">第 11 章</a></td>
+</tr>
+<tr>
+<td>MCAP</td>
+<td>Modular Container for Autonomous Platforms</td>
+<td>面向机器人与自动驾驶的分块多模态录制容器</td>
+<td><a href="../lessons/01-data-flywheel-and-tracks.html">第 01 章</a></td>
+</tr>
+<tr>
+<td>MDE</td>
+<td>Minimum Detectable Effect</td>
+<td>最小可检出效应（给定样本与功效能测出的最小提升）</td>
+<td><a href="../lessons/12-eval-audit-and-ecosystem.html">第 12 章</a></td>
+</tr>
+<tr>
+<td>MMRV</td>
+<td>Mean Maximum Rank Violation</td>
+<td>平均最大排名违背度（衡量仿真与真机排序反转）</td>
+<td><a href="../lessons/12-eval-audit-and-ecosystem.html">第 12 章</a></td>
+</tr>
+<tr>
+<td>MSE</td>
+<td>Mean Squared Error</td>
+<td>均方误差</td>
+<td><a href="../lessons/10-industry-recipes-and-data-model-tiers.html">第 10 章</a></td>
+</tr>
+<tr>
+<td>NCC</td>
+<td>Normalized Cross-Correlation</td>
+<td>归一化互相关（波形时移对齐指标）</td>
+<td><a href="../lessons/04-clock-domains-and-time-sync.html">第 04 章</a></td>
+</tr>
+<tr>
+<td>OOD</td>
+<td>Out-of-Distribution</td>
+<td>分布外（超出训练数据覆盖的新状态）</td>
+<td><a href="../lessons/03-teleop-takeover-and-sim-amplification.html">第 03 章</a></td>
+</tr>
+<tr>
+<td>PTP</td>
+<td>Precision Time Protocol</td>
+<td>精确时间协议（IEEE 1588 亚毫秒级网口对时）</td>
+<td><a href="../lessons/04-clock-domains-and-time-sync.html">第 04 章</a></td>
+</tr>
+<tr>
+<td>QC</td>
+<td>Quality Control</td>
+<td>质量控制（数据清洗与拦截门）</td>
+<td><a href="../lessons/07-cascaded-qc-and-cleaning-gates.html">第 07 章</a></td>
+</tr>
+<tr>
+<td>RL</td>
+<td>Reinforcement Learning</td>
+<td>强化学习</td>
+<td><a href="../lessons/03-teleop-takeover-and-sim-amplification.html">第 03 章</a></td>
+</tr>
+<tr>
+<td>RMSE</td>
+<td>Root Mean Square Error</td>
+<td>均方根误差</td>
+<td><a href="../lessons/12-eval-audit-and-ecosystem.html">第 12 章</a></td>
+</tr>
+<tr>
+<td>ROI</td>
+<td>Return on Investment</td>
+<td>投入产出比（每单位采集预算的降损收益）</td>
+<td><a href="../lessons/11-mixing-laws-scaling-fitter-and-fleet-loop.html">第 11 章</a></td>
+</tr>
+<tr>
+<td>RVQ</td>
+<td>Residual Vector Quantization</td>
+<td>残差向量量化（多层离散动作分词）</td>
+<td><a href="../lessons/10-industry-recipes-and-data-model-tiers.html">第 10 章</a></td>
+</tr>
+<tr>
+<td>SFT</td>
+<td>Supervised Fine-Tuning</td>
+<td>监督微调</td>
+<td><a href="../lessons/11-mixing-laws-scaling-fitter-and-fleet-loop.html">第 11 章</a></td>
+</tr>
+<tr>
+<td>SLAM</td>
+<td>Simultaneous Localization and Mapping</td>
+<td>同步定位与建图</td>
+<td><a href="../lessons/02-capture-devices-and-isomorphism.html">第 02 章</a></td>
+</tr>
+<tr>
+<td>SLERP</td>
+<td>Spherical Linear Interpolation</td>
+<td>球面线性插值（四元数旋转平滑）</td>
+<td><a href="../lessons/08-subtask-segmentation-and-pseudo-labels.html">第 08 章</a></td>
+</tr>
+<tr>
+<td>SR</td>
+<td>Success Rate</td>
+<td>任务成功率</td>
+<td><a href="../lessons/12-eval-audit-and-ecosystem.html">第 12 章</a></td>
+</tr>
+<tr>
+<td>TCP</td>
+<td>Tool Center Point</td>
+<td>工具中心点（末端执行器参考原点）</td>
+<td><a href="../lessons/02-capture-devices-and-isomorphism.html">第 02 章</a></td>
+</tr>
+<tr>
+<td>UMI</td>
+<td>Universal Manipulation Interface</td>
+<td>通用操作接口（手持同构夹爪采集方案）</td>
+<td><a href="../lessons/01-data-flywheel-and-tracks.html">第 01 章</a></td>
+</tr>
+<tr>
+<td>VIO</td>
+<td>Visual-Inertial Odometry</td>
+<td>视觉惯性里程计（相机与 IMU 融合位姿估计）</td>
+<td><a href="../lessons/02-capture-devices-and-isomorphism.html">第 02 章</a></td>
+</tr>
+<tr>
+<td>VLA</td>
+<td>Vision-Language-Action</td>
+<td>视觉 / 语言 / 动作模型</td>
+<td><a href="../lessons/01-data-flywheel-and-tracks.html">第 01 章</a></td>
+</tr>
+<tr>
+<td>VLM</td>
+<td>Vision-Language Model</td>
+<td>视觉语言模型</td>
+<td><a href="../lessons/07-cascaded-qc-and-cleaning-gates.html">第 07 章</a></td>
+</tr>
+<tr>
+<td>VQA</td>
+<td>Visual Question Answering</td>
+<td>视觉问答（具身桥接多模态监督样本）</td>
+<td><a href="../lessons/08-subtask-segmentation-and-pseudo-labels.html">第 08 章</a></td>
+</tr>
+<tr>
+<td>WAM</td>
+<td>World-Action Model</td>
+<td>世界动作模型</td>
+<td><a href="../lessons/10-industry-recipes-and-data-model-tiers.html">第 10 章</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="_3">术语</h2>
+<table>
+<thead>
+<tr>
+<th>术语</th>
+<th>全称</th>
+<th>意思</th>
+<th>第一次出现</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>四轨数据飞轮</td>
+<td>—</td>
+<td>robot、device、human、sim 四条采集轨共享同一入湖/策展/导出总线的闭环架构</td>
+<td><a href="../lessons/01-data-flywheel-and-tracks.html">第 01 章</a></td>
+</tr>
+<tr>
+<td>接口对齐</td>
+<td>—</td>
+<td>通过与机器人几何同构的手持/穿戴硬件在采集端直接消除形态差异</td>
+<td><a href="../lessons/01-data-flywheel-and-tracks.html">第 01 章</a></td>
+</tr>
+<tr>
+<td>表征对齐</td>
+<td>—</td>
+<td>采集裸手第一视角视频，靠重定向或潜空间对齐在算法端消化形态差异</td>
+<td><a href="../lessons/01-data-flywheel-and-tracks.html">第 01 章</a></td>
+</tr>
+<tr>
+<td>曝光中点</td>
+<td>Exposure Midpoint</td>
+<td>相机开始曝光时刻加上曝光时长的一半，作为图像物理发生时间戳 <code>publish_time</code></td>
+<td><a href="../lessons/04-clock-domains-and-time-sync.html">第 04 章</a></td>
+</tr>
+<tr>
+<td>主题分组分块</td>
+<td>Topic-Group Chunking</td>
+<td>把大体积视频流与小体积高频信号流分写到不同 MCAP chunk，避免读取状态时解压视频</td>
+<td><a href="../lessons/05-onboard-recorder-and-mcap-storage.html">第 05 章</a></td>
+</tr>
+<tr>
+<td>物理语义槽位</td>
+<td>Physical Semantic Slot</td>
+<td>把不同机器人的原生动作映射到固定物理含义维度，并用二值掩码屏蔽缺失维度</td>
+<td><a href="../lessons/06-ingest-and-lerobot-v3-schema.html">第 06 章</a></td>
+</tr>
+<tr>
+<td>级联质量门</td>
+<td>Cascaded Quality Gates</td>
+<td>按 CPU→小 GPU→重模型→VLM 成本递增顺序逐级拦截低质数据，只打标签不删原始文件</td>
+<td><a href="../lessons/07-cascaded-qc-and-cleaning-gates.html">第 07 章</a></td>
+</tr>
+<tr>
+<td>事后反推标注</td>
+<td>Hindsight Relabeling</td>
+<td>依据轨迹实际完成的动作与结果反向生成准确语言指令，而非盲信录制前模板</td>
+<td><a href="../lessons/08-subtask-segmentation-and-pseudo-labels.html">第 08 章</a></td>
+</tr>
+<tr>
+<td>组隔离切分</td>
+<td>Group-Isolated Split</td>
+<td>按 <code>(scene_id, operator_id)</code> 组合键冻结 held-out 评测集，杜绝同场地同操作员跨集泄漏</td>
+<td><a href="../lessons/09-dedup-rebalancing-and-leakage-guard.html">第 09 章</a></td>
+</tr>
+<tr>
+<td>早期骨化</td>
+<td>Early Ossification</td>
+<td>小参数模型在海量跨形态数据上提前触及容量下界，验证损失不再随数据增加而下降</td>
+<td><a href="../lessons/10-industry-recipes-and-data-model-tiers.html">第 10 章</a></td>
+</tr>
+<tr>
+<td>物理提示</td>
+<td>Physical Prompting</td>
+<td>推理期提供 3–12 秒真实演示切片作为上下文，无需梯度更新即可迁移到新任务</td>
+<td><a href="../lessons/10-industry-recipes-and-data-model-tiers.html">第 10 章</a></td>
+</tr>
+<tr>
+<td>训练/服务偏斜</td>
+<td>Train/Serve Skew</td>
+<td>训练期与真机推理期在相机映射、归一化统计或分辨率上不一致导致的隐性掉分</td>
+<td><a href="../lessons/11-mixing-laws-scaling-fitter-and-fleet-loop.html">第 11 章</a></td>
+</tr>
+</tbody>
+</table>
+</main></div>
+<footer>来自个人学习仓库的对话讲义，含练习作答记录。源码：<a href="https://github.com/wikieden/embodied-data-pipeline">github.com/wikieden/embodied-data-pipeline</a>。更多讲义书：<a href="https://wikieden.github.io/ai-books/">Physical AI 0-1-♾️（合集）</a><br>联系与合作：<a href="mailto:wikieden@gmail.com">wikieden@gmail.com</a>（讲义勘误与建议、课程 / 企业内训、内容合作与转载授权）· 赞助请发邮件联系</footer>
+<script>(function(){var d=document.documentElement,K=["s","m","l","xl"];
+function save(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}
+var s=document.getElementById("ab-theme");if(s){s.value=d.dataset.theme||"";s.onchange=function(){if(s.value)d.dataset.theme=s.value;else delete d.dataset.theme;save("ab-theme",s.value)}}
+document.querySelectorAll("[data-fs-step]").forEach(function(b){b.onclick=function(){var i=K.indexOf(d.dataset.fs||"m")+(+b.dataset.fsStep);i=Math.max(0,Math.min(K.length-1,i));d.dataset.fs=K[i];save("ab-fs",K[i])}});
+var nb=document.getElementById("nav-toggle"),side=document.querySelector("nav.side");if(nb&&side){nb.onclick=function(){side.classList.toggle("open")}}
+var cur=side&&side.querySelector(".cur");if(cur)cur.scrollIntoView({block:"center"});
+})();</script>
+</body></html>

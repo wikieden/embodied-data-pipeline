@@ -1,0 +1,43 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>04 · 跨时钟域偏移与漂移互相关对齐</title><link rel="stylesheet" href="anim.css"></head><body><main>
+<h1>04 · 跨时钟域偏移与漂移互相关对齐</h1>
+<p class="sub">《具身数据采集与管线》第 04 章 · <a href="../lessons/04-clock-domains-and-time-sync.html">回到讲义</a></p>
+<div class="row"><button id="play">▶ 播放</button><button id="step">单步</button><button id="reset">重置</button>
+<label>时钟偏移 δ0 (ms) <input id="sLag" type="range" min="-20" max="20" value="16"></label></div>
+<div class="panel"><svg id="svg" viewBox="0 0 700 265"></svg></div>
+<div class="stats">
+  <div class="stat"><div class="l">当前未校准时差</div><div class="v" id="stLag">-</div></div>
+  <div class="stat"><div class="l">200 Hz 错位步数</div><div class="v" id="stStep">-</div></div>
+  <div class="stat"><div class="l">视觉↔动作预算 (≤5ms)</div><div class="v" id="stOk">-</div></div>
+</div>
+<p class="note">拖动时间偏移，观察 IMU 角速度（蓝）与视觉光流角速度（橙）波形重合度。超过 5 ms 就突破 200 Hz 动作专家的同步预算。</p>
+</main><script src="anim.js"></script><script>
+const svg=$('svg'),sLag=$('sLag');
+const seq=[18,12,8,4,1,0];let idx=0;
+function render(lag){
+  clear(svg);
+  txt('IMU 角速度（蓝） vs 视觉光流角速度（橙）波形对齐',{x:20,y:24,'font-weight':'600'},svg);
+  const p1=[],p2=[];
+  for(let x=0;x<=620;x+=5){
+    const t=x/120;
+    const y1=140-65*Math.sin(t*2.4)*Math.exp(-Math.pow((t-2.6)/1.6,2));
+    const t2=(x-lag*4.5)/120;
+    const y2=140-65*Math.sin(t2*2.4)*Math.exp(-Math.pow((t2-2.6)/1.6,2));
+    p1.push(`${40+x},${y1.toFixed(1)}`);
+    p2.push(`${40+x},${y2.toFixed(1)}`);
+  }
+  el('line',{x1:40,y1:140,x2:660,y2:140,stroke:'var(--line)'},svg);
+  el('polyline',{points:p1.join(' '),fill:'none',stroke:'#2563eb','stroke-width':2.5},svg);
+  el('polyline',{points:p2.join(' '),fill:'none',stroke:'#d85a30','stroke-width':2.5,'stroke-dasharray':'6 3'},svg);
+  const corr=Math.exp(-lag*lag/180);
+  txt(`归一化互相关 NCC = ${corr.toFixed(3)}`,{x:40,y:242,'font-weight':'600'},svg);
+  $('stLag').textContent=lag+' ms';
+  $('stStep').textContent=(Math.abs(lag)/5).toFixed(1)+' 步';
+  const ok=Math.abs(lag)<=5;
+  $('stOk').textContent=ok?'✓ 达标':'✗ 超标';
+  $('stOk').className='v '+(ok?'good':'bad');
+}
+sLag.oninput=()=>render(+sLag.value);
+setupPlayer({reset(){idx=0;sLag.value=seq[0];render(seq[0])},next(){if(idx>=seq.length-1)return false;idx++;sLag.value=seq[idx];render(seq[idx]);return true}},1100);
+</script><a href="https://wikieden.github.io/ai-books/" style="position:fixed;right:12px;bottom:12px;z-index:99;padding:4px 10px;border-radius:14px;background:rgba(127,127,127,.18);color:inherit;font:13px/1.6 system-ui,sans-serif;text-decoration:none">← 全部讲义书</a>
+</body></html>

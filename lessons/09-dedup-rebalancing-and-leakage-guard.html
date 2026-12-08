@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>09 · 向量去重、四轴多样性再平衡与防评测泄漏 · 具身数据采集与管线</title>
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
+<style>:root{--bg:#fbfbfa;--fg:#1f2328;--mute:#5d6470;--line:#e3e5e8;--card:#fff;--acc:#2f6fdf;--code:#f2f3f5;--quote:#f4f6fa;--fs:16px}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#15181d;--fg:#e4e7ec;--mute:#9aa3b2;--line:#2c323b;--card:#1c2026;--acc:#7aa7ff;--code:#22272f;--quote:#1b2029}}
+:root[data-theme="light"]{--bg:#fbfbfa;--fg:#1f2328;--mute:#5d6470;--line:#e3e5e8;--card:#fff;--acc:#2f6fdf;--code:#f2f3f5;--quote:#f4f6fa}
+:root[data-theme="dark"]{--bg:#15181d;--fg:#e4e7ec;--mute:#9aa3b2;--line:#2c323b;--card:#1c2026;--acc:#7aa7ff;--code:#22272f;--quote:#1b2029}
+:root[data-theme="sepia"]{--bg:#f6efe1;--fg:#3b3127;--mute:#7a6a58;--line:#e2d6bf;--card:#fbf6ec;--acc:#a0522d;--code:#ece2cd;--quote:#efe5d2}
+:root[data-theme="green"]{--bg:#e3eddf;--fg:#22301f;--mute:#566650;--line:#c9d8c3;--card:#eef5eb;--acc:#2e7d4f;--code:#d6e4d0;--quote:#dae7d5}
+:root[data-theme="navy"]{--bg:#0f1a2b;--fg:#dde6f3;--mute:#93a4bd;--line:#23324a;--card:#15233a;--acc:#6cc4ff;--code:#1a2a44;--quote:#16243b}
+:root[data-fs="s"]{--fs:15px}
+:root[data-fs="m"]{--fs:16px}
+:root[data-fs="l"]{--fs:18px}
+:root[data-fs="xl"]{--fs:20px}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:var(--fs)/1.75 -apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif}
+a{color:var(--acc)}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header.top .in{max-width:860px;margin:0 auto;padding:10px 16px;display:flex;gap:6px 16px;align-items:center;flex-wrap:wrap;font-size:14px}
+header.top .brand{font-weight:600;color:var(--fg);text-decoration:none;margin-right:auto}
+header.top a{text-decoration:none}
+.prefs{display:inline-flex;gap:4px;align-items:center}
+.prefs button,.prefs select,#nav-toggle{font:inherit;font-size:13px;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:2px 8px;cursor:pointer}
+main{max-width:860px;margin:0 auto;padding:24px 16px 72px;overflow-wrap:anywhere}
+h1{font-size:1.75em;line-height:1.35;margin:8px 0 16px} h2{font-size:1.375em;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)} h3{font-size:1.125em;margin:28px 0 8px}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1180px;margin:0 auto}
+.layout main{margin:0;max-width:880px}
+nav.side{position:sticky;top:49px;align-self:start;max-height:calc(100vh - 49px);overflow-y:auto;padding:20px 8px 40px 16px;border-right:1px solid var(--line);font-size:14px;line-height:1.5}
+nav.side .h{font-weight:600;color:var(--mute);margin:4px 8px 8px;font-size:13px}
+nav.side a{display:block;padding:5px 8px;border-radius:6px;color:var(--fg);text-decoration:none}
+nav.side a:hover{background:var(--code)} nav.side a.cur{background:var(--quote);color:var(--acc);font-weight:600}
+nav.side a .n{color:var(--mute);margin-right:6px;font-variant-numeric:tabular-nums}
+#nav-toggle{display:none}
+@media (max-width:960px){.layout{display:block} nav.side{display:none;position:fixed;z-index:6;top:49px;left:0;bottom:0;width:min(300px,85vw);max-height:none;background:var(--bg);box-shadow:2px 0 12px rgba(0,0,0,.2)} nav.side.open{display:block} #nav-toggle{display:inline-block}}
+.run{display:flex;flex-wrap:wrap;align-items:center;gap:4px 0;margin:4px 0 12px}
+.run details{flex-basis:100%;margin:6px 0 0;font-size:.94em}
+img{max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff}
+blockquote{margin:16px 0;padding:10px 16px;background:var(--quote);border-left:3px solid var(--acc);border-radius:4px;color:var(--mute)}
+blockquote p{margin:4px 0}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.9em}
+pre{background:var(--code);padding:12px 14px;border-radius:8px;overflow-x:auto} pre code{padding:0;background:none}
+table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%;margin:12px 0;font-size:.94em}
+th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{background:var(--code)}
+details{border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin:8px 0;background:var(--card)}
+details[open]{padding-bottom:10px} summary{cursor:pointer;color:var(--acc);font-weight:500}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.btn{display:inline-block;margin:4px 8px 4px 0;padding:6px 14px;border:1px solid var(--acc);border-radius:999px;text-decoration:none;font-size:14px}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:16px 0}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;color:inherit;text-decoration:none}
+.card:hover{border-color:var(--acc)} .card img{border:0;border-bottom:1px solid var(--line);border-radius:0;aspect-ratio:16/10;object-fit:contain;width:100%}
+.card .no{color:var(--mute);font-size:13px;padding:8px 12px 0} .card .t{padding:0 12px 12px;font-weight:500;line-height:1.5}
+.lead{font-size:1.06em;color:var(--mute)}
+footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font-size:13px}
+</style>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"],["$$","$$"]],processEscapes:true,processEnvironments:true}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+</head><body>
+<header class="top"><div class="in">
+<button type="button" id="nav-toggle" aria-label="打开章节列表">☰ 章节</button><a class="brand" href="../index.html">具身数据采集与管线</a>
+<a href="../lessons/index.html">讲义目录</a>
+<a href="../animations/index.html">动画</a>
+<a href="../review.html">复习卡片</a>
+<a href="../lessons/appendix-glossary.html">缩写表</a>
+<a href="https://wikieden.github.io/ai-books/glossary.html">全局词汇</a>
+<a href="https://wikieden.github.io/ai-books/">← 全部讲义书</a>
+<span class="prefs" title="字号与主题"><button type="button" data-fs-step="-1" aria-label="字号变小">A−</button><button type="button" data-fs-step="1" aria-label="字号变大">A+</button><select id="ab-theme" aria-label="主题色"><option value="">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option><option value="sepia">米黄护眼</option><option value="green">豆沙绿护眼</option><option value="navy">夜蓝</option></select></span>
+</div></header>
+<div class="layout"><nav class="side" aria-label="章节"><div class="h">具身数据采集与管线</div><a href="index.html">讲义目录</a><a href="01-data-flywheel-and-tracks.html"><span class="n">1</span>01 · 具身数据飞轮全景与四轨架构</a><a href="02-capture-devices-and-isomorphism.html"><span class="n">2</span>02 · 采集设备构型学：手持夹爪、穿戴手套与外骨骼灵巧手</a><a href="03-teleop-takeover-and-sim-amplification.html"><span class="n">3</span>03 · 真机遥操作、接管打点与仿真增殖</a><a href="04-clock-domains-and-time-sync.html"><span class="n">4</span>04 · 多流时间基准与跨时钟域同步</a><a href="05-onboard-recorder-and-mcap-storage.html"><span class="n">5</span>05 · 机上录制端与 MCAP 采集态容器</a><a href="06-ingest-and-lerobot-v3-schema.html"><span class="n">6</span>06 · 入湖流水线（Ingest）与 LeRobotDataset v3 训练态映射</a><a href="07-cascaded-qc-and-cleaning-gates.html"><span class="n">7</span>07 · 级联质量门与清洗算法选型</a><a href="08-subtask-segmentation-and-pseudo-labels.html"><span class="n">8</span>08 · 子任务分割、事后分层标注与人类视频伪标签工厂</a><a href="09-dedup-rebalancing-and-leakage-guard.html" class="cur"><span class="n">9</span>09 · 向量去重、四轴多样性再平衡与防评测泄漏</a><a href="10-industry-recipes-and-data-model-tiers.html"><span class="n">10</span>10 · 数据怎么喂模型：业界预训练配方分歧与收敛</a><a href="11-mixing-laws-scaling-fitter-and-fleet-loop.html"><span class="n">11</span>11 · 配比律、缩放拟合器与四阶段训练及真机回流</a><a href="12-eval-audit-and-ecosystem.html"><span class="n">12</span>12 · 评测协议、厂商数字审计与开源数据生态总复盘</a><a href="appendix-glossary.html">附录 · 缩写与术语表</a></nav><main>
+<h1 id="09">09 · 向量去重、四轴多样性再平衡与防评测泄漏</h1><div class="run"><a class="btn" href="../animations/09-rebalance-and-leakage-guard.html">▶ 打开本章可交互动画</a><a class="btn" href="https://colab.research.google.com/github/wikieden/embodied-data-pipeline/blob/main/code/notebooks/ch09_dedup_and_rebalance.ipynb" target="_blank" rel="noopener">在 Colab 运行本章代码</a><a class="btn" href="../code/notebooks/ch09_dedup_and_rebalance.ipynb" download>下载 notebook</a><details><summary>本地运行</summary><pre><code>git clone https://github.com/wikieden/embodied-data-pipeline
+cd embodied-data-pipeline/code/notebooks
+pip install jupyterlab torch numpy
+jupyter lab ch09_dedup_and_rebalance.ipynb</code></pre><p>也可以下载后直接用 VS Code 打开 .ipynb 运行。需要 GPU 的章节在 Colab 里选「代码执行程序 → 更改运行时类型 → GPU」。</p></details></div>
+<blockquote>
+<p><strong>本章回答</strong>：为什么采集员最爱录的简单「抓杯子」占了数据湖 60% 会把大模型训成偏科生？怎样在百万片段里精准去重 ~30%、用幂采样加顶把有效簇数翻倍，并彻底堵死评测集近重复偷跑进训练集的漏洞？</p>
+<p>讲解日期：2026-12-07 · <a href="../lessons/08-subtask-segmentation-and-pseudo-labels.html">← 上一章：08 子任务切分与伪标签工厂</a> · <a href="../lessons/index.html">目录</a> · <a href="../lessons/10-industry-recipes-and-data-model-tiers.html">下一章：10 业界配方与档位阶梯 →</a></p>
+<p>对应原文：curation-pipeline.md L180–L198、cleaning-algo-selection.md L81–L84、research-vla-pretraining.md L24–L26, L135</p>
+<p>本章缩写：VLM（Vision-Language Model：视觉语言模型）、KL（Kullback-Leibler Divergence：KL 散度）</p>
+</blockquote>
+<hr />
+<h2 id="_1">讲解</h2>
+<h3 id="1">1. 两层余弦相似度去重（同人严 / 跨人松）与时序重排</h3>
+<p>如果不加限制地让采集队按条数交作业，数据湖很快就会被「同一个人在同一张桌子上连续摆拍 200 次抓同一个马克杯」塞满——NVIDIA Cosmos 视频策展管线在 2,000 万小时原始视频里实测，仅靠聚类去重就砍掉了约 <strong>30%</strong> 的冗余片段！</p>
+<p>具身片段去重不能只看单帧图片，而要把<strong>视觉编码器（SigLIP / DINOv2 多帧池化）与轨迹统计特征</strong>拼成单位向量 <span class="arithmatex">\(e_i\)</span>，按余弦相似度 <span class="arithmatex">\(\cos(e_i, e_j) = e_i^\top e_j\)</span> 做<strong>两层分级处置</strong>：
+- <strong>近重复带（如 <span class="arithmatex">\(\cos &gt; 0.95\)</span>）</strong>：同一连通分量里只保留质量分 <span class="arithmatex">\(Q\)</span> 最高的那 1 条，其余标 <code>flag:near_dup</code> 不进默认采样；且遵循<strong>「同操作员严（0.93）、跨操作员松（0.96）」</strong>原则——同一个人连拍大概率是机械重复，不同人在不同厨房做同一动作则包含有价值的手法差异。
+- <strong>语义重复带（<span class="arithmatex">\(0.85 \le \cos \le 0.95\)</span>）</strong>：不丢弃，但把采样权重乘以 <span class="arithmatex">\(0.5\)</span> 降权。
+- <strong>物理提示检索的时序重排补充</strong>：帧平均池化向量会丢掉时间箭头，分不清「顺时针拧开瓶盖」和「逆时针拧紧瓶盖」；因此在构建物理上下文提示（演示库）时，初筛后必须加一层<strong>原生视频时序重排</strong>。</p>
+<p><img alt="两层余弦去重阈值带与组隔离防评测泄漏铁律" src="../figures/09-two-tier-dedup-and-leakage.png" /></p>
+<blockquote>
+<p><strong>一句话小结</strong>：近重复留最优、语义重复降权、同人从严跨人放宽，既砍掉 30% 注水冗余，又保住真实多模态手法。</p>
+</blockquote>
+<hr />
+<h3 id="2-w_g-propto-n_gp">2. 四轴多样性矩阵 与 带上限裁剪的幂采样重平衡 <span class="arithmatex">\(w_g \propto n_g^p\)</span></h3>
+<p>去重之后，自然采集的数据在<strong>（任务 × 物体 × 环境 × 操作者）</strong>四个维度上依然呈极端长尾分布：头部简单任务占 60%，而高难度拉拉链、倒油加起来不到 8%。</p>
+<p>各家头部 VLA 团队不约而同把重平衡职责放在<strong>运行时采样器</strong>（而非删改底层文件），采用带温度指数 <span class="arithmatex">\(p \in (0, 1)\)</span> 的<strong>幂采样（Power-Law Rebalancing）</strong>，外加单簇上限 <span class="arithmatex">\(w_{\max}\)</span> 迭代裁剪：</p>
+<div class="arithmatex">\[w_g^{(0)} = \frac{n_g^{\,p}}{\sum_{k=1}^{G} n_k^{\,p}}, \qquad N_{\text{eff}} = \exp\!\left(-\sum_{g=1}^{G} w_g \ln w_g\right)\]</div>
+<p>其中 <span class="arithmatex">\(n_g\)</span> 是第 <span class="arithmatex">\(g\)</span> 个四轴簇的样本数，<span class="arithmatex">\(N_{\text{eff}} \in [1, G]\)</span> 是基于香农熵定义的<strong>有效簇数</strong>（信息熵基础见 <a href="https://wikieden.github.io/math-and-eval-stats/lessons/10-information-kl.html">《数学与实验统计》第 10 章</a>）：
+- <span class="arithmatex">\(p = 1.0\)</span>：退化为原始长尾比例，头部霸占梯度；
+- <span class="arithmatex">\(p = 0.0\)</span>：强制所有簇绝对均等，但只有 3 条样本的微型噪声簇会被反复抽几千遍导致严重过拟合；
+- <strong><span class="arithmatex">\(p \in [0.43, 0.50]\)</span>（业界黄金带：<span class="arithmatex">\(\pi_0\)</span> 取 <span class="arithmatex">\(0.43\)</span>，RDT 与 Wall-OSS 取 <span class="arithmatex">\(0.50\)</span>）</strong>：压制过采头部、抬高长尾，再配合单簇上限 <span class="arithmatex">\(w_{\max}\)</span>（超过部分按比例重分配给未封顶簇）。</p>
+<p><img alt="四轴长尾簇的幂采样重平衡与上限裁剪" src="../figures/09-power-law-rebalancing.png" /></p>
+<h4 id="ch09_dedup_and_rebalancepy">手算/代码对照例子（<code>ch09_dedup_and_rebalance.py</code>）</h4>
+<p>5 个任务簇样本数为 <code>[600, 220, 100, 50, 30]</code>（共 1,000 条）：
+- <strong>原始比例（<span class="arithmatex">\(p=1.0\)</span>）</strong>：概率为 <code>[0.60, 0.22, 0.10, 0.05, 0.03]</code>，有效簇数 <span class="arithmatex">\(N_{\text{eff}} = \mathbf{3.08}\)</span>（等于长尾两簇几乎被淹没）。
+- <strong>幂采样 <span class="arithmatex">\(p=0.5\)</span> + 单簇上限 <span class="arithmatex">\(w_{\max}=0.35\)</span></strong>：概率变为 <code>[0.350, 0.258, 0.174, 0.123, 0.095]</code>——最稀缺的第 5 簇曝光率从 <span class="arithmatex">\(3\%\)</span> 涨到 <strong><span class="arithmatex">\(9.5\%\)</span>（3.2 倍）</strong>，有效簇数跃升至 <span class="arithmatex">\(N_{\text{eff}} = \mathbf{4.494} / 5\)</span>！</p>
+<blockquote>
+<p><strong>一句话小结</strong>：<span class="arithmatex">\(p \approx 0.43\text{–}0.5\)</span> 的幂采样加单簇封顶，是不删一条数据就能让长尾技能翻身的标准旋钮。</p>
+</blockquote>
+<hr />
+<h3 id="3">3. 防评测集泄漏的两步铁律</h3>
+<p>机器人团队最容易「自己骗自己」的事故是：把全量 episode 随机打乱切 10% 当验证集 <code>val</code>。由于同一个操作员在同一张桌面上连录了 50 条，第 12 条进了 <code>val</code>、第 11 和第 13 条进了 <code>train</code>——背景光照、桌布褶皱和初始摆位几乎一模一样，验证集损失低得喜人，结果搬到隔壁新房间成功率直接归零！</p>
+<p>堵死泄漏必须执行<strong>两步不可逆铁律</strong>：
+1. <strong>Ingest 后、Curation 前按 <code>(scene_id, operator_id)</code> 组隔离哈希切分</strong>：对 <code>SHA256("scene_id::operator_id")</code> 取模，一次性冻结 5–10% 作为永久 <code>held-out</code> 评测集。同场地同操作员的所有数据要么全在 <code>train</code>，要么全在 <code>held-out</code>，绝不跨集，且随数据版本增长只增不改。
+2. <strong><code>train ↔ held-out</code> 跨集单向反向清洗</strong>：计算 <code>train</code> 与 <code>held-out</code> 之间所有样本对的最大余弦相似度；凡 <span class="arithmatex">\(\max_{h \in \text{held-out}} \cos(e_t, e_h) &gt; 0.95\)</span> 的训练样本，<strong>一律从 <code>train</code> 中剔除，绝不动 <code>held-out</code> 一根毫毛</strong>（保证评测基准跨版本恒定可比）。</p>
+<blockquote>
+<p><strong>一句话小结</strong>：先按「场地×操作员」组切分锁死评测集，再单向删掉训练集里的跨集近重复，才能测出真泛化。</p>
+</blockquote>
+<hr />
+<h3 id="4">4. 真实工程场景代码</h3>
+<pre><code class="language-python">import numpy as np
+from ch09_dedup_and_rebalance import power_rebalance_with_cap, group_hash_split, purge_train_leakage
+
+counts = np.array([600, 220, 100, 50, 30])
+print(&quot;p=0.5 加顶重平衡:&quot;, power_rebalance_with_cap(counts, p=0.5, w_max=0.35))
+print(&quot;组哈希切分:&quot;, group_hash_split(&quot;kitchen_03&quot;, &quot;op_17&quot;, heldout_ratio=0.10))
+print(&quot;需从 train 剔除的泄漏下标:&quot;, purge_train_leakage(np.array([[1.0, 0.0], [0.0, 1.0]]), np.array([[1.0, 0.05]])))
+</code></pre>
+<h3 id="_2">动画演示</h3>
+<p><img alt="幂采样重平衡与有效簇数 N_eff" src="../animations/09-rebalance-and-leakage-guard.gif" /></p>
+<p><a href="../animations/09-rebalance-and-leakage-guard.html">打开可交互动画：拖动幂采样指数 p 实时观察 5 个长尾簇采样权重与 N_eff 变化</a></p>
+<hr />
+<h2 id="_3">练习与作答记录</h2>
+<h3 id="1_1">练习 1（幂采样手算）</h3>
+<p>设有三个任务簇样本数分别为 <span class="arithmatex">\(n = (100, 25, 4)\)</span>。当取 <span class="arithmatex">\(p = 0.5\)</span> 且不设上限（<span class="arithmatex">\(w_{\max}=1.0\)</span>）时，请手算三个簇的采样概率 <span class="arithmatex">\((w_1, w_2, w_3)\)</span>。第 3 个长尾簇的采样概率比原始比例（<span class="arithmatex">\(p=1.0\)</span>）放大了多少倍？</p>
+<blockquote>
+<p><strong>你的作答</strong>：（待作答）</p>
+</blockquote>
+<h3 id="2-train-held-out">练习 2（为什么单向删 train 不删 held-out？）</h3>
+<p>在做 <code>train ↔ held-out</code> 跨集余弦 <span class="arithmatex">\(&gt;0.95\)</span> 去重时，为什么规定「永远只删 <code>train</code> 样本，绝对不删 <code>held-out</code> 样本」？如果每次扩充训练集都顺手把 <code>held-out</code> 里撞车的样本删掉，三个月后的消融实验会出现什么问题？</p>
+<blockquote>
+<p><strong>你的作答</strong>：（待作答）</p>
+</blockquote>
+<h3 id="3_1">练习 3（图像去重的盲区）</h3>
+<p>两段演示都在同一个工作台上对同一颗螺丝操作：第一段是「顺时针拧紧螺丝」，第二段是「逆时针拧松螺丝」。如果只对每段抽 4 帧算 SigLIP 平均向量余弦相似度，会发生什么误判？应该拼入什么特征来区分它们？</p>
+<blockquote>
+<p><strong>你的作答</strong>：（待作答）</p>
+</blockquote>
+<hr />
+<h2 id="_4">口诀</h2>
+<blockquote>
+<p><strong>同人去重严，幂采拉长尾；组切先冻结，单向清泄漏。</strong></p>
+</blockquote>
+<p>本章复习卡片：<a href="../review.html#第三部分级联策展伪标签与防泄漏ch07ch09">DP25、DP26、DP27</a></p>
+<hr />
+<h2 id="_5">附录 · 延伸阅读</h2>
+<h3 id="_6">推荐读物（★ 先读）</h3>
+<ul>
+<li>★ <strong><span class="arithmatex">\(\pi_0\)</span></strong>（Black et al., <code>arXiv:2410.24164</code> §4）：正式提出按「任务-机器人组合」做 <span class="arithmatex">\(n^{0.43}\)</span> 温度重平衡。</li>
+<li><strong>NVIDIA Cosmos</strong>（<code>arXiv:2501.03575</code> §3.5）：GPU <span class="arithmatex">\(k\)</span>-means（<span class="arithmatex">\(k=10{,}000\)</span>）大规模视频语义去重砍掉 ~30% 冗余的工程基准。</li>
+</ul>
+<h3 id="_7">本章用到的数学原理</h3>
+<ul>
+<li>单位球面余弦相似度、幂变换概率归一化、香农熵与有效类别数 <span class="arithmatex">\(N_{\text{eff}} = e^H\)</span>。</li>
+</ul>
+<h3 id="_8">公式清单</h3>
+<ul>
+<li>幂采样权重：<span class="arithmatex">\(w_g = \frac{n_g^p}{\sum_k n_k^p}\)</span></li>
+<li>有效簇数：<span class="arithmatex">\(N_{\text{eff}} = \exp\!\left(-\sum_g w_g \ln w_g\right)\)</span></li>
+</ul>
+<h3 id="_9">代码对照：把本章的数字用代码算一遍</h3>
+<ul>
+<li>本地脚本：ch09_dedup_and_rebalance.py</li>
+<li>交互 Notebook：ch09_dedup_and_rebalance.ipynb</li>
+</ul>
+<pre><code class="language-text">原始分布: [0.6, 0.22, 0.1, 0.05, 0.03] N_eff = 3.08
+p=0.5 + 上限 0.35: [0.35, 0.2579, 0.1739, 0.123, 0.0952] N_eff = 4.494
+跨集泄漏需剔除的 train 下标: [0, 1]
+</code></pre><nav class="pager"><a href="08-subtask-segmentation-and-pseudo-labels.html">← 08 · 子任务分割、事后分层标注与人类视频伪标签工厂</a><a href="10-industry-recipes-and-data-model-tiers.html">10 · 数据怎么喂模型：业界预训练配方分歧与收敛 →</a></nav>
+</main></div>
+<footer>来自个人学习仓库的对话讲义，含练习作答记录。源码：<a href="https://github.com/wikieden/embodied-data-pipeline">github.com/wikieden/embodied-data-pipeline</a>。更多讲义书：<a href="https://wikieden.github.io/ai-books/">Physical AI 0-1-♾️（合集）</a><br>联系与合作：<a href="mailto:wikieden@gmail.com">wikieden@gmail.com</a>（讲义勘误与建议、课程 / 企业内训、内容合作与转载授权）· 赞助请发邮件联系</footer>
+<script>(function(){var d=document.documentElement,K=["s","m","l","xl"];
+function save(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}
+var s=document.getElementById("ab-theme");if(s){s.value=d.dataset.theme||"";s.onchange=function(){if(s.value)d.dataset.theme=s.value;else delete d.dataset.theme;save("ab-theme",s.value)}}
+document.querySelectorAll("[data-fs-step]").forEach(function(b){b.onclick=function(){var i=K.indexOf(d.dataset.fs||"m")+(+b.dataset.fsStep);i=Math.max(0,Math.min(K.length-1,i));d.dataset.fs=K[i];save("ab-fs",K[i])}});
+var nb=document.getElementById("nav-toggle"),side=document.querySelector("nav.side");if(nb&&side){nb.onclick=function(){side.classList.toggle("open")}}
+var cur=side&&side.querySelector(".cur");if(cur)cur.scrollIntoView({block:"center"});
+})();</script>
+</body></html>

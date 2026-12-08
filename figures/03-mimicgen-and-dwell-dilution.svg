@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="310" viewBox="0 0 760 310">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="bold">03 · DexMimicGen 物体相对增殖 与 静止驻留段对动作块的稀释</text>
+<text x="16.0" y="300.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">左侧：1 条种子演示按新物体位姿刚体变换成 N 条；右侧：遥操犹豫停顿会把 Chunk 梯度拖向零速度</text>
+<rect x="20.0" y="46.0" width="348.0" height="224.0" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4" stroke-dasharray="5 4" opacity="0.55"/>
+<text x="30.0" y="64.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#7c3aed" text-anchor="start" font-weight="bold">DexMimicGen：物体中心相对变换增殖</text>
+<rect x="44.0" y="86.0" width="118.0" height="48.0" rx="8" fill="#e0ecff" stroke="#2563eb" stroke-width="1.4" opacity="1"/>
+<text x="103.0" y="106.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="bold">种子演示段</text>
+<text x="103.0" y="121.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10" fill="#4b5563" text-anchor="middle" font-weight="normal">T_ee,demo 相对旧物体</text>
+<rect x="212.0" y="86.0" width="136.0" height="48.0" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4" opacity="1"/>
+<text x="280.0" y="106.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="bold">新场景物体位姿</text>
+<text x="280.0" y="121.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10" fill="#4b5563" text-anchor="middle" font-weight="normal">T_obj,new（随机采样）</text>
+<line x1="162.0" y1="110.0" x2="212.0" y2="110.0" stroke="#4b5563" stroke-width="1.6"/>
+<polygon points="212.0,110.0 204.1,114.2 204.1,105.8" fill="#4b5563" stroke="#4b5563" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="163.0" y="95.0" width="48.0" height="15.0" rx="3" fill="#ffffff" stroke="none" stroke-width="1.4" opacity="0.9"/>
+<text x="187.0" y="105.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10" fill="#4b5563" text-anchor="middle" font-weight="normal">刚体变换</text>
+<rect x="44.0" y="158.0" width="304.0" height="42.0" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.4" opacity="1"/>
+<text x="196.0" y="182.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="normal">T_new(t) = T_obj,new · T_obj,demo⁻¹ · T_ee,demo(t)</text>
+<rect x="44.0" y="212.0" width="304.0" height="44.0" rx="8" fill="#ffffff" stroke="#9ca3af" stroke-width="1.4" opacity="1"/>
+<text x="196.0" y="230.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#1f2937" text-anchor="middle" font-weight="bold">仿真校验 + 谱系传导</text>
+<text x="196.0" y="245.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#4b5563" text-anchor="middle" font-weight="normal">穿模/失败即丢弃；种子若 reject，子代自动降级</text>
+<rect x="388.0" y="46.0" width="352.0" height="224.0" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4" stroke-dasharray="5 4" opacity="0.55"/>
+<text x="398.0" y="64.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#ea580c" text-anchor="start" font-weight="bold">静止对准段稀释动作块（Action Chunk）</text>
+<line x1="438.0" y1="214.0" x2="714.0" y2="214.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="432.0" y="218.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">0.0</text>
+<line x1="438.0" y1="150.0" x2="714.0" y2="150.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="432.0" y="154.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">0.5</text>
+<line x1="438.0" y1="86.0" x2="714.0" y2="86.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="432.0" y="90.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">1.0</text>
+<line x1="438.0" y1="86.0" x2="438.0" y2="214.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="438.0" y="229.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">0</text>
+<line x1="493.2" y1="86.0" x2="493.2" y2="214.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="493.2" y="229.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">2</text>
+<line x1="548.4" y1="86.0" x2="548.4" y2="214.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="548.4" y="229.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">4</text>
+<line x1="603.6" y1="86.0" x2="603.6" y2="214.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="603.6" y="229.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">6</text>
+<line x1="658.8" y1="86.0" x2="658.8" y2="214.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="658.8" y="229.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">8</text>
+<line x1="714.0" y1="86.0" x2="714.0" y2="214.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="714.0" y="229.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">10</text>
+<line x1="438.0" y1="214.0" x2="714.0" y2="214.0" stroke="#1f2937" stroke-width="1.3"/>
+<line x1="438.0" y1="86.0" x2="438.0" y2="214.0" stroke="#1f2937" stroke-width="1.3"/>
+<text x="576.0" y="246.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="normal">时间步 t</text>
+<text transform="translate(398.0,150.0) rotate(-90)" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle">末端速度 |v|</text>
+<polyline points="438.0,124.4 479.4,111.6 520.8,198.6 562.2,207.6 603.6,208.9 645.0,203.8 686.4,130.8 714.0,150.0" fill="none" stroke="#ea580c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<polyline points="438.0,118.0 493.2,105.2 548.4,121.8 603.6,127.0 658.8,114.2 714.0,143.6" fill="none" stroke="#16a34a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 3" opacity="1"/>
+<rect x="520.8" y="92.4" width="124.2" height="121.6" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1" stroke-dasharray="3 2" opacity="0.35"/>
+<text x="582.9" y="108.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="bold">犹豫静止段（稀释 Chunk）</text>
+<line x1="444.0" y1="244.0" x2="466.0" y2="244.0" stroke="#ea580c" stroke-width="2.5"/>
+<text x="472.0" y="248.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#1f2937" text-anchor="start" font-weight="normal">人工遥操（含停顿）</text>
+<line x1="444.0" y1="258.0" x2="466.0" y2="258.0" stroke="#16a34a" stroke-width="2.5" stroke-dasharray="6 3"/>
+<text x="472.0" y="262.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#1f2937" text-anchor="start" font-weight="normal">去驻留/合成轨迹</text>
+</svg>

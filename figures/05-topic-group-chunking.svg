@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 0 760 300">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="bold">05 · 混写 Chunk vs Topic-Group 分组 Chunk（随机读取 I/O 放大）</text>
+<text x="16.0" y="290.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">把高频小包信号与大块视频分 Chunk 存放，查询动作/状态时无需解压巨型视频块（Dyna 实测快 2.9×）</text>
+<rect x="22.0" y="48.0" width="716.0" height="100.0" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5 4" opacity="0.55"/>
+<text x="32.0" y="66.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#dc2626" text-anchor="start" font-weight="bold">传统按时间混写：每个 4 MB Chunk 混装 96% 视频 + 4% 动作状态</text>
+<rect x="42.0" y="78.0" width="152.0" height="52.0" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4" opacity="1"/>
+<rect x="46.0" y="82.0" width="130.0" height="44.0" rx="4" fill="#fca5a5" stroke="none" stroke-width="1.4" opacity="1"/>
+<rect x="178.0" y="82.0" width="12.0" height="44.0" rx="2" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="1"/>
+<text x="111.0" y="108.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#1f2937" text-anchor="middle" font-weight="bold">视频 3.84 MB</text>
+<text x="184.0" y="108.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#ffffff" text-anchor="middle" font-weight="bold">S</text>
+<rect x="214.0" y="78.0" width="152.0" height="52.0" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4" opacity="1"/>
+<rect x="218.0" y="82.0" width="130.0" height="44.0" rx="4" fill="#fca5a5" stroke="none" stroke-width="1.4" opacity="1"/>
+<rect x="350.0" y="82.0" width="12.0" height="44.0" rx="2" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="1"/>
+<text x="283.0" y="108.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#1f2937" text-anchor="middle" font-weight="bold">视频 3.84 MB</text>
+<text x="356.0" y="108.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#ffffff" text-anchor="middle" font-weight="bold">S</text>
+<rect x="386.0" y="78.0" width="152.0" height="52.0" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4" opacity="1"/>
+<rect x="390.0" y="82.0" width="130.0" height="44.0" rx="4" fill="#fca5a5" stroke="none" stroke-width="1.4" opacity="1"/>
+<rect x="522.0" y="82.0" width="12.0" height="44.0" rx="2" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="1"/>
+<text x="455.0" y="108.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#1f2937" text-anchor="middle" font-weight="bold">视频 3.84 MB</text>
+<text x="528.0" y="108.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#ffffff" text-anchor="middle" font-weight="bold">S</text>
+<rect x="558.0" y="78.0" width="152.0" height="52.0" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4" opacity="1"/>
+<rect x="562.0" y="82.0" width="130.0" height="44.0" rx="4" fill="#fca5a5" stroke="none" stroke-width="1.4" opacity="1"/>
+<rect x="694.0" y="82.0" width="12.0" height="44.0" rx="2" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="1"/>
+<text x="627.0" y="108.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#1f2937" text-anchor="middle" font-weight="bold">视频 3.84 MB</text>
+<text x="700.0" y="108.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#ffffff" text-anchor="middle" font-weight="bold">S</text>
+<text x="380.0" y="142.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#dc2626" text-anchor="middle" font-weight="bold">想读 160 KB 关节状态 → 被迫整块读取并解压 4 MB（I/O 放大 25×）</text>
+<rect x="22.0" y="164.0" width="716.0" height="108.0" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4" stroke-dasharray="5 4" opacity="0.55"/>
+<text x="32.0" y="182.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#16a34a" text-anchor="start" font-weight="bold">Topic-Group 分组写：视频 Chunk 与 信号 Chunk 物理分家</text>
+<rect x="42.0" y="192.0" width="126.0" height="44.0" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4" opacity="1"/>
+<text x="105.0" y="210.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#1f2937" text-anchor="middle" font-weight="bold">Video Chunk 1</text>
+<text x="105.0" y="225.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#4b5563" text-anchor="middle" font-weight="normal">AV1/H.264 4 MB</text>
+<rect x="184.0" y="192.0" width="126.0" height="44.0" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4" opacity="1"/>
+<text x="247.0" y="210.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#1f2937" text-anchor="middle" font-weight="bold">Video Chunk 2</text>
+<text x="247.0" y="225.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#4b5563" text-anchor="middle" font-weight="normal">AV1/H.264 4 MB</text>
+<rect x="326.0" y="192.0" width="126.0" height="44.0" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4" opacity="1"/>
+<text x="389.0" y="210.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#1f2937" text-anchor="middle" font-weight="bold">Video Chunk 3</text>
+<text x="389.0" y="225.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#4b5563" text-anchor="middle" font-weight="normal">AV1/H.264 4 MB</text>
+<rect x="486.0" y="192.0" width="106.0" height="44.0" rx="8" fill="#e0ecff" stroke="#2563eb" stroke-width="1.4" opacity="1"/>
+<text x="539.0" y="210.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#1f2937" text-anchor="middle" font-weight="bold">Signal Chunk</text>
+<text x="539.0" y="225.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#4b5563" text-anchor="middle" font-weight="normal">状态/动作 256 KB</text>
+<rect x="608.0" y="192.0" width="110.0" height="44.0" rx="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.4" opacity="1"/>
+<text x="663.0" y="210.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#1f2937" text-anchor="middle" font-weight="bold">Event/Meta</text>
+<text x="663.0" y="225.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#4b5563" text-anchor="middle" font-weight="normal">打点/标定 16 KB</text>
+<text x="380.0" y="258.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#16a34a" text-anchor="middle" font-weight="bold">读状态/QC 过滤只扫 Signal Chunk（I/O 放大 ≈ 1×）；实测存储 -68%、随机读快 2.9×</text>
+</svg>

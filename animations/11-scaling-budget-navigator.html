@@ -1,0 +1,44 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>11 · scaling-fitter 采集预算方向盘</title><link rel="stylesheet" href="anim.css"></head><body><main>
+<h1>11 · scaling-fitter 采集预算方向盘</h1>
+<p class="sub">《具身数据采集与管线》第 11 章 · <a href="../lessons/11-mixing-laws-scaling-fitter-and-fleet-loop.html">回到讲义</a></p>
+<div class="row"><button id="play">▶ 播放</button><button id="step">单步</button><button id="reset">重置</button>
+<label>多样性预算占比 <input id="sDiv" type="range" min="0" max="100" value="10"></label></div>
+<div class="panel"><svg id="svg" viewBox="0 0 700 265"></svg></div>
+<div class="stats">
+  <div class="stat"><div class="l">扩场景/物体占比</div><div class="v" id="stPct">-</div></div>
+  <div class="stat"><div class="l">未见场景真机 SR</div><div class="v good" id="stSR">-</div></div>
+  <div class="stat"><div class="l">下一单派单建议</div><div class="v" id="stAct">-</div></div>
+</div>
+<p class="note">同样 200 小时预算：全在老场地重复录很快撞墙（~56%）；把预算拨向新场景与新物体，延续 Lin 等人验证的多样性幂律，未见场景成功率跃升至 82%+。</p>
+</main><script src="anim.js"></script><script>
+const svg=$('svg'),sDiv=$('sDiv');
+const seq=[0,20,40,60,80,100];let idx=0;
+function render(pct){
+  clear(svg);
+  const f=pct/100;
+  const mx=x=>60+x/200*590, my=y=>225-(y-20)/75*175;
+  el('line',{x1:60,y1:225,x2:650,y2:225,stroke:'var(--line)'},svg);
+  el('line',{x1:60,y1:45,x2:60,y2:225,stroke:'var(--line)'},svg);
+  const pSingle=[], pCur=[];
+  for(let x=0;x<=200;x+=10){
+    const srS=32+24*(1-Math.exp(-x/35));
+    const srD=32+58*(1-Math.pow(1+x/45,-0.75));
+    const srMix=(1-f)*srS+f*srD;
+    pSingle.push(`${mx(x).toFixed(1)},${my(srS).toFixed(1)}`);
+    pCur.push(`${mx(x).toFixed(1)},${my(srMix).toFixed(1)}`);
+  }
+  el('polyline',{points:pSingle.join(' '),fill:'none',stroke:'#d85a30','stroke-width':2,'stroke-dasharray':'5 3'},svg);
+  el('polyline',{points:pCur.join(' '),fill:'none',stroke:'#1d9e75','stroke-width':3},svg);
+  const endSR=(1-f)*(32+24*(1-Math.exp(-200/35)))+f*(32+58*(1-Math.pow(1+200/45,-0.75)));
+  el('circle',{cx:650,cy:my(endSR),r:6,fill:'#1d9e75'},svg);
+  txt(`当前策略 200h 终点：${endSR.toFixed(1)}%`,{x:470,y:my(endSR)-10,'font-weight':'600'},svg);
+  txt('单场景重复基线 (~56%)',{x:470,y:my(56)+18,class:'m'},svg);
+  $('stPct').textContent=pct+'%';
+  $('stSR').textContent=endSR.toFixed(1)+'%';
+  $('stAct').textContent=pct<60?'继续扩新场景/物体':'维持高多样性 + 1:1 锚定';
+}
+sDiv.oninput=()=>render(+sDiv.value);
+setupPlayer({reset(){idx=0;sDiv.value=seq[0];render(seq[0])},next(){if(idx>=seq.length-1)return false;idx++;sDiv.value=seq[idx];render(seq[idx]);return true}},1100);
+</script><a href="https://wikieden.github.io/ai-books/" style="position:fixed;right:12px;bottom:12px;z-index:99;padding:4px 10px;border-radius:14px;background:rgba(127,127,127,.18);color:inherit;font:13px/1.6 system-ui,sans-serif;text-decoration:none">← 全部讲义书</a>
+</body></html>

@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>《具身数据采集与管线》复习卡片 · 具身数据采集与管线</title>
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
+<style>:root{--bg:#fbfbfa;--fg:#1f2328;--mute:#5d6470;--line:#e3e5e8;--card:#fff;--acc:#2f6fdf;--code:#f2f3f5;--quote:#f4f6fa;--fs:16px}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#15181d;--fg:#e4e7ec;--mute:#9aa3b2;--line:#2c323b;--card:#1c2026;--acc:#7aa7ff;--code:#22272f;--quote:#1b2029}}
+:root[data-theme="light"]{--bg:#fbfbfa;--fg:#1f2328;--mute:#5d6470;--line:#e3e5e8;--card:#fff;--acc:#2f6fdf;--code:#f2f3f5;--quote:#f4f6fa}
+:root[data-theme="dark"]{--bg:#15181d;--fg:#e4e7ec;--mute:#9aa3b2;--line:#2c323b;--card:#1c2026;--acc:#7aa7ff;--code:#22272f;--quote:#1b2029}
+:root[data-theme="sepia"]{--bg:#f6efe1;--fg:#3b3127;--mute:#7a6a58;--line:#e2d6bf;--card:#fbf6ec;--acc:#a0522d;--code:#ece2cd;--quote:#efe5d2}
+:root[data-theme="green"]{--bg:#e3eddf;--fg:#22301f;--mute:#566650;--line:#c9d8c3;--card:#eef5eb;--acc:#2e7d4f;--code:#d6e4d0;--quote:#dae7d5}
+:root[data-theme="navy"]{--bg:#0f1a2b;--fg:#dde6f3;--mute:#93a4bd;--line:#23324a;--card:#15233a;--acc:#6cc4ff;--code:#1a2a44;--quote:#16243b}
+:root[data-fs="s"]{--fs:15px}
+:root[data-fs="m"]{--fs:16px}
+:root[data-fs="l"]{--fs:18px}
+:root[data-fs="xl"]{--fs:20px}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:var(--fs)/1.75 -apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif}
+a{color:var(--acc)}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header.top .in{max-width:860px;margin:0 auto;padding:10px 16px;display:flex;gap:6px 16px;align-items:center;flex-wrap:wrap;font-size:14px}
+header.top .brand{font-weight:600;color:var(--fg);text-decoration:none;margin-right:auto}
+header.top a{text-decoration:none}
+.prefs{display:inline-flex;gap:4px;align-items:center}
+.prefs button,.prefs select,#nav-toggle{font:inherit;font-size:13px;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:2px 8px;cursor:pointer}
+main{max-width:860px;margin:0 auto;padding:24px 16px 72px;overflow-wrap:anywhere}
+h1{font-size:1.75em;line-height:1.35;margin:8px 0 16px} h2{font-size:1.375em;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)} h3{font-size:1.125em;margin:28px 0 8px}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1180px;margin:0 auto}
+.layout main{margin:0;max-width:880px}
+nav.side{position:sticky;top:49px;align-self:start;max-height:calc(100vh - 49px);overflow-y:auto;padding:20px 8px 40px 16px;border-right:1px solid var(--line);font-size:14px;line-height:1.5}
+nav.side .h{font-weight:600;color:var(--mute);margin:4px 8px 8px;font-size:13px}
+nav.side a{display:block;padding:5px 8px;border-radius:6px;color:var(--fg);text-decoration:none}
+nav.side a:hover{background:var(--code)} nav.side a.cur{background:var(--quote);color:var(--acc);font-weight:600}
+nav.side a .n{color:var(--mute);margin-right:6px;font-variant-numeric:tabular-nums}
+#nav-toggle{display:none}
+@media (max-width:960px){.layout{display:block} nav.side{display:none;position:fixed;z-index:6;top:49px;left:0;bottom:0;width:min(300px,85vw);max-height:none;background:var(--bg);box-shadow:2px 0 12px rgba(0,0,0,.2)} nav.side.open{display:block} #nav-toggle{display:inline-block}}
+.run{display:flex;flex-wrap:wrap;align-items:center;gap:4px 0;margin:4px 0 12px}
+.run details{flex-basis:100%;margin:6px 0 0;font-size:.94em}
+img{max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff}
+blockquote{margin:16px 0;padding:10px 16px;background:var(--quote);border-left:3px solid var(--acc);border-radius:4px;color:var(--mute)}
+blockquote p{margin:4px 0}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.9em}
+pre{background:var(--code);padding:12px 14px;border-radius:8px;overflow-x:auto} pre code{padding:0;background:none}
+table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%;margin:12px 0;font-size:.94em}
+th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{background:var(--code)}
+details{border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin:8px 0;background:var(--card)}
+details[open]{padding-bottom:10px} summary{cursor:pointer;color:var(--acc);font-weight:500}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.btn{display:inline-block;margin:4px 8px 4px 0;padding:6px 14px;border:1px solid var(--acc);border-radius:999px;text-decoration:none;font-size:14px}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:16px 0}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;color:inherit;text-decoration:none}
+.card:hover{border-color:var(--acc)} .card img{border:0;border-bottom:1px solid var(--line);border-radius:0;aspect-ratio:16/10;object-fit:contain;width:100%}
+.card .no{color:var(--mute);font-size:13px;padding:8px 12px 0} .card .t{padding:0 12px 12px;font-weight:500;line-height:1.5}
+.lead{font-size:1.06em;color:var(--mute)}
+footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font-size:13px}
+</style>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"],["$$","$$"]],processEscapes:true,processEnvironments:true}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+</head><body>
+<header class="top"><div class="in">
+<a class="brand" href="index.html">具身数据采集与管线</a>
+<a href="lessons/index.html">讲义目录</a>
+<a href="animations/index.html">动画</a>
+<a href="review.html">复习卡片</a>
+<a href="lessons/appendix-glossary.html">缩写表</a>
+<a href="https://wikieden.github.io/ai-books/glossary.html">全局词汇</a>
+<a href="https://wikieden.github.io/ai-books/">← 全部讲义书</a>
+<span class="prefs" title="字号与主题"><button type="button" data-fs-step="-1" aria-label="字号变小">A−</button><button type="button" data-fs-step="1" aria-label="字号变大">A+</button><select id="ab-theme" aria-label="主题色"><option value="">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option><option value="sepia">米黄护眼</option><option value="green">豆沙绿护眼</option><option value="navy">夜蓝</option></select></span>
+</div></header>
+<main>
+<h1 id="_1">《具身数据采集与管线》复习卡片</h1>
+<blockquote>
+<p>间隔复习规则：新卡片第 1 天复习，答对后间隔依次拉长到 3 天 → 7 天 → 14 天 → 30 天；答错或卡壳重置回 1 天。<br />
+本书卡片编号 <code>DP01</code>–<code>DP36</code>（共 36 张，每章 3 张）。</p>
+</blockquote>
+<hr />
+<h2 id="ch01ch03">第一部分：四轨飞轮与采集硬件（Ch01–Ch03）</h2>
+<h3 id="dp01">DP01 · 四轨数据飞轮的分工与等效小时</h3>
+<p>为什么不能只靠单一 <code>robot</code> 真机遥操作堆出通用泛化？写出等效有效小时折算公式 <span class="arithmatex">\(H_{\text{eff}}\)</span>，并说明四轨各自承担什么角色。</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li>真机遥操作单价高（~$180/h）、部署受硬件数量限制，很难独自撑起万小时级多场景泛化。</li>
+<li>等效小时公式：<span class="arithmatex">\(H_{\text{eff}} = \sum_{k \in \{\text{robot},\text{device},\text{human},\text{sim}\}} \eta_k \cdot p_k \cdot H_k^{\text{raw}}\)</span>（<span class="arithmatex">\(p_k\)</span> 为过审率，<span class="arithmatex">\(\eta_k\)</span> 为相对真机精策划小时的折算系数）。</li>
+<li>分工：<code>robot</code> 是高精度物理锚点与车队回流载体；<code>device</code> 以低成本提供同构动作真值；<code>human</code> 以最低单价撑起万小时级场景与物体广度；<code>sim</code> 通过少样本增殖与评测 CI 填补中层规模。</li>
+</ul>
+</details>
+<ul>
+<li>来源：<a href="lessons/01-data-flywheel-and-tracks.html">第 01 章 · 具身数据飞轮全景与四轨架构</a></li>
+<li>加入日期：2026-12-07</li>
+<li>复习记录：未复习</li>
+</ul>
+<h3 id="dp02-vs">DP02 · 接口对齐 vs 表征对齐</h3>
+<p>比较「接口对齐」和「表征对齐」两条数据哲学的核心差异，各自把误差留在了哪一端？</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li><strong>接口对齐</strong>（如 UMI、TwinDEX 外骨骼）：采集端与机器人末端保持几何同构，把跨形态误差挡在<strong>硬件采集层</strong>，动作真值保真度高，但受硬件制造与穿戴门槛限制。</li>
+<li><strong>表征对齐</strong>（如第一视角头戴视频 + 手姿重定向 / 潜动作）：采集端极轻便、规模无上限，但把跨形态和缺失接触力的误差推给了<strong>算法与伪标签层</strong>，必须配合少量 <code>robot</code> 轨物理锚定。</li>
+</ul>
+</details>
+<ul>
+<li>来源：<a href="lessons/01-data-flywheel-and-tracks.html">第 01 章 · 具身数据飞轮全景与四轨架构</a></li>
+<li>加入日期：2026-12-07</li>
+<li>复习记录：未复习</li>
+</ul>
+<h3 id="dp03">DP03 · 四级数据粒度与六段总线</h3>
+<p>写出具身数据平台从粗到细的四级粒度，以及从采集到回流的六段总线顺序。</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li>四级粒度：<code>session</code>（班次/同一台设备同一次标定）→ <code>episode</code>（完整单次任务轨迹）→ <code>segment</code>（2–5 秒原子子任务）→ <code>clip</code>（训练窗口或物理提示切片）。</li>
+<li>六段总线：<code>record</code>（机上录制）→ <code>ingest</code>（幂等入湖）→ <code>curate</code>（策展质检）→ <code>export</code>（训练态导出）→ <code>train</code>（配比训练）→ <code>fleet</code>（真机部署与回流）。</li>
+</ul>
+</details>
+<ul>
+<li>来源：<a href="lessons/01-data-flywheel-and-tracks.html">第 01 章 · 具身数据飞轮全景与四轨架构</a></li>
+<li>加入日期：2026-12-07</li>
+<li>复习记录：未复习</li>
+</ul>
+<h3 id="dp04-f_1f_5">DP04 · 采集设备五因子评估框（<span class="arithmatex">\(F_1\)</span>–<span class="arithmatex">\(F_5\)</span>）</h3>
+<p>列出评估任意具身采集硬件的五个因子 <span class="arithmatex">\(F_1\)</span>–<span class="arithmatex">\(F_5\)</span>，并说明为什么不存在五个维度全满分的设备。</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li><span class="arithmatex">\(F_1\)</span> 运动学同构、<span class="arithmatex">\(F_2\)</span> 本体不入画（观测同构）、<span class="arithmatex">\(F_3\)</span> 接触与力真值、<span class="arithmatex">\(F_4\)</span> 穿戴自然度与部署成本、<span class="arithmatex">\(F_5\)</span> 手部自由度上限。</li>
+<li>物理权衡决定它们互斥：要高同构与多自由度编码器（<span class="arithmatex">\(F_1, F_3, F_5\)</span>）就会增加重量与成本（压低 <span class="arithmatex">\(F_4\)</span>）；要裸手轻便规模化（<span class="arithmatex">\(F_4, F_5\)</span> 满分）就会让完整人手入画且缺失接触力传感器（压低 <span class="arithmatex">\(F_1, F_2, F_3\)</span>）。</li>
+</ul>
+</details>
+<ul>
+<li>来源：<a href="lessons/02-capture-devices-and-isomorphism.html">第 02 章 · 采集设备构型学</a></li>
+<li>加入日期：2026-12-07</li>
+<li>复习记录：未复习</li>
+</ul>
+<h3 id="dp05-umi">DP05 · UMI 三个关键几何设计</h3>
+<p>原版 UMI 手持夹爪为什么同时配了 155° 鱼眼相机、左右侧镜和指尖 fiducial 标记？各自解决什么问题？</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li><strong>155° 超广角鱼眼</strong>：在贴近手腕的近距离下把操作物与周围桌面环境同框收入，保证视觉上下文不丢且人手完全不入画。</li>
+<li><strong>左右侧镜</strong>：单目相机通过镜面反射引入虚拟基线 <span class="arithmatex">\(B\)</span>，用 <span class="arithmatex">\(Z = B f / d\)</span> 提供隐式双目立体深度。</li>
+<li><strong>指尖 fiducial 标记 + 软指</strong>：连续追踪夹爪开度 <span class="arithmatex">\(w = \Delta u \cdot Z / f - 2\delta_{\text{pad}}\)</span>，且软指压缩形变隐式编码了抓握接触力。</li>
+</ul>
+</details>
+<ul>
+<li>来源：<a href="lessons/02-capture-devices-and-isomorphism.html">第 02 章 · 采集设备构型学</a></li>
+<li>加入日期：2026-12-07</li>
+<li>复习记录：未复习</li>
+</ul>
+<h3 id="dp06-twindex-7a2p-sunday-skill-transform">DP06 · TwinDEX 7A2P 甜蜜点与 Sunday Skill Transform</h3>
+<p>为什么 TwinDEX 选「三指 7 主动 + 2 被动」而非全驱动五指手？Sunday 孪生手套为什么必须加一层 <code>Skill Transform</code>？</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li>6A0P 缺少屈伸耦合难以捏起薄片，全驱动五指外骨骼又过重过贵；7A2P 在轻量化穿戴与逐指关节编码器真值之间达到甜蜜点，实现零重定向映射。</li>
+<li>Sunday 软手套虽复刻夹爪几何，但头戴视角里仍能看到人的手腕与前臂（<span class="arithmatex">\(F_2\)</span> 不满分），需要 <code>Skill Transform</code> 模块在训练/推理前把人体形态归一化为机器人外观。</li>
+</ul>
+</details>
+<ul>
+<li>来源：<a href="lessons/02-capture-devices-and-isomorphism.html">第 02 章 · 采集设备构型学</a></li>
+<li>加入日期：2026-12-07</li>
+<li>复习记录：未复习</li>
+</ul>
+<h3 id="dp07-pm-5text-s">DP07 · 人工接管打点规范与 <span class="arithmatex">\(\pm 5\text{ s}\)</span> 纠错窗口</h3>
+<p>车队自主运行被人工接管时，<code>/event/intervention</code> 的时间戳精度要求是多少？为什么接管前后 <span class="arithmatex">\(\pm 5\text{ s}\)</span> 是最值钱的训练素材？</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li>精度要求 <span class="arithmatex">\(\le 1\)</span> 个控制周期（通常 <span class="arithmatex">\(\le 10\text{ ms}\)</span>），且由遥操作站实时写入（绝不靠事后人工回忆补标）。</li>
+<li>接管前 <span class="arithmatex">\(-5\text{ s}\)</span> 记录了策略开始跑偏的 OOD 苗头，接管段给出专家即时纠错动作，交还后 <span class="arithmatex">\(+5\text{ s}\)</span> 验证恢复稳态；这组边界样本正是 DAgger 与 RECAP 经验后训练价值密度最高的燃料。</li>
+</ul>
+</details>
+<ul>
+<li>来源：<a href="lessons/03-teleop-takeover-and-sim-amplification.html">第 03 章 · 真机遥操作、接管打点与仿真增殖</a></li>
+<li>加入日期：2026-12-07</li>
+<li>复习记录：未复习</li>
+</ul>
+<h3 id="dp08-dexmimicgen">DP08 · DexMimicGen 物体中心刚体变换公式</h3>
+<p>写出 DexMimicGen 把 1 条种子演示增殖到新物体位姿的核心变换公式，并说明为什么必须记录 <code>parent_episode_id</code>。</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li>公式：<span class="arithmatex">\(T_{\text{new}}(t) = T_{\text{obj,new}} \, T_{\text{obj,demo}}^{-1} \, T_{\text{ee,demo}}(t)\)</span>，保持末端相对物体的局部轨迹不变，再经仿真物理碰撞与任务成功校验放行。</li>
+<li>记录 <code>parent_episode_id</code> 是为了<strong>血缘传导</strong>：一旦后续策展发现某条种子演示有标定错位或质量缺陷（<code>reject_*</code>），从它增殖出的几百条仿真轨迹可自动联动降级，避免污染训练集。</li>
+</ul>
+</details>
+<ul>
+<li>来源：<a href="lessons/03-teleop-takeover-and-sim-amplification.html">第 03 章 · 真机遥操作、接管打点与仿真增殖</a></li>
+<li>加入日期：2026-12-07</li>
+<li>复习记录：未复习</li>
+</ul>
+<h3 id="dp09-action-chunk">DP09 · 静止对准段稀释动作块（Action Chunk）监督</h3>
+<p>为什么在精细叠积木等任务中，去掉犹豫停顿的合成轨迹有时反而训出比人工遥操更高的成功率？</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li>人工遥操作在精对准前常出现大量微抖与长时间静止驻留帧（速度 <span class="arithmatex">\(\|v_t\| \approx 0\)</span>）。</li>
+<li>动作分块（Action Chunking）策略预测未来 <span class="arithmatex">\(H\)</span> 步轨迹；若训练集中 60% 的窗口被零速度驻留段占据，回归/流匹配梯度会被严重拖向「原地不动」，导致推理时卡死停滞。帧级静止裁剪或干净合成轨迹能恢复有效运动梯度。</li>
+</ul>
+</details>
+<ul>
+<li>来源：<a href="lessons/03-teleop-takeover-and-sim-amplification.html">第 03 章 · 真机遥操作、接管打点与仿真增殖</a></li>
+<li>加入日期：2026-12-07</li>
+<li>复习记录：未复习</li>
+</ul>
+<hr />
+<h2 id="ch04ch06">第二部分：时钟同步、录制存储与统一契约（Ch04–Ch06）</h2>
+<h3 id="dp10-publish_time-vs-log_time">DP10 · <code>publish_time</code> 曝光中点 vs <code>log_time</code></h3>
+<p>相机帧的 <code>publish_time</code> 应该定义为什么时刻？为什么绝不能用写盘时的 <code>log_time</code> 给视觉和动作对齐？</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li><code>publish_time</code> 应定义为单调时钟下的<strong>曝光中点</strong> <span class="arithmatex">\(t_{\text{pub}} = t_{\text{sof}} + t_{\text{exp}} / 2\)</span>。</li>
+<li><code>log_time</code> 混入了 ISP 处理、H.264 编码缓冲与操作系统调度带来的 15–40 ms 不可预测抖动，在 200 Hz（5 ms/步）动作控制下会造成 3–8 步的标签错位。</li>
+</ul>
+</details>
+<ul>
+<li>来源：<a href="lessons/04-clock-domains-and-time-sync.html">第 04 章 · 多流时间基准与跨时钟域同步</a></li>
+<li>加入日期：2026-12-07</li>
+<li>复习记录：未复习</li>
+</ul>
+<h3 id="dp11-200-hz">DP11 · 200 Hz 动作专家的同步误差预算与四级同步手段</h3>
+<p>写出 200 Hz 动作专家倒推的三条同步预算阈值，以及从高到低的四级时钟同步手段。</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li>误差预算：视觉↔动作 <span class="arithmatex">\(\le 5\text{ ms}\)</span>（1 步）、IMU↔视觉 <span class="arithmatex">\(\le 2\text{ ms}\)</span>、多相机间 <span class="arithmatex">\(\le 1\text{ ms}\)</span>。</li>
+<li>四级手段：① GPIO 硬件触发（<span class="arithmatex">\(&lt;0.1\text{ ms}\)</span>）&gt; ② PTP IEEE 1588 网口对时（<span class="arithmatex">\(&lt;0.1\text{ ms}\)</span>）&gt; ③ 同 SoC 单调时钟（<span class="arithmatex">\(1\text{–}5\text{ ms}\)</span>）&gt; ④ 无硬同步外部设备走事后互相关校准。</li>
+</ul>
+</details>
+<ul>
+<li>来源：<a href="lessons/04-clock-domains-and-time-sync.html">第 04 章 · 多流时间基准与跨时钟域同步</a></li>
+<li>加入日期：2026-12-07</li>
+<li>复习记录：未复习</li>
+</ul>
+<h3 id="dp12">DP12 · 晶振线性漂移拟合与告警门槛</h3>
+<p>事后同步外部相机与 IMU 时，如何同时求出初始偏移 <span class="arithmatex">\(\delta_0\)</span> 和晶振漂移率 <span class="arithmatex">\(\alpha\)</span>？超过多少漂移率应打 <code>flag:clock_drift</code>？</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li>把长轨迹切成若干时间窗，在每窗内计算 IMU 角速度与视觉光流角速度的归一化互相关（NCC）峰值滞后 <span class="arithmatex">\(\hat{\Delta t}(t_m)\)</span>，再做最小二乘线性拟合 <span class="arithmatex">\(\Delta t(t) = \delta_0 + \alpha t\)</span>。</li>
+<li>当 <span class="arithmatex">\(|\alpha| &gt; 1.0\text{ ms/min}\)</span>（约 <span class="arithmatex">\(16.7\text{ ppm}\)</span>）时，说明晶振异常或掉帧严重，触发 <code>flag:clock_drift</code> 告警。</li>
+</ul>
+</details>
+<ul>
+<li>来源：<a href="lessons/04-clock-domains-and-time-sync.html">第 04 章 · 多流时间基准与跨时钟域同步</a></li>
+<li>加入日期：2026-12-07</li>
+<li>复习记录：未复习</li>
+</ul>
+<h3 id="dp13">DP13 · 有界队列优先级丢弃与断电恢复数学账</h3>
+<p>机上录制端磁盘突发卡顿时应该先丢什么、绝不丢什么？按 <code>1 s chunk flush + 5 s fsync</code> 落盘时，突然断电最多损失多少数据、缺少尾部索引怎么恢复？</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li>优先级顺序：<strong>P0 动作/状态/关键帧（绝不丢）&gt; P1 主视角相机 &gt; P2 辅助相机/触觉 &gt; P3 预览流/健康遥测（满 60% 最先丢）</strong>。</li>
+<li>断电最多丢失最后一个尚未 <code>fsync</code> 的 <span class="arithmatex">\(\le 5\text{ s}\)</span> 窗口；缺尾部 Summary 索引时，从文件头顺序扫描每个 chunk 头并校验 CRC32，保留全部校验通过的完整 chunk，截断末个残块即可重建索引。</li>
+</ul>
+</details>
+<ul>
+<li>来源：<a href="lessons/05-onboard-recorder-and-mcap-storage.html">第 05 章 · 机上录制端与 MCAP 采集态容器</a></li>
+<li>加入日期：2026-12-07</li>
+<li>复习记录：未复习</li>
+</ul>
+<h3 id="dp14-3-1080p-256-gb">DP14 · 3 路 1080p 录制端带宽与 256 GB 环形盘算账</h3>
+<p>3 路 1080p30 H.264（每路 8 Mbps）加 1 Mbps 高频信号，每秒写盘多少 MB、每小时占多少 GB？256 GB 磁盘留 15% 余量能撑几个 4 小时班次？何时才允许覆盖旧数据？</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li>总码率 <span class="arithmatex">\(3 \times 8 + 1 = 25\text{ Mbps} = 3.125\text{ MB/s} = 11.25\text{ GB/h}\)</span>。</li>
+<li><span class="arithmatex">\(256 \times 0.85 / 11.25 \approx 19.34\text{ h}\)</span>，可撑约 <span class="arithmatex">\(4.8\)</span> 个 4 小时班次。</li>
+<li>环形缓冲覆盖铁律：只有收到云端对象存储返回的 <strong>SHA-256 哈希核验回执</strong>后，本地旧分段才允许被淘汰覆盖。</li>
+</ul>
+</details>
+<ul>
+<li>来源：<a href="lessons/05-onboard-recorder-and-mcap-storage.html">第 05 章 · 机上录制端与 MCAP 采集态容器</a></li>
+<li>加入日期：2026-12-07</li>
+<li>复习记录：未复习</li>
+</ul>
+<h3 id="dp15-topic-group-chunking-29">DP15 · Topic-Group Chunking 为什么能快 2.9 倍？</h3>
+<p>把视频和动作状态混写在同一个 4 MB MCAP chunk 里有什么弊端？Topic-Group 分组存储怎样解决？</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li>混写 chunk 中视频占 96%（3.84 MB）、状态仅占 4%（0.16 MB）；做 QC 过滤或读轨迹统计时被迫把整块视频读出并解压，I/O 放大高达 <span class="arithmatex">\(25\times\)</span>。</li>
+<li><strong>Topic-Group Chunking</strong> 把视频流与高频信号流分写到各自独立的 chunk：读取动作状态只需扫描小体积 Signal Chunk（I/O 放大 <span class="arithmatex">\(\approx 1\times\)</span>），实测存储减少 68%、随机读延迟快 <span class="arithmatex">\(2.9\times\)</span>。</li>
+</ul>
+</details>
+<ul>
+<li>来源：<a href="lessons/05-onboard-recorder-and-mcap-storage.html">第 05 章 · 机上录制端与 MCAP 采集态容器</a></li>
+<li>加入日期：2026-12-07</li>
+<li>复习记录：未复习</li>
+</ul>
+<h3 id="dp16">DP16 · 入湖五态状态机与三元幂等键</h3>
+<p>写出入湖流水线（Ingest）的五个状态，以及防止断网重试写入重复脏数据的三元幂等键。</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li>五态：<code>uploaded</code> → <code>verified</code> → <code>aligned</code> → <code>transcoded</code>（AV1 + LeRobot v3 分片）→ <code>ingested</code>；超过 3 次指数退避仍失败进死信队列（DLQ）隔离。</li>
+<li>三元幂等键：<code>(episode_id, content_hash, ingest_version)</code>——同一原始文件重复上传直接命中跳过，但升级入湖逻辑版本号时允许安全重跑。</li>
+</ul>
+</details>
+<ul>
+<li>来源：<a href="lessons/06-ingest-and-lerobot-v3-schema.html">第 06 章 · 入湖流水线与 LeRobotDataset v3 训练态映射</a></li>
+<li>加入日期：2026-12-07</li>
+<li>复习记录：未复习</li>
+</ul>
+<h3 id="dp17">DP17 · 分层采样率对齐（为什么不全局重采样视频？）</h3>
+<p>主表锚定 100 Hz 动作频率时，30 Hz 视频流该如何对齐？为什么不能把视频强行插帧上采到 100 Hz，也不能把动作下采到 30 Hz？</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li>把高频传感器信号线性插值到 100 Hz 主轴，而 30 Hz 视频只存最近不晚于当前步的帧索引，并显式记录帧龄差 <span class="arithmatex">\(\Delta t_{\text{cam}} = t_{\text{step}} - t_{\text{frame}}\)</span>。</li>
+<li>强行把视频插帧到 100 Hz 会让存储暴涨 3.3 倍且引入伪影；把动作下采到 30 Hz 会毁掉高频灵巧操作与 FAST 频域分词的细节。</li>
+</ul>
+</details>
+<ul>
+<li>来源：<a href="lessons/06-ingest-and-lerobot-v3-schema.html">第 06 章 · 入湖流水线与 LeRobotDataset v3 训练态映射</a></li>
+<li>加入日期：2026-12-07</li>
+<li>复习记录：未复习</li>
+</ul>
+<h3 id="dp18-96-199">DP18 · 96 维物理槽位掩码与 1%–99% 分位数归一化</h3>
+<p>为什么跨具身统一动作向量要配二值 <code>action_mask</code>？为什么归一化用 1%–99% 分位数而不用 Min-Max？</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li>单臂机器人没有左臂和底盘，缺失槽位填 0 后必须置 <code>action_mask = 0</code>，在计算损失时屏蔽这些维度的梯度，防止模型把缺失关节当成「永远静止在 0」去学。</li>
+<li>Min-Max 对单个传感器跳变毛刺极度敏感（一个异常值 50 会把正常区间压扁成一条直线）；1%–99% 分位数配合 <code>clip(-1, 1)</code> 能抗住极端离群点。</li>
+</ul>
+</details>
+<ul>
+<li>来源：<a href="lessons/06-ingest-and-lerobot-v3-schema.html">第 06 章 · 入湖流水线与 LeRobotDataset v3 训练态映射</a></li>
+<li>加入日期：2026-12-07</li>
+<li>复习记录：未复习</li>
+</ul>
+<hr />
+<h2 id="ch07ch09">第三部分：级联策展、伪标签与防泄漏（Ch07–Ch09）</h2>
+<h3 id="dp19-l1l4">DP19 · 策展第一铁律与 L1–L4 级联成本金字塔</h3>
+<p>为什么数据清洗「只打 <code>quality_flags</code> 不物理删 raw」？四层级联质量门（L1–L4）为什么按算力成本递增排列？</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li>raw 永不物理删除并把算子版本与权重哈希记入 lineage，是因为今天被判不合格的片段（如轻度抖动或旧手姿模型失败）在明天算法升级后可能被重新抢救出来，且支持随时回滚消融。</li>
+<li>L1（CPU 规则 ~<span class="arithmatex">\(0.02/h）先拦掉 35% 丢帧/静止/跳变坏片，再进 L2（轻量检测 ~\)</span>0.15/h）→ L3（SLAM/手姿 ~<span class="arithmatex">\(0.80/h）→ L4（VLM 联系图 ~\)</span>2.40/h），万小时清洗账单可直省 50%+。</li>
+</ul>
+</details>
+<ul>
+<li>来源：<a href="lessons/07-cascaded-qc-and-cleaning-gates.html">第 07 章 · 级联质量门与清洗算法选型</a></li>
+<li>加入日期：2026-12-07</li>
+<li>复习记录：未复习</li>
+</ul>
+<h3 id="dp20-mahalanobis">DP20 · 马氏距离（Mahalanobis）抓坏标定设备</h3>
+<p>为什么在多台采集设备群体里揪出外参松动的单台机器，要用马氏距离 <span class="arithmatex">\(D_M(x) = \sqrt{(x-\mu)^\top \Sigma^{-1}(x-\mu)}\)</span> 而不是欧氏距离？</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li>重投影误差与 IMU 零偏等指标之间量纲不同且存在强相关性，欧氏距离把误差分布当成各向同性的圆球，会漏掉「每维单独看不极端、但组合违背群体相关规律」的坏标定设备。</li>
+<li>马氏距离用协方差逆矩阵 <span class="arithmatex">\(\Sigma^{-1}\)</span> 沿主轴归一化，能把违背相关椭圆的异常设备（如 <span class="arithmatex">\(D_M &gt; 3\)</span>）一眼揪出。</li>
+</ul>
+</details>
+<ul>
+<li>来源：<a href="lessons/07-cascaded-qc-and-cleaning-gates.html">第 07 章 · 级联质量门与清洗算法选型</a></li>
+<li>加入日期：2026-12-07</li>
+<li>复习记录：未复习</li>
+</ul>
+<h3 id="dp21">DP21 · 众包采集反欺诈的三道防线</h3>
+<p>外包大规模第一视角或手持采集时，常见哪两类作弊行为？管线和结算机制如何封堵？</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li>常见作弊：对着屏幕翻拍旧视频、不同账户重复上传相似视频、长时间原地空转凑时长。</li>
+<li>三道防线：① 频域摩尔纹检测抓翻拍；② 跨账户全局向量相似度碰撞抓重复搬运；③ 结算机制强制「按过审有效分钟计酬」，从经济动机上消灭注水。</li>
+</ul>
+</details>
+<ul>
+<li>来源：<a href="lessons/07-cascaded-qc-and-cleaning-gates.html">第 07 章 · 级联质量门与清洗算法选型</a></li>
+<li>加入日期：2026-12-07</li>
+<li>复习记录：未复习</li>
+</ul>
+<h3 id="dp22">DP22 · 子任务切分两步解耦与两把验收尺子</h3>
+<p>为什么子任务标注要「先物理信号定边界，再 VLM 填结构化槽位」？为什么光看 Boundary F1 会被欠分割骗过去？</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li>VLM 直接猜帧号容易漂移且有幻觉；先按「夹爪/力跳变 &gt; 手物接触 &gt; 速度极小值 &gt; VLM 合并」定死物理边界，再让 VLM 填动作/物体/目标槽位，精度与稳定性都高得多。</li>
+<li>4 段真值若漏切中间 1 个切点变成 3 段，5 个边界中仍有 4 个命中（Boundary F1 = 88.9% 虚高），但按整段一对一匹配 <span class="arithmatex">\(\text{IoU} \ge 0.75\)</span> 只有 2 段过关（Segment F1@0.75 = 57.1%），立刻暴露欠分割。</li>
+</ul>
+</details>
+<ul>
+<li>来源：<a href="lessons/08-subtask-segmentation-and-pseudo-labels.html">第 08 章 · 子任务分割、事后分层标注与人类视频伪标签工厂</a></li>
+<li>加入日期：2026-12-07</li>
+<li>复习记录：未复习</li>
+</ul>
+<h3 id="dp23">DP23 · 头戴视频的相机自运动解耦公式</h3>
+<p>为什么不能直接把第一视角画面里估计出的手腕坐标差分当成手部速度？写出世界系手部位姿的解耦公式。</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li>头戴相机随人转头点头剧烈晃动，相机系手腕位姿 <span class="arithmatex">\(T_{C\leftarrow H}(t)\)</span> 混入了大量头部自运动假速度。</li>
+<li>必须先用 VIO/SLAM 求出相机在世界系下的位姿 <span class="arithmatex">\(T_{W\leftarrow C}(t)\)</span>，再用刚体链式乘法解耦：<span class="arithmatex">\(T_{W\leftarrow H}(t) = T_{W\leftarrow C}(t) \, T_{C\leftarrow H}(t)\)</span>。</li>
+</ul>
+</details>
+<ul>
+<li>来源：<a href="lessons/08-subtask-segmentation-and-pseudo-labels.html">第 08 章 · 子任务分割、事后分层标注与人类视频伪标签工厂</a></li>
+<li>加入日期：2026-12-07</li>
+<li>复习记录：未复习</li>
+</ul>
+<h3 id="dp24">DP24 · 伪标签六因子乘积质量分与金标准刻度</h3>
+<p>为什么人类视频伪标签质量分采用乘积 <span class="arithmatex">\(Q = \prod_{j=1}^6 q_j\)</span> 而非加权平均？如何验证这个分数真的和动作误差相关？</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li>乘积具有「一票短板效应」：只要手部遮挡、SLAM 跟丢或骨长畸变中任意一项跌到 0.2，总分立刻被压低，不会像加权平均那样被其他 5 项高分掩盖。</li>
+<li>用同一操作员同时佩戴头戴相机与 UMI/动捕手套采小批金标准配对数据，检验质量分 <span class="arithmatex">\(Q\)</span> 与真实位姿负误差的 Spearman 秩相关 <span class="arithmatex">\(\rho \ge 0.5\)</span>。</li>
+</ul>
+</details>
+<ul>
+<li>来源：<a href="lessons/08-subtask-segmentation-and-pseudo-labels.html">第 08 章 · 子任务分割、事后分层标注与人类视频伪标签工厂</a></li>
+<li>加入日期：2026-12-07</li>
+<li>复习记录：未复习</li>
+</ul>
+<h3 id="dp25">DP25 · 两层余弦去重与时序重排</h3>
+<p>向量去重时 <code>&gt;0.95</code> 和 <code>0.85–0.95</code> 两个区间分别怎么处理？为什么物理提示检索还要加原生视频时序重排？</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li><code>&gt;0.95</code> 判为近重复，连通分量内只留质量分最高 1 条（同操作员阈值更严、跨操作员放宽）；<code>0.85–0.95</code> 判为语义重复，保留样本但在采样器中降权（如 0.5）。</li>
+<li>帧池化图像向量丢掉了时间顺序，分不清「顺时针拧开」和「逆时针拧紧」，物理提示检索必须加一层视频时序重排。</li>
+</ul>
+</details>
+<ul>
+<li>来源：<a href="lessons/09-dedup-rebalancing-and-leakage-guard.html">第 09 章 · 向量去重、四轴多样性再平衡与防评测泄漏</a></li>
+<li>加入日期：2026-12-07</li>
+<li>复习记录：未复习</li>
+</ul>
+<h3 id="dp26-w_g-propto-n_gp-n_texteff">DP26 · 幂采样重平衡 <span class="arithmatex">\(w_g \propto n_g^p\)</span> 与有效簇数 <span class="arithmatex">\(N_{\text{eff}}\)</span></h3>
+<p>写出带温度指数 <span class="arithmatex">\(p\)</span> 的幂采样权重公式，说明 <span class="arithmatex">\(\pi_0\)</span>（<span class="arithmatex">\(p=0.43\)</span>）和 Wall-OSS（<span class="arithmatex">\(p=0.5\)</span>）为什么选在 <span class="arithmatex">\((0, 1)\)</span> 之间，以及为什么要加单簇上限 <span class="arithmatex">\(w_{\max}\)</span>。</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li><span class="arithmatex">\(w_g = n_g^p / \sum_k n_k^p\)</span>，有效簇数 <span class="arithmatex">\(N_{\text{eff}} = \exp\bigl(-\sum_g w_g \ln w_g\bigr)\)</span>。</li>
+<li><span class="arithmatex">\(p=1\)</span> 会让简单头部任务垄断梯度，<span class="arithmatex">\(p=0\)</span> 又会把极小噪声簇过度过拟合；<span class="arithmatex">\(p \in [0.43, 0.5]\)</span> 是兼顾覆盖与方差的甜点区；再加迭代上限 <span class="arithmatex">\(w_{\max}\)</span> 裁剪可防止超级大簇依旧霸占 batch。</li>
+</ul>
+</details>
+<ul>
+<li>来源：<a href="lessons/09-dedup-rebalancing-and-leakage-guard.html">第 09 章 · 向量去重、四轴多样性再平衡与防评测泄漏</a></li>
+<li>加入日期：2026-12-07</li>
+<li>复习记录：未复习</li>
+</ul>
+<h3 id="dp27">DP27 · 防评测集泄漏的两步铁律</h3>
+<p>为什么不能在全局去重后再随机切 10% 当验证集？正确的防泄漏两步铁律是什么？</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li>随机切分会把同一操作员在同一桌面上连续录制的相邻 episode 分散到 train 和 val，模型靠背背景纹理就能拿高分，真实泛化评测彻底失真。</li>
+<li>铁律：① 在 ingest 后、curation 前按 <code>(scene_id, operator_id)</code> 组合键做组隔离哈希切分并冻结 5–10% <code>held-out</code>；② 做 <code>train ↔ held-out</code> 跨集余弦 <span class="arithmatex">\(&gt;0.95\)</span> 反向清洗，只删 train 绝不动 held-out。</li>
+</ul>
+</details>
+<ul>
+<li>来源：<a href="lessons/09-dedup-rebalancing-and-leakage-guard.html">第 09 章 · 向量去重、四轴多样性再平衡与防评测泄漏</a></li>
+<li>加入日期：2026-12-07</li>
+<li>复习记录：未复习</li>
+</ul>
+<hr />
+<h2 id="ch10ch12">第四部分：模型配方、缩放闭环与评测审计（Ch10–Ch12）</h2>
+<h3 id="dp28">DP28 · 离散梯度桥 + 流匹配部署头的收敛规律</h3>
+<p>为什么 <span class="arithmatex">\(\pi_{0.5}\)</span>、Wall-OSS 和 RDT2 不约而同走向「预训练用 FAST/RVQ 离散动作 token，后训练/部署用流匹配连续头」？</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li>离散动作 token 交叉熵与 VLM 文本预测目标同构，能直接作为「梯度桥」高效更新多模态骨干、训练速度快且收敛稳；</li>
+<li>但推理阶段自回归逐 token 解码太慢且存在量化阶梯误差，流匹配（Flow Matching）连续动作块头能一步/少步并行生成平滑高频轨迹，两者前后互补。</li>
+</ul>
+</details>
+<ul>
+<li>来源：<a href="lessons/10-industry-recipes-and-data-model-tiers.html">第 10 章 · 数据怎么喂模型：业界预训练配方分歧与收敛</a></li>
+<li>加入日期：2026-12-07</li>
+<li>复习记录：未复习</li>
+</ul>
+<h3 id="dp29-early-ossification-sml">DP29 · 早期骨化（Early Ossification）与 S/M/L 档位阶梯</h3>
+<p>什么是小模型的「早期骨化」？根据等效数据小时数，S / M / L 三档模型分别该在什么数据量级启用？</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li>当跨形态数据量跨越千小时级后，0.5B–1B 小模型提前撞上容量下界，验证损失进入平台期不再随数据增长下降，这就是早期骨化。</li>
+<li>档位阶梯：<code>&lt;1,000 h</code> 选 S 档（~0.5B，微调开源基座，不盲目 0→1）；<code>1,000–10,000 h</code> 选 M 档（2–4B，3–5 万 GPU·h 预训练）；<code>&gt;10,000 h</code> 选 L 档（7B+，解锁物理上下文少样本泛化）。</li>
+</ul>
+</details>
+<ul>
+<li>来源：<a href="lessons/10-industry-recipes-and-data-model-tiers.html">第 10 章 · 数据怎么喂模型：业界预训练配方分歧与收敛</a></li>
+<li>加入日期：2026-12-07</li>
+<li>复习记录：未复习</li>
+</ul>
+<h3 id="dp30">DP30 · 训练期部署延迟注入与推理零视频开销</h3>
+<p>Figure Helix 02 为什么在训练数据里主动把观测帧和未来 <span class="arithmatex">\(+k\)</span> 步动作配对？Dyna DYNA-2 吃百万小时视频时怎样避免推理变慢？</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li>真机推理存在 30–50 ms 端到端延迟；如果在训练期显式把 <span class="arithmatex">\(o_t\)</span> 与 <span class="arithmatex">\(a_{t+k}\)</span>（如 200 Hz 下 35 ms 对应 <span class="arithmatex">\(k=7\)</span> 步）对齐，模型就能学会预测「指令真正送达执行器那一刻」该做的动作。</li>
+<li>DYNA-2 在训练期用协同损失 <span class="arithmatex">\(\mathcal{L}_{\text{co}} = \mathcal{L}_{\text{vid}} + \lambda\mathcal{L}_{\text{act}}\)</span> 吸收人类视频物理规律，但推理期关闭视频生成分支只出动作，实现零视频生成延迟。</li>
+</ul>
+</details>
+<ul>
+<li>来源：<a href="lessons/10-industry-recipes-and-data-model-tiers.html">第 10 章 · 数据怎么喂模型：业界预训练配方分歧与收敛</a></li>
+<li>加入日期：2026-12-07</li>
+<li>复习记录：未复习</li>
+</ul>
+<h3 id="dp31-1110191">DP31 · 三条核心配比律（1:1、10:1、9:1）</h3>
+<p>记住哪三条经过业界验证的数据配比经验律？各自解决什么问题？</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li><strong>无本体 : 真机 = 1:1</strong>：在充足数据下显著抬高任务成功率上限（如 <span class="arithmatex">\(50\% \to 75\%\)</span>）。</li>
+<li><strong>无本体 : 真机 = 10:1</strong>：少样本物理锚定，仅用 10% 真机预算就能把大规模无本体技能对齐到目标本体。</li>
+<li><strong>动作轨迹 : 多模态桥接 VQA = 9:1</strong>：在训练动作专家的同时防止 VLM 骨干发生语言与空间理解灾难性遗忘。</li>
+</ul>
+</details>
+<ul>
+<li>来源：<a href="lessons/11-mixing-laws-scaling-fitter-and-fleet-loop.html">第 11 章 · 配比律、缩放拟合器与四阶段训练及真机回流</a></li>
+<li>加入日期：2026-12-07</li>
+<li>复习记录：未复习</li>
+</ul>
+<h3 id="dp32-scaling-fitter-stage-ab">DP32 · <code>scaling-fitter</code> 预算方向盘与 Stage A/B 止损门</h3>
+<p><code>scaling-fitter</code> 如何决定下一笔采集预算投给新场景、新物体还是重复录？Stage A 验毒门和 Stage B 止损门分别怎么判定？</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li>同时拟合幂律 <span class="arithmatex">\(L(D) = L_\infty + (D_c / D)^\alpha\)</span> 与分轴多样性收益，按每千元边际降损 <span class="arithmatex">\(\text{ROI}_k = -\partial \hat{L} / \partial \text{Cost}_k\)</span> 自动派单；Lin 等人证明单场景过阈值边际归零，扩场景×物体 ROI 最高。</li>
+<li><strong>Stage A 验毒门</strong>：10–50 h 真机单卡 LoRA 微调开源基座，若真机不涨分说明时间戳/相机名/归一化有 bug；<strong>Stage B 止损门</strong>：0→1 预训练在冻结 held-out 上若赢不了「直接微调开源基座」，立即止损退回扩数据。</li>
+</ul>
+</details>
+<ul>
+<li>来源：<a href="lessons/11-mixing-laws-scaling-fitter-and-fleet-loop.html">第 11 章 · 配比律、缩放拟合器与四阶段训练及真机回流</a></li>
+<li>加入日期：2026-12-07</li>
+<li>复习记录：未复习</li>
+</ul>
+<h3 id="dp33-trainserve-skew-ood">DP33 · 运行时防 Train/Serve Skew 与四信号 OOD 回流</h3>
+<p>部署上线时怎样根除训练/服务偏斜（Train/Serve Skew）？车队运行时靠哪四个信号抓 OOD，回流上传按什么优先级？</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li><strong>三同源锁死</strong>：相机语义映射、按 <code>dataset_version</code> 固定的归一化统计文件、分辨率阶梯全部由 export 产物直接驱动，绝不在运行时手写第二套逻辑。</li>
+<li><strong>四信号 OOD</strong>：连续动作块首尾跳变、观测 embedding <span class="arithmatex">\(k\)</span>-NN 距离分位数超限、子任务进度超时停滞、力/触觉超限。</li>
+<li><strong>回流优先级</strong>：含接管 / OOD / 失败的 episode 全量回传，纯成功 episode 按 20% 抽样；失败轨迹不进 SFT，专供奖励分类器与 RL。</li>
+</ul>
+</details>
+<ul>
+<li>来源：<a href="lessons/11-mixing-laws-scaling-fitter-and-fleet-loop.html">第 11 章 · 配比律、缩放拟合器与四阶段训练及真机回流</a></li>
+<li>加入日期：2026-12-07</li>
+<li>复习记录：未复习</li>
+</ul>
+<h3 id="dp34-n20">DP34 · 消融统计裁决铁律与 <span class="arithmatex">\(n=20\)</span> 功效陷阱</h3>
+<p>为什么某清洗阈值在每组 20 次真机测试里「涨了 10 pp」绝不能放行上线？写出标准消融放行门槛。</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li>在双侧 <span class="arithmatex">\(\alpha = 0.05\)</span>、80% 功效下，<span class="arithmatex">\(n=20\)</span> 的最小可检出效应 <span class="arithmatex">\(\text{MDE} \approx 44\text{ pp}\)</span>（配对设计也在 25 pp 左右）；10/20 vs 12/20 的 Fisher 精确检验 <span class="arithmatex">\(p = 0.75\)</span>，完全可能是随机波动。</li>
+<li><strong>放行铁律</strong>：必须同时满足统计显著（<span class="arithmatex">\(p &lt; 0.05\)</span>）<strong>且</strong>效应量 <span class="arithmatex">\(\Delta \ge 5\text{ pp}\)</span>；凡是把质量门改严却不显著涨分的改动，必须回退。</li>
+</ul>
+</details>
+<ul>
+<li>来源：<a href="lessons/12-eval-audit-and-ecosystem.html">第 12 章 · 评测协议、厂商数字审计与开源数据生态总复盘</a></li>
+<li>加入日期：2026-12-07</li>
+<li>复习记录：未复习</li>
+</ul>
+<h3 id="dp35-sim-real-r-mmrv">DP35 · 仿真基准审计失败与 Sim-Real 探针（<span class="arithmatex">\(r\)</span> 与 MMRV）</h3>
+<p>为什么 LIBERO 刷到 97% 仍被 2026 审计论文判为不可信？Sim-Real 孪生评测器需要满足哪两个硬指标？</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li>审计发现 0.09B 无语言探针即可靠捷径刷到 LIBERO SOTA，且仅不到 20% 的声明统计显著；应改用 RoboCasa-GR1、LIBERO-Plus 7 类扰动与 RoboTwin 2.0 做主回归。</li>
+<li>孪生探针双指标：仿真与真机成功率的 <strong>Pearson 相关系数 <span class="arithmatex">\(r \ge 0.80\)</span></strong>，且 <strong>平均最大排名违背度 MMRV 尽可能接近 0</strong>（确保仿真排第一的模型在真机上不会翻车）。</li>
+</ul>
+</details>
+<ul>
+<li>来源：<a href="lessons/12-eval-audit-and-ecosystem.html">第 12 章 · 评测协议、厂商数字审计与开源数据生态总复盘</a></li>
+<li>加入日期：2026-12-07</li>
+<li>复习记录：未复习</li>
+</ul>
+<h3 id="dp36">DP36 · 厂商自报审计与开源许可证防火墙</h3>
+<p>审计厂商宣传的「万小时数据 / 零干预」战报时必须追问哪三个口径？开源数据集入湖的许可证防火墙怎么分流？</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li>三问口径：① 是名义录制小时还是过审可用小时？② 是否披露接入率 / 人工介入率与 <code>protocol.yaml</code>？③ 开源子集与自报全集是否存在数量级缺口？</li>
+<li>许可证防火墙：<code>Apache-2.0 / MIT / CC BY 4.0</code>（如 Egocentric-10K、Humanoid Everyday）可进商用默认分支；<code>CC BY-NC-SA</code>（如 AgiBot World）严格隔离在研究分支；许可证未明的一律进待法务核查隔离区。</li>
+</ul>
+</details>
+<ul>
+<li>来源：<a href="lessons/12-eval-audit-and-ecosystem.html">第 12 章 · 评测协议、厂商数字审计与开源数据生态总复盘</a></li>
+<li>加入日期：2026-12-07</li>
+<li>复习记录：未复习</li>
+</ul>
+</main>
+<footer>来自个人学习仓库的对话讲义，含练习作答记录。源码：<a href="https://github.com/wikieden/embodied-data-pipeline">github.com/wikieden/embodied-data-pipeline</a>。更多讲义书：<a href="https://wikieden.github.io/ai-books/">Physical AI 0-1-♾️（合集）</a><br>联系与合作：<a href="mailto:wikieden@gmail.com">wikieden@gmail.com</a>（讲义勘误与建议、课程 / 企业内训、内容合作与转载授权）· 赞助请发邮件联系</footer>
+<script>(function(){var d=document.documentElement,K=["s","m","l","xl"];
+function save(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}
+var s=document.getElementById("ab-theme");if(s){s.value=d.dataset.theme||"";s.onchange=function(){if(s.value)d.dataset.theme=s.value;else delete d.dataset.theme;save("ab-theme",s.value)}}
+document.querySelectorAll("[data-fs-step]").forEach(function(b){b.onclick=function(){var i=K.indexOf(d.dataset.fs||"m")+(+b.dataset.fsStep);i=Math.max(0,Math.min(K.length-1,i));d.dataset.fs=K[i];save("ab-fs",K[i])}});
+var nb=document.getElementById("nav-toggle"),side=document.querySelector("nav.side");if(nb&&side){nb.onclick=function(){side.classList.toggle("open")}}
+var cur=side&&side.querySelector(".cur");if(cur)cur.scrollIntoView({block:"center"});
+})();</script>
+</body></html>

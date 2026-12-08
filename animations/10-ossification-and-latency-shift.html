@@ -1,0 +1,46 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>10 · 早期骨化相变与 S/M/L 模型档位阶梯</title><link rel="stylesheet" href="anim.css"></head><body><main>
+<h1>10 · 早期骨化相变与 S/M/L 模型档位阶梯</h1>
+<p class="sub">《具身数据采集与管线》第 10 章 · <a href="../lessons/10-industry-recipes-and-data-model-tiers.html">回到讲义</a></p>
+<div class="row"><button id="play">▶ 播放</button><button id="step">单步</button><button id="reset">重置</button>
+<label>数据规模 log10(h) <input id="sD" type="range" min="20" max="50" value="25"></label></div>
+<div class="panel"><svg id="svg" viewBox="0 0 700 265"></svg></div>
+<div class="stats">
+  <div class="stat"><div class="l">等效数据量 D</div><div class="v" id="stD">-</div></div>
+  <div class="stat"><div class="l">推荐模型档位</div><div class="v good" id="stTier">-</div></div>
+  <div class="stat"><div class="l">0.5B vs 7B 损失差</div><div class="v" id="stGap">-</div></div>
+</div>
+<p class="note">拖动数据量对数刻度：低于 1,000 h 用 S 档微调最划算；跨过 1,000–10,000 h 后小模型发生早期骨化（损失停滞），必须升档到 M (2–4B) 或 L (7B+)。</p>
+</main><script src="anim.js"></script><script>
+const svg=$('svg'),sD=$('sD');
+const seq=[23,28,33,38,43,48];let idx=0;
+function loss(D,N){return 0.12+Math.pow(250/D,0.32)+Math.pow(0.45/N,0.65)}
+function render(v){
+  clear(svg);
+  const logD=v/10, D=Math.pow(10,logD);
+  const mx=ld=>60+(ld-2)/3*590, my=l=>225-(l-0.4)/1.8*175;
+  el('line',{x1:60,y1:225,x2:650,y2:225,stroke:'var(--line)'},svg);
+  el('line',{x1:60,y1:45,x2:60,y2:225,stroke:'var(--line)'},svg);
+  [[0.5,'#d85a30','0.5B (S)'],[3.0,'#2563eb','3B (M)'],[7.0,'#1d9e75','7B (L)']].forEach(([N,c,lbl],i)=>{
+    const pts=[];
+    for(let ld=2;ld<=5;ld+=0.1) pts.push(`${mx(ld).toFixed(1)},${my(loss(Math.pow(10,ld),N)).toFixed(1)}`);
+    el('polyline',{points:pts.join(' '),fill:'none',stroke:c,'stroke-width':2.5},svg);
+    txt(lbl,{x:656,y:my(loss(1e5,N))+4,fill:c,'font-weight':'600'},svg);
+  });
+  const cx=mx(logD);
+  el('line',{x1:cx,y1:45,x2:cx,y2:225,stroke:'#534ab7','stroke-width':2,'stroke-dasharray':'5 3'},svg);
+  const lS=loss(D,0.5), lL=loss(D,7.0);
+  el('circle',{cx,cy:my(lS),r:5,fill:'#d85a30'},svg);
+  el('circle',{cx,cy:my(lL),r:5,fill:'#1d9e75'},svg);
+  txt('10² h',{x:60,y:246,'text-anchor':'middle',class:'m'},svg);
+  txt('10³ h',{x:mx(3),y:246,'text-anchor':'middle',class:'m'},svg);
+  txt('10⁴ h',{x:mx(4),y:246,'text-anchor':'middle',class:'m'},svg);
+  txt('10⁵ h',{x:650,y:246,'text-anchor':'middle',class:'m'},svg);
+  $('stD').textContent=D>=1000?(D/1000).toFixed(1)+'k h':D.toFixed(0)+' h';
+  $('stTier').textContent=D<1000?'S 档 (0.5B 微调)':(D<10000?'M 档 (2–4B 预训练)':'L 档 (7B+ 物理提示)');
+  $('stGap').textContent='+'+(lS-lL).toFixed(3);
+}
+sD.oninput=()=>render(+sD.value);
+setupPlayer({reset(){idx=0;sD.value=seq[0];render(seq[0])},next(){if(idx>=seq.length-1)return false;idx++;sD.value=seq[idx];render(seq[idx]);return true}},1100);
+</script><a href="https://wikieden.github.io/ai-books/" style="position:fixed;right:12px;bottom:12px;z-index:99;padding:4px 10px;border-radius:14px;background:rgba(127,127,127,.18);color:inherit;font:13px/1.6 system-ui,sans-serif;text-decoration:none">← 全部讲义书</a>
+</body></html>

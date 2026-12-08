@@ -1,0 +1,45 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12 · 消融样本量功效与阈值放行审计器</title><link rel="stylesheet" href="anim.css"></head><body><main>
+<h1>12 · 消融样本量功效与阈值放行审计器</h1>
+<p class="sub">《具身数据采集与管线》第 12 章 · <a href="../lessons/12-eval-audit-and-ecosystem.html">回到讲义</a></p>
+<div class="row"><button id="play">▶ 播放</button><button id="step">单步</button><button id="reset">重置</button>
+<label>每组试验次数 n <input id="sN" type="range" min="15" max="120" value="20"></label></div>
+<div class="panel"><svg id="svg" viewBox="0 0 700 265"></svg></div>
+<div class="stats">
+  <div class="stat"><div class="l">每组试验次数 n</div><div class="v" id="stN">20</div></div>
+  <div class="stat"><div class="l">80% 功效 MDE</div><div class="v" id="stMde">-</div></div>
+  <div class="stat"><div class="l">观测 +15 pp 裁决</div><div class="v" id="stVerdict">-</div></div>
+</div>
+<p class="note">假设新清洗阈值在真机上把成功率从 50% 提到 65%（+15 pp）：每组只跑 20 次时 95% 置信区间大幅重叠、无法显著放行；升到 90 次以上才跨过显著门槛。</p>
+</main><script src="anim.js"></script><script>
+const svg=$('svg'),sN=$('sN');
+const seq=[20,35,50,70,90,110];let idx=0;
+function render(n){
+  clear(svg);
+  const p1=0.50, p2=0.65;
+  const se1=Math.sqrt(p1*(1-p1)/n), se2=Math.sqrt(p2*(1-p2)/n);
+  const seDiff=Math.sqrt(se1*se1+se2*se2);
+  const z=(p2-p1)/seDiff;
+  const mde=2.8*Math.sqrt(0.5/n)*100;
+  const mx=p=>80+p*540;
+  txt(`对比 50% vs 65%（+15 pp），每组 n = ${n} 次试验的 95% 置信区间`,{x:20,y:26,'font-weight':'600'},svg);
+  [[p1,se1,95,'基线模型 (50%)','#2563eb'],[p2,se2,165,'新清洗阈值 (65%)','#1d9e75']].forEach(([p,se,y,lbl,c])=>{
+    const lo=Math.max(0,p-1.96*se), hi=Math.min(1,p+1.96*se);
+    txt(lbl,{x:20,y:y-18,'font-weight':'600'},svg);
+    el('line',{x1:mx(lo),y1:y,x2:mx(hi),y2:y,stroke:c,'stroke-width':4},svg);
+    el('line',{x1:mx(lo),y1:y-8,x2:mx(lo),y2:y+8,stroke:c,'stroke-width':2},svg);
+    el('line',{x1:mx(hi),y1:y-8,x2:mx(hi),y2:y+8,stroke:c,'stroke-width':2},svg);
+    el('circle',{cx:mx(p),cy:y,r:6,fill:c},svg);
+    txt(`[${(lo*100).toFixed(1)}%, ${(hi*100).toFixed(1)}%]`,{x:mx(hi)+10,y:y+4,class:'m'},svg);
+  });
+  const ok=z>=1.96;
+  txt(`双侧检验 z = ${z.toFixed(2)}（门槛 1.96）→ ${ok?'统计显著且 Δ≥5 pp：放行！':'不显著：必须回退或加测样本'}`,{x:20,y:236,'font-weight':'600',fill:ok?'#1d9e75':'#dc2626'},svg);
+  $('stN').textContent=n;
+  $('stMde').textContent=mde.toFixed(1)+' pp';
+  $('stVerdict').textContent=ok?'✓ 显著放行':'✗ 噪声/回退';
+  $('stVerdict').className='v '+(ok?'good':'bad');
+}
+sN.oninput=()=>render(+sN.value);
+setupPlayer({reset(){idx=0;sN.value=seq[0];render(seq[0])},next(){if(idx>=seq.length-1)return false;idx++;sN.value=seq[idx];render(seq[idx]);return true}},1100);
+</script><a href="https://wikieden.github.io/ai-books/" style="position:fixed;right:12px;bottom:12px;z-index:99;padding:4px 10px;border-radius:14px;background:rgba(127,127,127,.18);color:inherit;font:13px/1.6 system-ui,sans-serif;text-decoration:none">← 全部讲义书</a>
+</body></html>

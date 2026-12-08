@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>07 · 级联质量门与清洗算法选型 · 具身数据采集与管线</title>
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
+<style>:root{--bg:#fbfbfa;--fg:#1f2328;--mute:#5d6470;--line:#e3e5e8;--card:#fff;--acc:#2f6fdf;--code:#f2f3f5;--quote:#f4f6fa;--fs:16px}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#15181d;--fg:#e4e7ec;--mute:#9aa3b2;--line:#2c323b;--card:#1c2026;--acc:#7aa7ff;--code:#22272f;--quote:#1b2029}}
+:root[data-theme="light"]{--bg:#fbfbfa;--fg:#1f2328;--mute:#5d6470;--line:#e3e5e8;--card:#fff;--acc:#2f6fdf;--code:#f2f3f5;--quote:#f4f6fa}
+:root[data-theme="dark"]{--bg:#15181d;--fg:#e4e7ec;--mute:#9aa3b2;--line:#2c323b;--card:#1c2026;--acc:#7aa7ff;--code:#22272f;--quote:#1b2029}
+:root[data-theme="sepia"]{--bg:#f6efe1;--fg:#3b3127;--mute:#7a6a58;--line:#e2d6bf;--card:#fbf6ec;--acc:#a0522d;--code:#ece2cd;--quote:#efe5d2}
+:root[data-theme="green"]{--bg:#e3eddf;--fg:#22301f;--mute:#566650;--line:#c9d8c3;--card:#eef5eb;--acc:#2e7d4f;--code:#d6e4d0;--quote:#dae7d5}
+:root[data-theme="navy"]{--bg:#0f1a2b;--fg:#dde6f3;--mute:#93a4bd;--line:#23324a;--card:#15233a;--acc:#6cc4ff;--code:#1a2a44;--quote:#16243b}
+:root[data-fs="s"]{--fs:15px}
+:root[data-fs="m"]{--fs:16px}
+:root[data-fs="l"]{--fs:18px}
+:root[data-fs="xl"]{--fs:20px}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:var(--fs)/1.75 -apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif}
+a{color:var(--acc)}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header.top .in{max-width:860px;margin:0 auto;padding:10px 16px;display:flex;gap:6px 16px;align-items:center;flex-wrap:wrap;font-size:14px}
+header.top .brand{font-weight:600;color:var(--fg);text-decoration:none;margin-right:auto}
+header.top a{text-decoration:none}
+.prefs{display:inline-flex;gap:4px;align-items:center}
+.prefs button,.prefs select,#nav-toggle{font:inherit;font-size:13px;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:2px 8px;cursor:pointer}
+main{max-width:860px;margin:0 auto;padding:24px 16px 72px;overflow-wrap:anywhere}
+h1{font-size:1.75em;line-height:1.35;margin:8px 0 16px} h2{font-size:1.375em;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)} h3{font-size:1.125em;margin:28px 0 8px}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1180px;margin:0 auto}
+.layout main{margin:0;max-width:880px}
+nav.side{position:sticky;top:49px;align-self:start;max-height:calc(100vh - 49px);overflow-y:auto;padding:20px 8px 40px 16px;border-right:1px solid var(--line);font-size:14px;line-height:1.5}
+nav.side .h{font-weight:600;color:var(--mute);margin:4px 8px 8px;font-size:13px}
+nav.side a{display:block;padding:5px 8px;border-radius:6px;color:var(--fg);text-decoration:none}
+nav.side a:hover{background:var(--code)} nav.side a.cur{background:var(--quote);color:var(--acc);font-weight:600}
+nav.side a .n{color:var(--mute);margin-right:6px;font-variant-numeric:tabular-nums}
+#nav-toggle{display:none}
+@media (max-width:960px){.layout{display:block} nav.side{display:none;position:fixed;z-index:6;top:49px;left:0;bottom:0;width:min(300px,85vw);max-height:none;background:var(--bg);box-shadow:2px 0 12px rgba(0,0,0,.2)} nav.side.open{display:block} #nav-toggle{display:inline-block}}
+.run{display:flex;flex-wrap:wrap;align-items:center;gap:4px 0;margin:4px 0 12px}
+.run details{flex-basis:100%;margin:6px 0 0;font-size:.94em}
+img{max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff}
+blockquote{margin:16px 0;padding:10px 16px;background:var(--quote);border-left:3px solid var(--acc);border-radius:4px;color:var(--mute)}
+blockquote p{margin:4px 0}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.9em}
+pre{background:var(--code);padding:12px 14px;border-radius:8px;overflow-x:auto} pre code{padding:0;background:none}
+table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%;margin:12px 0;font-size:.94em}
+th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{background:var(--code)}
+details{border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin:8px 0;background:var(--card)}
+details[open]{padding-bottom:10px} summary{cursor:pointer;color:var(--acc);font-weight:500}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.btn{display:inline-block;margin:4px 8px 4px 0;padding:6px 14px;border:1px solid var(--acc);border-radius:999px;text-decoration:none;font-size:14px}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:16px 0}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;color:inherit;text-decoration:none}
+.card:hover{border-color:var(--acc)} .card img{border:0;border-bottom:1px solid var(--line);border-radius:0;aspect-ratio:16/10;object-fit:contain;width:100%}
+.card .no{color:var(--mute);font-size:13px;padding:8px 12px 0} .card .t{padding:0 12px 12px;font-weight:500;line-height:1.5}
+.lead{font-size:1.06em;color:var(--mute)}
+footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font-size:13px}
+</style>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"],["$$","$$"]],processEscapes:true,processEnvironments:true}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+</head><body>
+<header class="top"><div class="in">
+<button type="button" id="nav-toggle" aria-label="打开章节列表">☰ 章节</button><a class="brand" href="../index.html">具身数据采集与管线</a>
+<a href="../lessons/index.html">讲义目录</a>
+<a href="../animations/index.html">动画</a>
+<a href="../review.html">复习卡片</a>
+<a href="../lessons/appendix-glossary.html">缩写表</a>
+<a href="https://wikieden.github.io/ai-books/glossary.html">全局词汇</a>
+<a href="https://wikieden.github.io/ai-books/">← 全部讲义书</a>
+<span class="prefs" title="字号与主题"><button type="button" data-fs-step="-1" aria-label="字号变小">A−</button><button type="button" data-fs-step="1" aria-label="字号变大">A+</button><select id="ab-theme" aria-label="主题色"><option value="">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option><option value="sepia">米黄护眼</option><option value="green">豆沙绿护眼</option><option value="navy">夜蓝</option></select></span>
+</div></header>
+<div class="layout"><nav class="side" aria-label="章节"><div class="h">具身数据采集与管线</div><a href="index.html">讲义目录</a><a href="01-data-flywheel-and-tracks.html"><span class="n">1</span>01 · 具身数据飞轮全景与四轨架构</a><a href="02-capture-devices-and-isomorphism.html"><span class="n">2</span>02 · 采集设备构型学：手持夹爪、穿戴手套与外骨骼灵巧手</a><a href="03-teleop-takeover-and-sim-amplification.html"><span class="n">3</span>03 · 真机遥操作、接管打点与仿真增殖</a><a href="04-clock-domains-and-time-sync.html"><span class="n">4</span>04 · 多流时间基准与跨时钟域同步</a><a href="05-onboard-recorder-and-mcap-storage.html"><span class="n">5</span>05 · 机上录制端与 MCAP 采集态容器</a><a href="06-ingest-and-lerobot-v3-schema.html"><span class="n">6</span>06 · 入湖流水线（Ingest）与 LeRobotDataset v3 训练态映射</a><a href="07-cascaded-qc-and-cleaning-gates.html" class="cur"><span class="n">7</span>07 · 级联质量门与清洗算法选型</a><a href="08-subtask-segmentation-and-pseudo-labels.html"><span class="n">8</span>08 · 子任务分割、事后分层标注与人类视频伪标签工厂</a><a href="09-dedup-rebalancing-and-leakage-guard.html"><span class="n">9</span>09 · 向量去重、四轴多样性再平衡与防评测泄漏</a><a href="10-industry-recipes-and-data-model-tiers.html"><span class="n">10</span>10 · 数据怎么喂模型：业界预训练配方分歧与收敛</a><a href="11-mixing-laws-scaling-fitter-and-fleet-loop.html"><span class="n">11</span>11 · 配比律、缩放拟合器与四阶段训练及真机回流</a><a href="12-eval-audit-and-ecosystem.html"><span class="n">12</span>12 · 评测协议、厂商数字审计与开源数据生态总复盘</a><a href="appendix-glossary.html">附录 · 缩写与术语表</a></nav><main>
+<h1 id="07">07 · 级联质量门与清洗算法选型</h1><div class="run"><a class="btn" href="../animations/07-qc-funnel-inspector.html">▶ 打开本章可交互动画</a><a class="btn" href="https://colab.research.google.com/github/wikieden/embodied-data-pipeline/blob/main/code/notebooks/ch07_cascaded_qc.ipynb" target="_blank" rel="noopener">在 Colab 运行本章代码</a><a class="btn" href="../code/notebooks/ch07_cascaded_qc.ipynb" download>下载 notebook</a><details><summary>本地运行</summary><pre><code>git clone https://github.com/wikieden/embodied-data-pipeline
+cd embodied-data-pipeline/code/notebooks
+pip install jupyterlab torch numpy
+jupyter lab ch07_cascaded_qc.ipynb</code></pre><p>也可以下载后直接用 VS Code 打开 .ipynb 运行。需要 GPU 的章节在 Colab 里选「代码执行程序 → 更改运行时类型 → GPU」。</p></details></div>
+<blockquote>
+<p><strong>本章回答</strong>：面对十万小时夹杂着模糊、丢帧、静止偷懒、坏标定甚至翻拍作弊的原始数据，怎样花一半 GPU 账单精准拦截脏数据？为什么策展第一铁律是「只打标签不删 raw」？怎样用马氏距离从几十台设备里一眼揪出外参松动的那一台？</p>
+<p>讲解日期：2026-12-07 · <a href="../lessons/06-ingest-and-lerobot-v3-schema.html">← 上一章：06 入湖与 LeRobot v3 契约</a> · <a href="../lessons/index.html">目录</a> · <a href="../lessons/08-subtask-segmentation-and-pseudo-labels.html">下一章：08 子任务切分与伪标签工厂 →</a></p>
+<p>对应原文：curation-pipeline.md L17–L88、cleaning-algo-selection.md L1–L115、research-xsquare.md L78–L119</p>
+<p>本章缩写：QC（Quality Control：质量控制）、VLM（Vision-Language Model：视觉语言模型）、IK（Inverse Kinematics：逆运动学）、SLAM（Simultaneous Localization and Mapping：同步定位与建图）</p>
+</blockquote>
+<hr />
+<h2 id="_1">讲解</h2>
+<h3 id="1-l1l4">1. 策展第一铁律 与 L1–L4 级联成本金字塔</h3>
+<p>医院体检绝不会一上来就给每个健康人直接做 5000 元的全身 PET-CT，而是先量体温血压（几块钱），异常再拍 X 光，最后才上 CT。具身数据清洗（Curation）一模一样：</p>
+<ul>
+<li><strong>铁律：只打 <code>quality_flags[]</code>，永不物理删除原始 raw！</strong> 同时把每道门的代码版本、阈值配置和所用 AI 模型权重的 SHA-256 写进数据血缘表（lineage）。理由很简单：今天被旧版手姿模型判失败的 2000 小时视频，半年后换新版模型可能一夜之间全部抢救回来；而且做清洗阈值消融时，只有保留 raw 才能随时回滚重算。</li>
+<li><strong>四层级联成本金字塔（L1 → L4）</strong>：按单小时算力成本从近乎 $0 到 $2.40 递增排列，前一层拦掉的坏片绝不送进下一层烧 GPU：</li>
+<li><strong>L1（CPU 传统几何与信号规则，~$0.02/h）</strong>：丢帧缺流、直方图过曝/欠曝、Laplacian 方差模糊度、首尾与中间帧级静止裁剪、关节速度/加加速度（Jerk）99.9% 离群与目标本体 IK 可达性。</li>
+<li><strong>L2（轻量视觉检测，~$0.15/h）</strong>：EgoBlur 人脸/车牌隐私脱敏、手部可见率、多设备群体马氏距离抓坏标定。</li>
+<li><strong>L3（几何与重模型，~$0.80/h）</strong>：SLAM 回环漂移检测、3D 手部关键点追踪、RAFT 光流运动一致性。</li>
+<li><strong>L4（VLM 联系图粗筛 + 细检，~$2.40/h）</strong>：把单段关键帧拼成 <span class="arithmatex">\(4\times 4\)</span> 联系图（Contact Sheet）一次喂给 VLM 判跨模态语义一致性（比如指令说「拿起水杯」但夹爪全程没合），可疑片段再抽高帧率细检，最终抽样进<strong>真机开环物理回放终极门</strong>（X Square 路线）。</li>
+</ul>
+<p><img alt="四层级联质量门（L1→L4）成本漏斗" src="../figures/07-cascaded-cost-funnel.png" /></p>
+<h4 id="ch07_cascaded_qcpy">手算级联省钱账（对照 <code>ch07_cascaded_qc.py</code>）</h4>
+<p>处理 <strong>10,000 小时</strong>原始数据，若四层单价分别为 <span class="arithmatex">\((\$0.02, \$0.15, \$0.80, \$2.40)/\text{h}\)</span>，每层放行率分别为 <span class="arithmatex">\((0.65, 0.815, 0.85, 0.89)\)</span>：
+- <strong>不做级联（全量跑 L1–L4）</strong>：<span class="arithmatex">\(10000 \times (0.02 + 0.15 + 0.80 + 2.40) = \mathbf{\$33{,}700}\)</span>。
+- <strong>四层级联</strong>：
+  - L1 跑 10,000 h → $200，剩 6,500 h；
+  - L2 跑 6,500 h → $975，剩 5,297.5 h；
+  - L3 跑 5,297.5 h → $4,238，剩 4,502.9 h；
+  - L4 跑 4,502.9 h → $10,806.9，最终精锐 <strong>4,007.6 h</strong>；
+  - 总账单仅 <strong>$16,219.9</strong>，直接省下 <strong>51.87%</strong>（$17,480）算力费！</p>
+<blockquote>
+<p><strong>一句话小结</strong>：原始资产永不物理删除，用「便宜规则前置」的四级漏斗直接砍掉一半 GPU 清洗账单。</p>
+</blockquote>
+<hr />
+<h3 id="2-l1-jerk">2. L1 运动学门：用三阶导 Jerk 一枪打爆传感器跳变毛刺</h3>
+<p>对于 100 Hz 采样轨迹 <span class="arithmatex">\(p_t \in \mathbb{R}^3\)</span>（<span class="arithmatex">\(\Delta t = 0.01\text{ s}\)</span>），逐阶差分得到速度 <span class="arithmatex">\(v_t\)</span>、加速度 <span class="arithmatex">\(a_t\)</span> 和<strong>加加速度（Jerk）</strong> <span class="arithmatex">\(j_t\)</span>：</p>
+<div class="arithmatex">\[v_t = \frac{p_{t+1} - p_t}{\Delta t}, \qquad a_t = \frac{v_{t+1} - v_t}{\Delta t}, \qquad j_t = \frac{a_{t+1} - a_t}{\Delta t}\]</div>
+<p>为什么抓传感器跳变（比如视觉 SLAM 某 1 帧突然飘移 5 cm）要看 Jerk 而不是只看位置？因为正常人手动作再快，加速度也是平滑变化的；但只要 1 帧位置跳变 <span class="arithmatex">\(\Delta p = 0.05\text{ m}\)</span>，经三次除以 <span class="arithmatex">\(\Delta t = 0.01\text{ s}\)</span>，Jerk 会被放大 <span class="arithmatex">\(10^6\)</span> 倍：</p>
+<div class="arithmatex">\[\|j\| \sim \frac{0.05}{0.01^3} = 50{,}000\text{–}150{,}000\text{ m/s}^3\]</div>
+<p>在 <code>ch07_cascaded_qc.py</code> 的小例子里，在平滑匀速直线轨迹第 50 帧注入 5 cm 毛刺，最大 Jerk 瞬间飙到 <strong><code>150,000.0 m/s³</code></strong>，触发 4 个超限点，被 L1 零成本瞬间捕获！同时把 <span class="arithmatex">\(\|v_t\| &lt; \epsilon_v\)</span> 的静止空转段降采样裁剪，并在目标本体上做逆运动学（IK）可达率与自碰撞校验（见 <a href="https://wikieden.github.io/robot-architecture/lessons/02-kinematics.html">《机器人软硬件架构》第 02 章</a>）。</p>
+<blockquote>
+<p><strong>一句话小结</strong>：一阶速度抓静止偷懒，三阶 Jerk 放大 <span class="arithmatex">\(1/\Delta t^3\)</span> 倍，专治隐蔽的单帧传感器跳变。</p>
+</blockquote>
+<hr />
+<h3 id="3-l2-mahalanobis">3. L2 群体审计：用马氏距离（Mahalanobis）揪出坏标定设备</h3>
+<p>当你有 50 台 UMI 或头戴采集器同时在全国各地干活，其中第 37 号设备的相机支架被摔松了 2°。单看它的重投影误差（<span class="arithmatex">\(-0.8\sigma\)</span>）和 IMU 零偏（<span class="arithmatex">\(+2.2\sigma\)</span>），每一项好像都没突破常规 <span class="arithmatex">\(3\sigma\)</span> 报警线——如果用欧氏距离，它会轻松蒙混过关。</p>
+<p>但正常设备群体的两个误差维度存在强正相关（协方差矩阵 <span class="arithmatex">\(\Sigma\)</span> 是一个斜椭圆）。<strong>马氏距离（Mahalanobis Distance）</strong>把向量按群体协方差矩阵的逆 <span class="arithmatex">\(\Sigma^{-1}\)</span> 沿主轴归一化：</p>
+<div class="arithmatex">\[D_M(x) = \sqrt{(x - \mu)^\top \Sigma^{-1} (x - \mu)}\]</div>
+<p><img alt="静止/Jerk 异常门与马氏距离抓坏标定设备" src="../figures/07-kinematic-and-mahalanobis-gates.png" /></p>
+<p>虽然点 <span class="arithmatex">\((-0.8, 2.2)\)</span> 离原点的欧氏距离只有 <span class="arithmatex">\(\sqrt{0.8^2 + 2.2^2} = 2.34\)</span>，但它恰好落在斜椭圆的短轴外侧！在 <code>ch07_cascaded_qc.py</code> 中代入正常群体协方差，它的马氏距离飙升到 <strong><span class="arithmatex">\(D_M = 13.138 \gg 3.0\)</span></strong>，立刻触发停机复标告警！</p>
+<p>此外，大规模众包采集必须同步筑起<strong>反欺诈三道防线</strong>：① 频域摩尔纹检测抓对着电脑屏幕翻拍旧视频；② 跨账户全局视觉向量碰撞抓倒卖重复素材；③ <strong>按过审有效分钟计酬</strong>（不过审不结款），从经济激励上根除注水。</p>
+<blockquote>
+<p><strong>一句话小结</strong>：欧氏距离看不出多指标相关性，马氏距离沿协方差椭圆做群体体检，能秒抓外参松动的单台设备。</p>
+</blockquote>
+<hr />
+<h3 id="4">4. 真实工程场景代码</h3>
+<pre><code class="language-python">import numpy as np
+from ch07_cascaded_qc import cascaded_funnel_cost, kinematic_qc_metrics, mahalanobis_distance
+
+print(&quot;级联漏斗省钱账:&quot;, cascaded_funnel_cost(total_hours=10_000.0))
+t = np.arange(0, 1.0, 0.01)
+pos = np.column_stack([0.5 * t, np.zeros_like(t), np.zeros_like(t)])
+pos[50, 0] += 0.05  # 注入 5 cm 单帧毛刺
+print(&quot;Jerk 毛刺拦截:&quot;, kinematic_qc_metrics(pos, dt=0.01, jerk_limit=500.0))
+</code></pre>
+<h3 id="_2">动画演示</h3>
+<p><img alt="四层级联质量门（L1–L4）成本漏斗" src="../animations/07-qc-funnel-inspector.gif" /></p>
+<p><a href="../animations/07-qc-funnel-inspector.html">打开可交互动画：逐级查看 L1–L4 拦截漏斗与 51.9% 算力成本节省</a></p>
+<hr />
+<h2 id="_3">练习与作答记录</h2>
+<h3 id="1">练习 1（级联漏斗重算）</h3>
+<p>如果把 L1 的 CPU 规则进一步加强，使得 L1 放行率从 <span class="arithmatex">\(0.65\)</span> 降到 <span class="arithmatex">\(0.50\)</span>（其余三层放行率和单价不变），10,000 小时原始数据的总清洗成本会从 $16,219.9 降到多少美元？</p>
+<blockquote>
+<p><strong>你的作答</strong>：（待作答）</p>
+</blockquote>
+<h3 id="2-raw">练习 2（为什么不删 raw？）</h3>
+<p>某工程师为了省 S3 对象存储费，建议在 L1 质量门后直接把被标为 <code>reject_blur</code> 和 <code>reject_slam_lost</code> 的原始 MCAP 文件物理删除。请从「算法迭代」和「消融实验」两个角度反驳这个提议。</p>
+<blockquote>
+<p><strong>你的作答</strong>：（待作答）</p>
+</blockquote>
+<h3 id="3">练习 3（联系图审计权衡）</h3>
+<p>L4 质量门把一段 10 秒视频均匀抽 16 帧拼成一张 <span class="arithmatex">\(4\times 4\)</span> 联系图一次性喂给 VLM，而不是逐帧送入。这样做能省多少倍视觉 token 费用？它最容易漏掉哪一类瞬时错误？</p>
+<blockquote>
+<p><strong>你的作答</strong>：（待作答）</p>
+</blockquote>
+<hr />
+<h2 id="_4">口诀</h2>
+<blockquote>
+<p><strong>原始永不删，漏斗省一半；马氏揪坏参，过审才结款。</strong></p>
+</blockquote>
+<p>本章复习卡片：<a href="../review.html#第三部分级联策展伪标签与防泄漏ch07ch09">DP19、DP20、DP21</a></p>
+<hr />
+<h2 id="_5">附录 · 延伸阅读</h2>
+<h3 id="_6">推荐读物（★ 先读）</h3>
+<ul>
+<li>★ <strong>Wall-OSS-0.5 技术报告</strong>（X Square, 2026, <code>arXiv:2605.30877</code>）：业界清洗五步写得最具体的一手报告（相机接反修复、异常位姿、静止帧过滤、跨平台统一与幂采样）。</li>
+<li><strong>NVIDIA Cosmos 视频策展管线</strong>（<code>arXiv:2501.03575</code> §3）：2,000 万小时视频经切分、运动/画质过滤、VLM 标注与去重的工业级漏斗。</li>
+<li><strong>EgoBlur</strong>（Meta, <code>arXiv:2308.13093</code>）：第一视角视频人脸与车牌隐私脱敏标准检测器。</li>
+</ul>
+<h3 id="_7">本章用到的数学原理</h3>
+<ul>
+<li>有限差分高阶导数（速度/加速度/Jerk）、多元高斯协方差与马氏距离（见 <a href="https://wikieden.github.io/math-and-eval-stats/lessons/09-gaussian.html">《数学与实验统计》第 09 章高斯分布</a>）。</li>
+</ul>
+<h3 id="_8">公式清单</h3>
+<ul>
+<li>三阶导 Jerk：<span class="arithmatex">\(j_t = \frac{p_{t+3} - 3p_{t+2} + 3p_{t+1} - p_t}{\Delta t^3}\)</span></li>
+<li>马氏距离：<span class="arithmatex">\(D_M(x) = \sqrt{(x - \mu)^\top \Sigma^{-1} (x - \mu)}\)</span></li>
+</ul>
+<h3 id="_9">代码对照：把本章的数字用代码算一遍</h3>
+<ul>
+<li>本地脚本：ch07_cascaded_qc.py</li>
+<li>交互 Notebook：ch07_cascaded_qc.ipynb</li>
+</ul>
+<pre><code class="language-text">万小时级联成本账: {'cascaded_cost_usd': 16219.9, 'naive_cost_usd': 33700.0, 'savings_pct': 51.87, 'final_usable_hours': 4007.56}
+运动学质量门: {'idle_fraction': 0.0, 'max_jerk': 150000.0, 'jerk_outliers': 4}
+坏标定设备马氏距离 D_M: 13.138
+</code></pre><nav class="pager"><a href="06-ingest-and-lerobot-v3-schema.html">← 06 · 入湖流水线（Ingest）与 LeRobotDataset v3 训练态映射</a><a href="08-subtask-segmentation-and-pseudo-labels.html">08 · 子任务分割、事后分层标注与人类视频伪标签工厂 →</a></nav>
+</main></div>
+<footer>来自个人学习仓库的对话讲义，含练习作答记录。源码：<a href="https://github.com/wikieden/embodied-data-pipeline">github.com/wikieden/embodied-data-pipeline</a>。更多讲义书：<a href="https://wikieden.github.io/ai-books/">Physical AI 0-1-♾️（合集）</a><br>联系与合作：<a href="mailto:wikieden@gmail.com">wikieden@gmail.com</a>（讲义勘误与建议、课程 / 企业内训、内容合作与转载授权）· 赞助请发邮件联系</footer>
+<script>(function(){var d=document.documentElement,K=["s","m","l","xl"];
+function save(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}
+var s=document.getElementById("ab-theme");if(s){s.value=d.dataset.theme||"";s.onchange=function(){if(s.value)d.dataset.theme=s.value;else delete d.dataset.theme;save("ab-theme",s.value)}}
+document.querySelectorAll("[data-fs-step]").forEach(function(b){b.onclick=function(){var i=K.indexOf(d.dataset.fs||"m")+(+b.dataset.fsStep);i=Math.max(0,Math.min(K.length-1,i));d.dataset.fs=K[i];save("ab-fs",K[i])}});
+var nb=document.getElementById("nav-toggle"),side=document.querySelector("nav.side");if(nb&&side){nb.onclick=function(){side.classList.toggle("open")}}
+var cur=side&&side.querySelector(".cur");if(cur)cur.scrollIntoView({block:"center"});
+})();</script>
+</body></html>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="310" viewBox="0 0 760 310">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="bold">10 · 早期骨化（Early Ossification）相变 与 S/M/L 模型档位阶梯</text>
+<text x="16.0" y="300.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">数据量跨越 10^3–10^4 小时后，小模型容量饱和平台化；必须随数据规模阶梯升档</text>
+<line x1="66.0" y1="230.5" x2="456.0" y2="230.5" stroke="#e5e7eb" stroke-width="1"/>
+<text x="60.0" y="234.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">0.2</text>
+<line x1="66.0" y1="183.5" x2="456.0" y2="183.5" stroke="#e5e7eb" stroke-width="1"/>
+<text x="60.0" y="187.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">0.4</text>
+<line x1="66.0" y1="136.5" x2="456.0" y2="136.5" stroke="#e5e7eb" stroke-width="1"/>
+<text x="60.0" y="140.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">0.6</text>
+<line x1="66.0" y1="89.5" x2="456.0" y2="89.5" stroke="#e5e7eb" stroke-width="1"/>
+<text x="60.0" y="93.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">0.8</text>
+<line x1="66.0" y1="66.0" x2="66.0" y2="254.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="66.0" y="269.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">10^2h</text>
+<line x1="196.0" y1="66.0" x2="196.0" y2="254.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="196.0" y="269.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">10^3h</text>
+<line x1="326.0" y1="66.0" x2="326.0" y2="254.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="326.0" y="269.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">10^4h</text>
+<line x1="456.0" y1="66.0" x2="456.0" y2="254.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="456.0" y="269.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">10^5h</text>
+<line x1="66.0" y1="254.0" x2="456.0" y2="254.0" stroke="#1f2937" stroke-width="1.3"/>
+<line x1="66.0" y1="66.0" x2="66.0" y2="254.0" stroke="#1f2937" stroke-width="1.3"/>
+<text x="261.0" y="286.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="normal">等效数据规模 log10(小时)</text>
+<text transform="translate(26.0,160.0) rotate(-90)" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle">验证动作损失 L(D)</text>
+<polyline points="66.0,77.8 85.5,89.7 105.0,101.7 124.5,113.7 144.0,125.7 163.5,137.7 183.0,149.7 202.5,161.6 222.0,169.5 241.5,169.9 261.0,170.2 280.5,170.6 300.0,170.9 319.5,171.3 339.0,171.6 358.5,172.0 378.0,172.3 397.5,172.7 417.0,173.0 436.5,173.4 456.0,173.7" fill="none" stroke="#ea580c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<polyline points="66.0,70.7 85.5,80.6 105.0,90.4 124.5,100.3 144.0,110.2 163.5,120.1 183.0,129.9 202.5,139.8 222.0,149.7 241.5,159.5 261.0,169.4 280.5,179.3 300.0,189.1 319.5,199.0 339.0,208.9 358.5,212.1 378.0,212.6 397.5,213.1 417.0,213.6 436.5,214.2 456.0,214.7" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<polyline points="66.0,61.3 85.5,69.8 105.0,78.2 124.5,86.7 144.0,95.1 163.5,103.6 183.0,112.1 202.5,120.5 222.0,129.0 241.5,137.4 261.0,145.9 280.5,154.4 300.0,162.8 319.5,171.3 339.0,179.7 358.5,188.2 378.0,196.7 397.5,205.1 417.0,213.6 436.5,222.0 456.0,230.5" fill="none" stroke="#16a34a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="279.1" y="145.8" width="119.7" height="15.5" rx="3" fill="#ffffff" stroke="none" stroke-width="1.4" opacity="0.9"/>
+<text x="339.0" y="156.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#ea580c" text-anchor="middle" font-weight="normal">0.5B–1B 早期骨化平台</text>
+<line x1="240.0" y1="76.0" x2="262.0" y2="76.0" stroke="#ea580c" stroke-width="2.5"/>
+<text x="268.0" y="80.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#1f2937" text-anchor="start" font-weight="normal">S 档 (~0.5B)</text>
+<line x1="240.0" y1="92.0" x2="262.0" y2="92.0" stroke="#2563eb" stroke-width="2.5"/>
+<text x="268.0" y="96.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#1f2937" text-anchor="start" font-weight="normal">M 档 (2–4B)</text>
+<line x1="240.0" y1="108.0" x2="262.0" y2="108.0" stroke="#16a34a" stroke-width="2.5"/>
+<text x="268.0" y="112.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#1f2937" text-anchor="start" font-weight="normal">L 档 (7B+)</text>
+<rect x="488.0" y="66.0" width="248.0" height="54.0" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4" opacity="1"/>
+<text x="612.0" y="83.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="bold">S 档（&lt; 1,000 h）</text>
+<text x="612.0" y="97.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10" fill="#4b5563" text-anchor="middle" font-weight="normal">0.5B 级（如 SmolVLA）</text>
+<text x="612.0" y="111.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10" fill="#4b5563" text-anchor="middle" font-weight="normal">微调开源基座，不盲目 0→1</text>
+<rect x="488.0" y="132.0" width="248.0" height="54.0" rx="8" fill="#e0ecff" stroke="#2563eb" stroke-width="1.4" opacity="1"/>
+<text x="612.0" y="149.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="bold">M 档（1,000–10,000 h）</text>
+<text x="612.0" y="163.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10" fill="#4b5563" text-anchor="middle" font-weight="normal">2–4B（π0.5 / GR00T / Qwen-VL）</text>
+<text x="612.0" y="177.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10" fill="#4b5563" text-anchor="middle" font-weight="normal">3–5 万 GPU·h 跨具身预训练</text>
+<rect x="488.0" y="198.0" width="248.0" height="54.0" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4" opacity="1"/>
+<text x="612.0" y="215.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="bold">L 档（&gt; 10,000 h）</text>
+<text x="612.0" y="229.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10" fill="#4b5563" text-anchor="middle" font-weight="normal">7B+（RDT2 / GEN-1.5 级）</text>
+<text x="612.0" y="243.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10" fill="#4b5563" text-anchor="middle" font-weight="normal">解锁物理上下文少样本泛化</text>
+</svg>

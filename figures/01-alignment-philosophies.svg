@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 0 760 300">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="bold">01 · 两条数据哲学：接口对齐 vs 表征对齐</text>
+<text x="16.0" y="290.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">接口对齐把误差挡在硬件层（高保真、低吞吐）；表征对齐靠模型消化差异（低成本、高噪声）</text>
+<rect x="22.0" y="48.0" width="344.0" height="212.0" rx="10" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.4" stroke-dasharray="5 4" opacity="0.55"/>
+<text x="32.0" y="66.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#0d9488" text-anchor="start" font-weight="bold">路线 A：接口对齐（硬件同构，如 UMI / 外骨骼）</text>
+<rect x="40.0" y="86.0" width="110.0" height="56.0" rx="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.4" opacity="1"/>
+<text x="95.0" y="110.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="bold">同构采集器</text>
+<text x="95.0" y="126.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10" fill="#4b5563" text-anchor="middle" font-weight="normal">与机器人末端同几何</text>
+<rect x="176.0" y="86.0" width="172.0" height="56.0" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4" opacity="1"/>
+<text x="262.0" y="110.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="bold">硬件直接出动作真值</text>
+<text x="262.0" y="126.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10" fill="#4b5563" text-anchor="middle" font-weight="normal">EE 位姿 + 指宽/关节角</text>
+<line x1="150.0" y1="114.0" x2="176.0" y2="114.0" stroke="#0d9488" stroke-width="1.6"/>
+<polygon points="176.0,114.0 168.1,118.2 168.1,109.8" fill="#0d9488" stroke="#0d9488" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="138.0" y="98.5" width="50.0" height="15.5" rx="3" fill="#ffffff" stroke="none" stroke-width="1.4" opacity="0.9"/>
+<text x="163.0" y="109.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#0d9488" text-anchor="middle" font-weight="normal">零重定向</text>
+<rect x="40.0" y="168.0" width="308.0" height="72.0" rx="8" fill="#ffffff" stroke="#9ca3af" stroke-width="1.4" opacity="1"/>
+<text x="194.0" y="193.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="bold">信息损耗极低 · 但物理部署有门槛</text>
+<text x="194.0" y="209.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#4b5563" text-anchor="middle" font-weight="normal">优点：夹爪力/遮挡/视角天然一致，直接喂动作专家</text>
+<text x="194.0" y="223.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#4b5563" text-anchor="middle" font-weight="normal">代价：需制作分发硬件，难以覆盖百万级家庭裸手场景</text>
+<rect x="394.0" y="48.0" width="344.0" height="212.0" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4" stroke-dasharray="5 4" opacity="0.55"/>
+<text x="404.0" y="66.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#ea580c" text-anchor="start" font-weight="bold">路线 B：表征对齐（视觉 + 重定向，如头戴视频）</text>
+<rect x="412.0" y="86.0" width="102.0" height="56.0" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4" opacity="1"/>
+<text x="463.0" y="110.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="bold">裸手第一视角</text>
+<text x="463.0" y="126.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10" fill="#4b5563" text-anchor="middle" font-weight="normal">轻便眼镜/头戴</text>
+<rect x="536.0" y="86.0" width="84.0" height="56.0" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.4" opacity="1"/>
+<text x="578.0" y="110.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="bold">手姿+SLAM</text>
+<text x="578.0" y="125.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10" fill="#4b5563" text-anchor="middle" font-weight="normal">伪标签/潜动作</text>
+<rect x="640.0" y="86.0" width="82.0" height="56.0" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4" opacity="1"/>
+<text x="681.0" y="110.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="bold">重定向/对齐</text>
+<text x="681.0" y="125.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10" fill="#4b5563" text-anchor="middle" font-weight="normal">映射到目标手</text>
+<line x1="514.0" y1="114.0" x2="536.0" y2="114.0" stroke="#ea580c" stroke-width="1.6"/>
+<polygon points="536.0,114.0 528.1,118.2 528.1,109.8" fill="#ea580c" stroke="#ea580c" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="620.0" y1="114.0" x2="640.0" y2="114.0" stroke="#ea580c" stroke-width="1.6"/>
+<polygon points="640.0,114.0 632.1,118.2 632.1,109.8" fill="#ea580c" stroke="#ea580c" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="412.0" y="168.0" width="310.0" height="72.0" rx="8" fill="#ffffff" stroke="#9ca3af" stroke-width="1.4" opacity="1"/>
+<text x="567.0" y="193.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="bold">规模无上限 · 但每一步都有噪声衰减</text>
+<text x="567.0" y="209.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#4b5563" text-anchor="middle" font-weight="normal">优点：成本低、自然度满分，可攒 10^4–10^6 小时</text>
+<text x="567.0" y="223.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#4b5563" text-anchor="middle" font-weight="normal">代价：缺接触力真值，需用少量 robot 轨物理锚定</text>
+</svg>

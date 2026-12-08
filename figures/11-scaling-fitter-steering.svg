@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="310" viewBox="0 0 760 310">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="bold">11 · scaling-fitter 预算方向盘：扩场景多样性 vs 单场景死磕</text>
+<text x="16.0" y="300.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">Lin 等人验证：单环境演示过阈值后边际归零，扩场景×物体×操作者才延续幂律收益</text>
+<line x1="66.0" y1="227.2" x2="456.0" y2="227.2" stroke="#e5e7eb" stroke-width="1"/>
+<text x="60.0" y="231.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">30</text>
+<line x1="66.0" y1="177.6" x2="456.0" y2="177.6" stroke="#e5e7eb" stroke-width="1"/>
+<text x="60.0" y="181.6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">50</text>
+<line x1="66.0" y1="128.0" x2="456.0" y2="128.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="60.0" y="132.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">70</text>
+<line x1="66.0" y1="78.4" x2="456.0" y2="78.4" stroke="#e5e7eb" stroke-width="1"/>
+<text x="60.0" y="82.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">90</text>
+<line x1="66.0" y1="66.0" x2="66.0" y2="252.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="66.0" y="267.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">0</text>
+<line x1="163.5" y1="66.0" x2="163.5" y2="252.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="163.5" y="267.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">50</text>
+<line x1="261.0" y1="66.0" x2="261.0" y2="252.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="261.0" y="267.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">100</text>
+<line x1="358.5" y1="66.0" x2="358.5" y2="252.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="358.5" y="267.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">150</text>
+<line x1="456.0" y1="66.0" x2="456.0" y2="252.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="456.0" y="267.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">200</text>
+<line x1="66.0" y1="252.0" x2="456.0" y2="252.0" stroke="#1f2937" stroke-width="1.3"/>
+<line x1="66.0" y1="66.0" x2="66.0" y2="252.0" stroke="#1f2937" stroke-width="1.3"/>
+<text x="261.0" y="284.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="normal">新增采集预算（等效小时）</text>
+<text transform="translate(26.0,159.0) rotate(-90)" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle">未见场景真机成功率 (%)</text>
+<polyline points="66.0,222.2 85.5,207.4 105.0,196.3 124.5,188.0 144.0,181.7 163.5,177.0 183.0,173.4 202.5,170.8 222.0,168.8 241.5,167.3 261.0,166.1 280.5,165.3 300.0,164.7 319.5,164.2 339.0,163.8 358.5,163.5 378.0,163.3 397.5,163.2 417.0,163.1 436.5,163.0 456.0,162.9" fill="none" stroke="#dc2626" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 3" opacity="1"/>
+<polyline points="66.0,222.2 85.5,202.1 105.0,187.6 124.5,176.5 144.0,167.7 163.5,160.5 183.0,154.6 202.5,149.6 222.0,145.3 241.5,141.5 261.0,138.2 280.5,135.3 300.0,132.7 319.5,130.3 339.0,128.2 358.5,126.3 378.0,124.5 397.5,122.9 417.0,121.4 436.5,120.0 456.0,118.8" fill="none" stroke="#16a34a" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="200.0" y1="202.0" x2="222.0" y2="202.0" stroke="#16a34a" stroke-width="2.5"/>
+<text x="228.0" y="206.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#1f2937" text-anchor="start" font-weight="normal">扩场景 × 物体 × 操作者（幂律持续涨）</text>
+<line x1="200.0" y1="218.0" x2="222.0" y2="218.0" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="6 3"/>
+<text x="228.0" y="222.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#1f2937" text-anchor="start" font-weight="normal">单场景重复录（过阈值边际归零）</text>
+<rect x="486.0" y="66.0" width="250.0" height="186.0" rx="8" fill="#e0ecff" stroke="#2563eb" stroke-width="1.4" opacity="1"/>
+<text x="611.0" y="101.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="bold">scaling-fitter 派单逻辑</text>
+<text x="611.0" y="116.6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10" fill="#4b5563" text-anchor="middle" font-weight="normal">1. 拟合 L(D) = L∞ + (Dc / D)^α</text>
+<text x="611.0" y="130.1" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10" fill="#4b5563" text-anchor="middle" font-weight="normal">2. 分轴拟合场景/物体/操作者斜率</text>
+<text x="611.0" y="143.6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10" fill="#4b5563" text-anchor="middle" font-weight="normal">3. 计算每元边际降损：</text>
+<text x="611.0" y="157.1" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10" fill="#4b5563" text-anchor="middle" font-weight="normal">   ROI_k = -∂L / ∂Cost_k</text>
+<text x="611.0" y="170.6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10" fill="#4b5563" text-anchor="middle" font-weight="normal"></text>
+<text x="611.0" y="184.1" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10" fill="#4b5563" text-anchor="middle" font-weight="normal">输出下一周采集工单：</text>
+<text x="611.0" y="197.6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10" fill="#4b5563" text-anchor="middle" font-weight="normal">• 场景轴 ROI 最高 → 补 15 个新厨房</text>
+<text x="611.0" y="211.1" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10" fill="#4b5563" text-anchor="middle" font-weight="normal">• 无本体:真机 = 1:1 抬上限</text>
+<text x="611.0" y="224.6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10" fill="#4b5563" text-anchor="middle" font-weight="normal">• 10:1 少样本锚定省 90% 真机预算</text>
+</svg>

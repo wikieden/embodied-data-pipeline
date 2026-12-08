@@ -1,0 +1,83 @@
+# 具身数据采集与管线
+
+**在线阅读：<https://wikieden.github.io/embodied-data-pipeline/>** · [讲义目录](https://wikieden.github.io/embodied-data-pipeline/lessons/index.html) · [全部动画](https://wikieden.github.io/embodied-data-pipeline/animations/index.html) · [复习卡片](https://wikieden.github.io/embodied-data-pipeline/review.html) · [全部讲义书](https://wikieden.github.io/ai-books/)
+
+
+
+## 这本书讲什么
+
+机器人策略的天花板，一半在模型架构，另一半在**数据管线**。同一套 VLA（Vision-Language-Action：视觉 / 语言 / 动作模型）或 WAM（World-Action Model：世界动作模型），如果喂进去的数据存在 30 ms 时钟漂移、静止停顿稀释动作块、相机视角命名错位，或者评测集被近重复样本泄漏，无论堆多少张 H100 都训不出能上真机干活的策略。
+
+这本书从零拆解一条完整的具身数据引擎：从四条采集轨（真机遥操作与回流、手持/穿戴同构采集器、人类第一视角视频、仿真增殖）如何分工算账讲起，一路走过纳秒级跨时钟同步、机上抗断电 MCAP 录制与分组存储、幂等入湖与 96 维掩码槽位对齐、四层级联质量门、物理锚点子任务切分与人类视频伪标签工厂、两层向量去重与防评测泄漏，最后落到业界五大预训练数据配方、缩放拟合器预算方向盘、四阶段训练与车队 OOD 回流，以及统计功效与开源许可证审计。
+
+## 讲解的特点
+
+- **每章解决一个真工程痛点**：先用白话类比讲清为什么会出事，再给可手算的公式、小数字例和真实场景 Python 代码，最后落到工程验收门槛。
+- **双静态图 + 交互动画 + 对照代码**：12 章共配 24 张矢量图、12 个可交互 HTML/GIF 动画、12 份无重依赖的 Python 对照脚本（36 个单元测试全绿）和 12 个 Colab Notebook，所有手算数字都能一键跑通。
+- **严守学术诚实与口径审计**：凡涉及厂商宣传数据一律标注 `⚠️ 厂商自报` 并拆解统计口径，把「怎么不被注水数字骗过去」写成可执行的统计与合规守则。
+
+## 示例动画
+
+| 四轨飞轮预算分配 | 采集设备五因子雷达 | 跨时钟域互相关对齐 |
+|---|---|---|
+| ![四轨飞轮](https://wikieden.github.io/embodied-data-pipeline/animations/01-flywheel-allocator.gif) | ![设备五因子](https://wikieden.github.io/embodied-data-pipeline/animations/02-device-radar-explorer.gif) | ![时钟对齐](https://wikieden.github.io/embodied-data-pipeline/animations/04-clock-sync-simulator.gif) |
+| [第 01 章](https://wikieden.github.io/embodied-data-pipeline/lessons/01-data-flywheel-and-tracks.html) · [交互版](https://wikieden.github.io/embodied-data-pipeline/animations/01-flywheel-allocator.html) | [第 02 章](https://wikieden.github.io/embodied-data-pipeline/lessons/02-capture-devices-and-isomorphism.html) · [交互版](https://wikieden.github.io/embodied-data-pipeline/animations/02-device-radar-explorer.html) | [第 04 章](https://wikieden.github.io/embodied-data-pipeline/lessons/04-clock-domains-and-time-sync.html) · [交互版](https://wikieden.github.io/embodied-data-pipeline/animations/04-clock-sync-simulator.html) |
+
+| 96 维槽位掩码与对齐 | 子任务切分与自运动解耦 | scaling-fitter 预算方向盘 |
+|---|---|---|
+| ![96维槽位](https://wikieden.github.io/embodied-data-pipeline/animations/06-slot-mapper-and-aligner.gif) | ![子任务解耦](https://wikieden.github.io/embodied-data-pipeline/animations/08-subtask-and-ego-retarget.gif) | ![缩放方向盘](https://wikieden.github.io/embodied-data-pipeline/animations/11-scaling-budget-navigator.gif) |
+| [第 06 章](https://wikieden.github.io/embodied-data-pipeline/lessons/06-ingest-and-lerobot-v3-schema.html) · [交互版](https://wikieden.github.io/embodied-data-pipeline/animations/06-slot-mapper-and-aligner.html) | [第 08 章](https://wikieden.github.io/embodied-data-pipeline/lessons/08-subtask-segmentation-and-pseudo-labels.html) · [交互版](https://wikieden.github.io/embodied-data-pipeline/animations/08-subtask-and-ego-retarget.html) | [第 11 章](https://wikieden.github.io/embodied-data-pipeline/lessons/11-mixing-laws-scaling-fitter-and-fleet-loop.html) · [交互版](https://wikieden.github.io/embodied-data-pipeline/animations/11-scaling-budget-navigator.html) |
+
+## 目录
+
+### 第一部分：四轨飞轮与采集硬件
+
+| 章 | 标题 | 核心问题 | 代码与卡片 |
+|---|---|---|---|
+| 01 | [具身数据飞轮全景与四轨架构](https://wikieden.github.io/embodied-data-pipeline/lessons/01-data-flywheel-and-tracks.html) | 为什么不能靠单一遥操作堆泛化？四轨怎么分工算账？ | ch01 · DP01–DP03 |
+| 02 | [采集设备构型学：手持夹爪、穿戴手套与外骨骼灵巧手](https://wikieden.github.io/embodied-data-pipeline/lessons/02-capture-devices-and-isomorphism.html) | UMI、Sunday、TwinDEX、Aria Gen 2 在物理上各换取了什么？ | ch02 · DP04–DP06 |
+| 03 | [真机遥操作、接管打点与仿真增殖](https://wikieden.github.io/embodied-data-pipeline/lessons/03-teleop-takeover-and-sim-amplification.html) | 接管前后 ±5 s 怎么变金矿？10 条种子怎样在仿真里放大 100 倍？ | ch03 · DP07–DP09 |
+
+### 第二部分：时钟同步、录制存储与统一契约
+
+| 章 | 标题 | 核心问题 | 代码与卡片 |
+|---|---|---|---|
+| 04 | [多流时间基准与跨时钟域同步](https://wikieden.github.io/embodied-data-pipeline/lessons/04-clock-domains-and-time-sync.html) | 相机、IMU 与关节晶振各走各的，怎样锁死在同一纳秒轴？ | ch04 · DP10–DP12 |
+| 05 | [机上录制端与 MCAP 采集态容器](https://wikieden.github.io/embodied-data-pipeline/lessons/05-onboard-recorder-and-mcap-storage.html) | 现场突然断电或磁盘卡顿，怎样零丢动作并让读取快 2.9 倍？ | ch05 · DP13–DP15 |
+| 06 | [入湖流水线（Ingest）与 LeRobotDataset v3 训练态映射](https://wikieden.github.io/embodied-data-pipeline/lessons/06-ingest-and-lerobot-v3-schema.html) | 几万个 MCAP 怎样幂等入湖，跨 20 种本体零错位喂进训练？ | ch06 · DP16–DP18 |
+
+### 第三部分：级联策展、伪标签与防泄漏
+
+| 章 | 标题 | 核心问题 | 代码与卡片 |
+|---|---|---|---|
+| 07 | [级联质量门与清洗算法选型](https://wikieden.github.io/embodied-data-pipeline/lessons/07-cascaded-qc-and-cleaning-gates.html) | 怎样花一半 GPU 账单拦掉 60% 脏数据，同时绝不误删原始资产？ | ch07 · DP19–DP21 |
+| 08 | [子任务分割、事后分层标注与人类视频伪标签工厂](https://wikieden.github.io/embodied-data-pipeline/lessons/08-subtask-segmentation-and-pseudo-labels.html) | 长轨迹怎么精准切原子技能？头戴无动作视频怎样炼出伪标签？ | ch08 · DP22–DP24 |
+| 09 | [向量去重、四轴多样性再平衡与防评测泄漏](https://wikieden.github.io/embodied-data-pipeline/lessons/09-dedup-rebalancing-and-leakage-guard.html) | 头部任务占 60% 怎么拉平？怎样堵死评测集近重复泄漏？ | ch09 · DP25–DP27 |
+
+### 第四部分：模型配方、缩放闭环与评测审计
+
+| 章 | 标题 | 核心问题 | 代码与卡片 |
+|---|---|---|---|
+| 10 | [数据怎么喂模型：业界预训练配方分歧与收敛](https://wikieden.github.io/embodied-data-pipeline/lessons/10-industry-recipes-and-data-model-tiers.html) | 五大头部团队路线分歧背后，哪五条数据与档位铁律已收敛？ | ch10 · DP28–DP30 |
+| 11 | [配比律、缩放拟合器与四阶段训练及真机回流](https://wikieden.github.io/embodied-data-pipeline/lessons/11-mixing-laws-scaling-fitter-and-fleet-loop.html) | 无本体掺多少最划算？下一笔采集预算该投向哪一轴？ | ch11 · DP31–DP33 |
+| 12 | [评测协议、厂商数字审计与开源数据生态总复盘](https://wikieden.github.io/embodied-data-pipeline/lessons/12-eval-audit-and-ecosystem.html) | 20 次测试涨 10 pp 能信吗？怎样审厂商战报与开源许可证？ | ch12 · DP34–DP36 |
+
+- [附录 · 缩写与术语表](https://wikieden.github.io/embodied-data-pipeline/lessons/appendix-glossary.html)
+- [复习卡片（DP01–DP36）](https://wikieden.github.io/embodied-data-pipeline/review.html)
+- 每章对照代码与 Colab Notebook
+- [交互动画目录](https://wikieden.github.io/embodied-data-pipeline/animations/index.html)
+
+## 联系与合作
+
+欢迎来信：<wikieden@gmail.com>。可以合作的方向：
+
+- 讲义勘误与建议
+- 课程 / 企业内训
+- 内容合作与转载授权
+- 赞助本系列持续更新
+
+赞助请发邮件联系。
+
+---
+
+本仓库由私有学习仓库里的脚本 `tools/publish-transformer/build.py` 自动生成，内容摘自讲义目录，不要直接修改这里的文件。

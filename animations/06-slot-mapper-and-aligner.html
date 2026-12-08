@@ -1,0 +1,50 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>06 · 96 维物理槽位掩码与分层时间对齐</title><link rel="stylesheet" href="anim.css"></head><body><main>
+<h1>06 · 96 维物理槽位掩码与分层时间对齐</h1>
+<p class="sub">《具身数据采集与管线》第 06 章 · <a href="../lessons/06-ingest-and-lerobot-v3-schema.html">回到讲义</a></p>
+<div class="row"><button id="play">▶ 播放</button><button id="step">单步</button><button id="reset">重置</button>
+<button id="e0">单臂夹爪</button><button id="e1">双臂灵巧手</button><button id="e2">移动人形</button></div>
+<div class="panel"><svg id="svg" viewBox="0 0 700 265"></svg></div>
+<div class="stats">
+  <div class="stat"><div class="l">当前具身</div><div class="v" id="stEmb">-</div></div>
+  <div class="stat"><div class="l">有效掩码维度</div><div class="v" id="stDim">-</div></div>
+  <div class="stat"><div class="l">缺失槽位处置</div><div class="v good">mask = 0 屏蔽梯度</div></div>
+</div>
+<p class="note">所有机器人共享同一张 96 维物理语义槽位表：存在的关节/末端填真值并置 mask=1，不存在的部位填 0 且 mask=0，反向传播时不污染梯度。</p>
+</main><script src="anim.js"></script><script>
+const svg=$('svg');
+const slots=['左臂9D','左手20D','右臂9D','右手20D','躯干头6D','底盘3D','保留29D'];
+const dims=[9,20,9,20,6,3,29];
+const embs=[
+  {n:'单臂夹爪 (Franka)',m:[0,0,1,0.05,0,0,0],d:10},
+  {n:'双臂五指灵巧手',m:[1,1,1,1,0,0,0],d:58},
+  {n:'轮式移动人形',m:[1,1,1,1,1,1,0],d:67},
+];
+let cur=0;
+function render(k){
+  cur=k; clear(svg);
+  const e=embs[k];
+  txt(`具身映射：${e.n} → 96 维统一物理槽位`,{x:20,y:26,'font-weight':'600'},svg);
+  slots.forEach((s,i)=>{
+    const x=20+i*95, on=e.m[i]>0;
+    el('rect',{x,y:48,width:86,height:54,rx:7,fill:on?'#e0ecff':'var(--bg)',stroke:on?'#2563eb':'var(--line)','stroke-width':on?2:1},svg);
+    txt(s,{x:x+43,y:79,'text-anchor':'middle','font-weight':on?'600':'400'},svg);
+    el('rect',{x,y:108,width:86,height:24,rx:5,fill:on?'#dcfce7':'var(--bg)',stroke:on?'#16a34a':'var(--line)'},svg);
+    txt(on?(e.m[i]<1?'1D 夹爪':'mask=1'):'mask=0',{x:x+43,y:124,'text-anchor':'middle',class:on?'':'m'},svg);
+  });
+  txt('分层时间轴：主轴 100 Hz（蓝点）查最近不晚于它的 30 Hz 视频帧（橙点）并记录帧龄 Δt',{x:20,y:168,class:'m'},svg);
+  el('line',{x1:30,y1:194,x2:670,y2:194,stroke:'#2563eb','stroke-width':2},svg);
+  for(let t=0;t<=10;t++){el('circle',{cx:40+t*60,cy:194,r:4,fill:'#2563eb'},svg)}
+  el('line',{x1:30,y1:236,x2:670,y2:236,stroke:'#d85a30','stroke-width':2},svg);
+  [0,3.33,6.67,10].forEach(v=>{el('circle',{cx:40+v*60,cy:236,r:5.5,fill:'#d85a30'},svg)});
+  const activeStep=2+k*3;
+  const nearV=activeStep<3.33?0:(activeStep<6.67?3.33:6.67);
+  el('line',{x1:40+activeStep*60,y1:198,x2:40+nearV*60,y2:230,stroke:'#1d9e75','stroke-width':2.5},svg);
+  txt(`Δt = +${((activeStep-nearV)*10).toFixed(1)} ms`,{x:40+activeStep*60+8,y:218,'font-weight':'600'},svg);
+  $('stEmb').textContent=e.n;$('stDim').textContent=`${e.d} / 96`;
+  [0,1,2].forEach(i=>$('e'+i).classList.toggle('on',i===k));
+}
+[0,1,2].forEach(i=>$('e'+i).onclick=()=>render(i));
+setupPlayer({reset(){render(0)},next(){if(cur>=2)return false;render(cur+1);return true}},1100);
+</script><a href="https://wikieden.github.io/ai-books/" style="position:fixed;right:12px;bottom:12px;z-index:99;padding:4px 10px;border-radius:14px;background:rgba(127,127,127,.18);color:inherit;font:13px/1.6 system-ui,sans-serif;text-decoration:none">← 全部讲义书</a>
+</body></html>

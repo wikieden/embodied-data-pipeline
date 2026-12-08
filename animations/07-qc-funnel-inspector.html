@@ -1,0 +1,39 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>07 · 四层级联质量门（L1–L4）成本漏斗</title><link rel="stylesheet" href="anim.css"></head><body><main>
+<h1>07 · 四层级联质量门（L1–L4）成本漏斗</h1>
+<p class="sub">《具身数据采集与管线》第 07 章 · <a href="../lessons/07-cascaded-qc-and-cleaning-gates.html">回到讲义</a></p>
+<div class="row"><button id="play">▶ 播放</button><button id="step">单步</button><button id="reset">重置</button></div>
+<div class="panel"><svg id="svg" viewBox="0 0 700 270"></svg></div>
+<div class="stats">
+  <div class="stat"><div class="l">当前已通过层级</div><div class="v" id="stLvl">-</div></div>
+  <div class="stat"><div class="l">剩余候选小时</div><div class="v" id="stRem">-</div></div>
+  <div class="stat"><div class="l">相对全量跑省钱</div><div class="v good" id="stSave">-</div></div>
+</div>
+<p class="note">越便宜的门放越前：先用零成本 CPU 规则拦掉 35% 丢帧/静止/跳变毛刺，1 万小时清洗账单可从 $33,700 压到 $16,220（省 51.9%）。</p>
+</main><script src="anim.js"></script><script>
+const svg=$('svg');
+const lvls=[
+  {n:'L1 CPU 传统规则 & 运动学 ($0.02/h)',c:'#1d9e75',inH:10000,outH:6500,drop:'丢帧/模糊/静止/Jerk'},
+  {n:'L2 轻量检测 + 马氏坏标定 ($0.15/h)',c:'#2563eb',inH:6500,outH:5298,drop:'EgoBlur/手不可见/坏外参'},
+  {n:'L3 SLAM + 手姿 + RAFT 光流 ($0.80/h)',c:'#534ab7',inH:5298,outH:4503,drop:'回环漂移/跟踪失败'},
+  {n:'L4 VLM 4×4 联系图 + 抽检回放 ($2.40/h)',c:'#d85a30',inH:4503,outH:4008,drop:'跨模态不一致/作弊'},
+];
+let cur=0;
+function render(k){
+  cur=k; clear(svg);
+  txt('万小时原始数据逐级漏斗拦截（raw 永不物理删除，只打 quality_flags）',{x:16,y:24,'font-weight':'600'},svg);
+  const widths=[620,560,500,440];
+  lvls.forEach((L,i)=>{
+    const y=46+i*54, active=i<=k;
+    const w=widths[i];
+    const x=350-w/2;
+    el('rect',{x,y,width:w,height:40,rx:8,fill:active?L.c:'var(--bg)',opacity:active?'0.88':'0.4',stroke:L.c,'stroke-width':1.8},svg);
+    txt(`${L.n} → 剩 ${L.outH} h`,{x:350,y:y+25,'text-anchor':'middle',style:active?'fill:#fff':'fill:var(--text)','font-weight':'600'},svg);
+  });
+  $('stLvl').textContent=`L1–L${k+1}`;
+  $('stRem').textContent=lvls[k].outH+' h';
+  $('stSave').textContent=k===3?'51.9% ($17,480)':`${(18+k*11).toFixed(0)}%`;
+}
+setupPlayer({reset(){render(0)},next(){if(cur>=3)return false;render(cur+1);return true}},1100);
+</script><a href="https://wikieden.github.io/ai-books/" style="position:fixed;right:12px;bottom:12px;z-index:99;padding:4px 10px;border-radius:14px;background:rgba(127,127,127,.18);color:inherit;font:13px/1.6 system-ui,sans-serif;text-decoration:none">← 全部讲义书</a>
+</body></html>

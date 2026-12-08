@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>01 · 四轨数据飞轮预算分配器</title><link rel="stylesheet" href="anim.css"></head><body><main>
+<h1>01 · 四轨数据飞轮预算分配器</h1>
+<p class="sub">《具身数据采集与管线》第 01 章 · <a href="../lessons/01-data-flywheel-and-tracks.html">回到讲义</a></p>
+<div class="row"><button id="play">▶ 播放</button><button id="step">单步</button><button id="reset">重置</button>
+<label>robot 占比 <input id="sRob" type="range" min="10" max="100" value="30"></label></div>
+<div class="panel"><svg id="svg" viewBox="0 0 700 280"></svg></div>
+<div class="stats">
+  <div class="stat"><div class="l">总预算</div><div class="v">$30,000</div></div>
+  <div class="stat"><div class="l">过审可用小时</div><div class="v" id="stUse">-</div></div>
+  <div class="stat"><div class="l">等效训练小时 H_eff</div><div class="v" id="stEff">-</div></div>
+  <div class="stat"><div class="l">每等效小时成本</div><div class="v" id="stCost">-</div></div>
+</div>
+<p class="note">把 3 万美元全砸进真机遥操作只能买到 125 等效小时；合理切给 device / human / sim 三轨后，等效训练小时飙升 3.6 倍，且覆盖广度大幅拉开。</p>
+</main><script src="anim.js"></script><script>
+const svg=$('svg'),sRob=$('sRob');
+const presets=[100,80,60,45,30,20];let idx=0;
+function render(robPct){
+  clear(svg);
+  const B=30000, rB=B*robPct/100, rest=B-rB;
+  const tracks=[
+    {n:'robot 真机轨',c:'#2563eb',cost:180,pr:0.75,eta:1.0,b:rB},
+    {n:'device 采集器',c:'#1d9e75',cost:35,pr:0.65,eta:0.55,b:rest*0.43},
+    {n:'human 人类视频',c:'#d85a30',cost:8,pr:0.50,eta:0.12,b:rest*0.38},
+    {n:'sim 仿真增殖',c:'#534ab7',cost:2.5,pr:0.85,eta:0.20,b:rest*0.19},
+  ];
+  let sumUse=0,sumEff=0;
+  txt(`预算分配方案：robot 占 ${robPct}%，其余 ${100-robPct}% 投入三轨规模腿`,{x:16,y:24,'font-weight':'600'},svg);
+  tracks.forEach((t,i)=>{
+    const raw=t.b/t.cost, use=raw*t.pr, eff=use*t.eta;
+    sumUse+=use; sumEff+=eff;
+    const y=48+i*54;
+    txt(t.n,{x:16,y:y+22,'font-weight':'600'},svg);
+    el('rect',{x:138,y:y+4,width:410,height:26,rx:6,fill:'var(--bg)',stroke:'var(--line)'},svg);
+    const w=Math.min(410,eff/320*410);
+    el('rect',{x:138,y:y+4,width:Math.max(4,w),height:26,rx:6,fill:t.c,opacity:'0.85'},svg);
+    txt(`${eff.toFixed(1)} eff·h（过审 ${use.toFixed(0)} h）`,{x:558,y:y+22,class:'m'},svg);
+  });
+  $('stUse').textContent=sumUse.toFixed(0)+' h';
+  $('stEff').textContent=sumEff.toFixed(1)+' h';
+  $('stCost').textContent='$'+(B/sumEff).toFixed(1);
+}
+sRob.oninput=()=>render(+sRob.value);
+setupPlayer({
+  reset(){idx=0;sRob.value=presets[0];render(presets[0])},
+  next(){if(idx>=presets.length-1)return false;idx++;sRob.value=presets[idx];render(presets[idx]);return true}
+},1100);
+</script><a href="https://wikieden.github.io/ai-books/" style="position:fixed;right:12px;bottom:12px;z-index:99;padding:4px 10px;border-radius:14px;background:rgba(127,127,127,.18);color:inherit;font:13px/1.6 system-ui,sans-serif;text-decoration:none">← 全部讲义书</a>
+</body></html>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 0 760 300">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="bold">04 · 曝光中点时间戳 vs 写盘 log_time 与卷帘快门畸变</text>
+<text x="16.0" y="290.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">物理发生时刻 publish_time = t_sof + exposure/2；用 log_time 会混入 10–40 ms 编码与队列抖动</text>
+<line x1="60.0" y1="108.0" x2="700.0" y2="108.0" stroke="#1f2937" stroke-width="1.8"/>
+<rect x="110.0" y="82.0" width="120.0" height="52.0" rx="5" fill="#e0ecff" stroke="#2563eb" stroke-width="1.6" opacity="1"/>
+<text x="170.0" y="104.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#2563eb" text-anchor="middle" font-weight="bold">曝光窗口</text>
+<text x="170.0" y="122.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">t_exp = 8 ms</text>
+<circle cx="170.0" cy="108.0" r="5" fill="#16a34a" stroke="#16a34a" stroke-width="1.4"/>
+<line x1="170.0" y1="62.0" x2="170.0" y2="80.0" stroke="#16a34a" stroke-width="1.8"/>
+<polygon points="170.0,80.0 165.8,72.1 174.2,72.1" fill="#16a34a" stroke="#16a34a" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="94.7" y="46.0" width="150.6" height="16.0" rx="3" fill="#ffffff" stroke="none" stroke-width="1.4" opacity="0.9"/>
+<text x="170.0" y="57.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#16a34a" text-anchor="middle" font-weight="normal">publish_time（曝光中点）</text>
+<rect x="230.0" y="88.0" width="170.0" height="40.0" rx="5" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="4 3" opacity="1"/>
+<text x="315.0" y="112.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal">ISP + H.264 编码 + 缓冲</text>
+<circle cx="420.0" cy="108.0" r="5" fill="#dc2626" stroke="#dc2626" stroke-width="1.4"/>
+<line x1="420.0" y1="62.0" x2="420.0" y2="100.0" stroke="#dc2626" stroke-width="1.8"/>
+<polygon points="420.0,100.0 415.8,92.1 424.2,92.1" fill="#dc2626" stroke="#dc2626" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="335.5" y="46.0" width="169.0" height="16.0" rx="3" fill="#ffffff" stroke="none" stroke-width="1.4" opacity="0.9"/>
+<text x="420.0" y="57.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#dc2626" text-anchor="middle" font-weight="normal">log_time（写盘时刻，抖动大）</text>
+<line x1="170.0" y1="148.0" x2="420.0" y2="148.0" stroke="#dc2626" stroke-width="1.6"/>
+<polygon points="420.0,148.0 412.1,152.2 412.1,143.8" fill="#dc2626" stroke="#dc2626" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<polygon points="170.0,148.0 177.9,143.8 177.9,152.2" fill="#dc2626" stroke="#dc2626" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="221.6" y="152.5" width="146.8" height="15.5" rx="3" fill="#ffffff" stroke="none" stroke-width="1.4" opacity="0.9"/>
+<text x="295.0" y="163.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="normal">不可预测队列延迟 15–40 ms</text>
+<rect x="52.0" y="186.0" width="310.0" height="74.0" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4" opacity="1"/>
+<text x="207.0" y="212.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="bold">全局快门（Global Shutter）</text>
+<text x="207.0" y="228.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#4b5563" text-anchor="middle" font-weight="normal">整幅画面所有像素同一时刻曝光</text>
+<text x="207.0" y="242.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#4b5563" text-anchor="middle" font-weight="normal">挥手 1 m/s 时物体不变形，视觉↔动作误差 ≤ 5 ms</text>
+<rect x="398.0" y="186.0" width="310.0" height="74.0" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4" opacity="1"/>
+<text x="553.0" y="212.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="bold">卷帘快门（Rolling Shutter）</text>
+<text x="553.0" y="228.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#4b5563" text-anchor="middle" font-weight="normal">逐行读出，顶行到底行相差 10–30 ms</text>
+<text x="553.0" y="242.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#4b5563" text-anchor="middle" font-weight="normal">高速挥手出现斜切果冻，且不同行对应不同时间戳</text>
+</svg>

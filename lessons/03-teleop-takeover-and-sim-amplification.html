@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>03 · 真机遥操作、接管打点与仿真增殖 · 具身数据采集与管线</title>
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
+<style>:root{--bg:#fbfbfa;--fg:#1f2328;--mute:#5d6470;--line:#e3e5e8;--card:#fff;--acc:#2f6fdf;--code:#f2f3f5;--quote:#f4f6fa;--fs:16px}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#15181d;--fg:#e4e7ec;--mute:#9aa3b2;--line:#2c323b;--card:#1c2026;--acc:#7aa7ff;--code:#22272f;--quote:#1b2029}}
+:root[data-theme="light"]{--bg:#fbfbfa;--fg:#1f2328;--mute:#5d6470;--line:#e3e5e8;--card:#fff;--acc:#2f6fdf;--code:#f2f3f5;--quote:#f4f6fa}
+:root[data-theme="dark"]{--bg:#15181d;--fg:#e4e7ec;--mute:#9aa3b2;--line:#2c323b;--card:#1c2026;--acc:#7aa7ff;--code:#22272f;--quote:#1b2029}
+:root[data-theme="sepia"]{--bg:#f6efe1;--fg:#3b3127;--mute:#7a6a58;--line:#e2d6bf;--card:#fbf6ec;--acc:#a0522d;--code:#ece2cd;--quote:#efe5d2}
+:root[data-theme="green"]{--bg:#e3eddf;--fg:#22301f;--mute:#566650;--line:#c9d8c3;--card:#eef5eb;--acc:#2e7d4f;--code:#d6e4d0;--quote:#dae7d5}
+:root[data-theme="navy"]{--bg:#0f1a2b;--fg:#dde6f3;--mute:#93a4bd;--line:#23324a;--card:#15233a;--acc:#6cc4ff;--code:#1a2a44;--quote:#16243b}
+:root[data-fs="s"]{--fs:15px}
+:root[data-fs="m"]{--fs:16px}
+:root[data-fs="l"]{--fs:18px}
+:root[data-fs="xl"]{--fs:20px}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:var(--fs)/1.75 -apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif}
+a{color:var(--acc)}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header.top .in{max-width:860px;margin:0 auto;padding:10px 16px;display:flex;gap:6px 16px;align-items:center;flex-wrap:wrap;font-size:14px}
+header.top .brand{font-weight:600;color:var(--fg);text-decoration:none;margin-right:auto}
+header.top a{text-decoration:none}
+.prefs{display:inline-flex;gap:4px;align-items:center}
+.prefs button,.prefs select,#nav-toggle{font:inherit;font-size:13px;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:2px 8px;cursor:pointer}
+main{max-width:860px;margin:0 auto;padding:24px 16px 72px;overflow-wrap:anywhere}
+h1{font-size:1.75em;line-height:1.35;margin:8px 0 16px} h2{font-size:1.375em;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)} h3{font-size:1.125em;margin:28px 0 8px}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1180px;margin:0 auto}
+.layout main{margin:0;max-width:880px}
+nav.side{position:sticky;top:49px;align-self:start;max-height:calc(100vh - 49px);overflow-y:auto;padding:20px 8px 40px 16px;border-right:1px solid var(--line);font-size:14px;line-height:1.5}
+nav.side .h{font-weight:600;color:var(--mute);margin:4px 8px 8px;font-size:13px}
+nav.side a{display:block;padding:5px 8px;border-radius:6px;color:var(--fg);text-decoration:none}
+nav.side a:hover{background:var(--code)} nav.side a.cur{background:var(--quote);color:var(--acc);font-weight:600}
+nav.side a .n{color:var(--mute);margin-right:6px;font-variant-numeric:tabular-nums}
+#nav-toggle{display:none}
+@media (max-width:960px){.layout{display:block} nav.side{display:none;position:fixed;z-index:6;top:49px;left:0;bottom:0;width:min(300px,85vw);max-height:none;background:var(--bg);box-shadow:2px 0 12px rgba(0,0,0,.2)} nav.side.open{display:block} #nav-toggle{display:inline-block}}
+.run{display:flex;flex-wrap:wrap;align-items:center;gap:4px 0;margin:4px 0 12px}
+.run details{flex-basis:100%;margin:6px 0 0;font-size:.94em}
+img{max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff}
+blockquote{margin:16px 0;padding:10px 16px;background:var(--quote);border-left:3px solid var(--acc);border-radius:4px;color:var(--mute)}
+blockquote p{margin:4px 0}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.9em}
+pre{background:var(--code);padding:12px 14px;border-radius:8px;overflow-x:auto} pre code{padding:0;background:none}
+table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%;margin:12px 0;font-size:.94em}
+th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{background:var(--code)}
+details{border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin:8px 0;background:var(--card)}
+details[open]{padding-bottom:10px} summary{cursor:pointer;color:var(--acc);font-weight:500}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.btn{display:inline-block;margin:4px 8px 4px 0;padding:6px 14px;border:1px solid var(--acc);border-radius:999px;text-decoration:none;font-size:14px}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:16px 0}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;color:inherit;text-decoration:none}
+.card:hover{border-color:var(--acc)} .card img{border:0;border-bottom:1px solid var(--line);border-radius:0;aspect-ratio:16/10;object-fit:contain;width:100%}
+.card .no{color:var(--mute);font-size:13px;padding:8px 12px 0} .card .t{padding:0 12px 12px;font-weight:500;line-height:1.5}
+.lead{font-size:1.06em;color:var(--mute)}
+footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font-size:13px}
+</style>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"],["$$","$$"]],processEscapes:true,processEnvironments:true}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+</head><body>
+<header class="top"><div class="in">
+<button type="button" id="nav-toggle" aria-label="打开章节列表">☰ 章节</button><a class="brand" href="../index.html">具身数据采集与管线</a>
+<a href="../lessons/index.html">讲义目录</a>
+<a href="../animations/index.html">动画</a>
+<a href="../review.html">复习卡片</a>
+<a href="../lessons/appendix-glossary.html">缩写表</a>
+<a href="https://wikieden.github.io/ai-books/glossary.html">全局词汇</a>
+<a href="https://wikieden.github.io/ai-books/">← 全部讲义书</a>
+<span class="prefs" title="字号与主题"><button type="button" data-fs-step="-1" aria-label="字号变小">A−</button><button type="button" data-fs-step="1" aria-label="字号变大">A+</button><select id="ab-theme" aria-label="主题色"><option value="">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option><option value="sepia">米黄护眼</option><option value="green">豆沙绿护眼</option><option value="navy">夜蓝</option></select></span>
+</div></header>
+<div class="layout"><nav class="side" aria-label="章节"><div class="h">具身数据采集与管线</div><a href="index.html">讲义目录</a><a href="01-data-flywheel-and-tracks.html"><span class="n">1</span>01 · 具身数据飞轮全景与四轨架构</a><a href="02-capture-devices-and-isomorphism.html"><span class="n">2</span>02 · 采集设备构型学：手持夹爪、穿戴手套与外骨骼灵巧手</a><a href="03-teleop-takeover-and-sim-amplification.html" class="cur"><span class="n">3</span>03 · 真机遥操作、接管打点与仿真增殖</a><a href="04-clock-domains-and-time-sync.html"><span class="n">4</span>04 · 多流时间基准与跨时钟域同步</a><a href="05-onboard-recorder-and-mcap-storage.html"><span class="n">5</span>05 · 机上录制端与 MCAP 采集态容器</a><a href="06-ingest-and-lerobot-v3-schema.html"><span class="n">6</span>06 · 入湖流水线（Ingest）与 LeRobotDataset v3 训练态映射</a><a href="07-cascaded-qc-and-cleaning-gates.html"><span class="n">7</span>07 · 级联质量门与清洗算法选型</a><a href="08-subtask-segmentation-and-pseudo-labels.html"><span class="n">8</span>08 · 子任务分割、事后分层标注与人类视频伪标签工厂</a><a href="09-dedup-rebalancing-and-leakage-guard.html"><span class="n">9</span>09 · 向量去重、四轴多样性再平衡与防评测泄漏</a><a href="10-industry-recipes-and-data-model-tiers.html"><span class="n">10</span>10 · 数据怎么喂模型：业界预训练配方分歧与收敛</a><a href="11-mixing-laws-scaling-fitter-and-fleet-loop.html"><span class="n">11</span>11 · 配比律、缩放拟合器与四阶段训练及真机回流</a><a href="12-eval-audit-and-ecosystem.html"><span class="n">12</span>12 · 评测协议、厂商数字审计与开源数据生态总复盘</a><a href="appendix-glossary.html">附录 · 缩写与术语表</a></nav><main>
+<h1 id="03">03 · 真机遥操作、接管打点与仿真增殖</h1><div class="run"><a class="btn" href="../animations/03-takeover-and-mimicgen.html">▶ 打开本章可交互动画</a><a class="btn" href="https://colab.research.google.com/github/wikieden/embodied-data-pipeline/blob/main/code/notebooks/ch03_teleop_and_sim.ipynb" target="_blank" rel="noopener">在 Colab 运行本章代码</a><a class="btn" href="../code/notebooks/ch03_teleop_and_sim.ipynb" download>下载 notebook</a><details><summary>本地运行</summary><pre><code>git clone https://github.com/wikieden/embodied-data-pipeline
+cd embodied-data-pipeline/code/notebooks
+pip install jupyterlab torch numpy
+jupyter lab ch03_teleop_and_sim.ipynb</code></pre><p>也可以下载后直接用 VS Code 打开 .ipynb 运行。需要 GPU 的章节在 Colab 里选「代码执行程序 → 更改运行时类型 → GPU」。</p></details></div>
+<blockquote>
+<p><strong>本章回答</strong>：真机遥操作为什么要把端到端延迟死守在 150 ms 以内？策略自主跑飞时人工按下接管键的那 10 ms 打点怎么变成训练金矿？10 条真机种子演示又是如何在仿真里放大 100 倍、甚至训出比纯遥操更稳的动作块的？</p>
+<p>讲解日期：2026-12-07 · <a href="../lessons/02-capture-devices-and-isomorphism.html">← 上一章：02 采集设备构型学</a> · <a href="../lessons/index.html">目录</a> · <a href="../lessons/04-clock-domains-and-time-sync.html">下一章：04 跨时钟域同步 →</a></p>
+<p>对应原文：robot-track-teleop.md L34–L89、sim-track.md L5–L55、research-xsquare.md L156–L192</p>
+<p>本章缩写：BC（Behavior Cloning：行为克隆）、RL（Reinforcement Learning：强化学习）、IDM（Inverse Dynamics Model：逆动力学模型）、DAG（Directed Acyclic Graph：有向无环图）、OOD（Out-of-Distribution：分布外）</p>
+</blockquote>
+<hr />
+<h2 id="_1">讲解</h2>
+<h3 id="1-150-ms">1. 真机遥操作站协议与 150 ms 闭环延迟红线</h3>
+<p>想象你在玩一款网络延迟 400 ms 的远程抓娃娃机：你看到爪子移到娃娃上方才松手，实际上爪子早就飘过头了，于是你不得不反复微调、停顿、来回拉扯。真机遥操作（Teleoperation）一模一样——<strong>操作员看到第一视角图传并作出反应的闭环延迟超过 150 ms，录出来的轨迹就会充满震荡和犹豫，直接污染行为克隆（BC）标签</strong>。</p>
+<p>规范的遥操作站抽象为三个解耦实体：
+- <strong><code>Teleoperator</code>（遥操作输入端）</strong>：如 Quest 3 手追、GELLO 或主从力反馈臂，每帧发出带 <code>command_time_ns</code> 的期望位姿。
+- <strong><code>Robot</code>（本体执行端）</strong>：执行运动学重定向（见 <a href="https://wikieden.github.io/robot-architecture/lessons/02-kinematics.html">《机器人软硬件架构》第 02 章运动学</a>）并返回带 <code>publish_time_ns</code> 的真实状态反馈。
+- <strong><code>Recorder</code>（录制端）</strong>：同时订阅输入命令、本体状态、多路相机与事件，按 MCAP 落盘，并在每条 episode 结束后即时给操作员反馈（轨迹平滑度、静止占比），防止疲劳滑坡（DROID 经验：每班次 <span class="arithmatex">\(\le 4\)</span> 小时、每小时强制休息 10 分钟）。</p>
+<p>凡是实测闭环延迟 <span class="arithmatex">\(\Delta t_{\text{loop}} = t_{\text{pub}} - t_{\text{cmd}} &gt; 150\text{ ms}\)</span> 的片段，入湖时自动打上 <code>flag:teleop_latency</code>。</p>
+<blockquote>
+<p><strong>一句话小结</strong>：遥操作不是「能动就行」，闭环延迟超过 150 ms 会把操作员逼成「震荡源」，必须用 <code>command_time</code> 与 <code>publish_time</code> 差值做硬质控。</p>
+</blockquote>
+<hr />
+<h3 id="2-pm-5text-s">2. 人工接管打点规范：为什么接管前后 <span class="arithmatex">\(\pm 5\text{ s}\)</span> 是黄金样本？</h3>
+<p>策略上线自主运行（<code>source="fleet"</code>）后，遇到分布外（OOD）状态卡住或快撞桌时，安全员会一键接管把机器人救回正轨，再交还给策略继续跑。这种「自主 + 人工纠错」的混合 episode，是 <strong>DAgger 与 RECAP 经验后训练</strong>（见 <a href="https://wikieden.github.io/vla-from-scratch/lessons/12-rl-recap.html">《VLA 从零到 π0》第 12 章</a>）价值密度最高的金矿。</p>
+<p>但前提只有一个：<strong>接管事件 <code>/event/intervention</code> 必须由遥操作站在按下按钮的瞬间实时写入，时间戳精度 <span class="arithmatex">\(\le 1\)</span> 个控制周期（<span class="arithmatex">\(\le 10\text{ ms}\)</span>）</strong>，包含 <code>kind</code>（<code>takeover_start / takeover_end / estop / reset</code>）、<code>reason</code>（<code>policy_stuck / unsafe / task_drift / hardware</code>）与 <code>policy_version</code>。绝不能靠事后看视频回忆补标！</p>
+<p><img alt="混合 Episode 时间轴：自主运行、OOD 报警与人工接管窗口" src="../figures/03-teleop-takeover-timeline.png" /></p>
+<p>对于一段接管区间 <span class="arithmatex">\([t_{\text{start}}, t_{\text{end}}]\)</span>，工程上按前后扩窗 <span class="arithmatex">\(\pm \Delta_{\text{pad}}\)</span>（典型 <span class="arithmatex">\(\Delta_{\text{pad}} = 5\text{ s}\)</span>）切出黄金纠错窗口：</p>
+<div class="arithmatex">\[W_{\text{corr}} = \bigl[t_{\text{start}} - 5\text{ s},\; t_{\text{end}} + 5\text{ s}\bigr]\]</div>
+<p>手算例子（对照 <code>ch03_teleop_and_sim.py</code>）：一条 30 s（0–29 s）的自主轨迹在 <span class="arithmatex">\(t \in [12\text{ s}, 16\text{ s}]\)</span> 发生人工接管，扩窗 <span class="arithmatex">\(\pm 5\text{ s}\)</span> 后得到 <span class="arithmatex">\([7\text{ s}, 21\text{ s}]\)</span> 共 <strong>15 秒</strong>黄金窗口：
+- <span class="arithmatex">\(7\text{–}12\text{ s}\)</span>：记录策略开始跑偏的 OOD 苗头；
+- <span class="arithmatex">\(12\text{–}16\text{ s}\)</span>：专家给出从错误状态拉回正轨的纠错动作；
+- <span class="arithmatex">\(16\text{–}21\text{ s}\)</span>：验证交还控制权后是否恢复稳态。</p>
+<p>回流数据价值严格分三档：<strong>奖励分类器正负样本 &gt; 接管纠错窗口 &gt; 成功自主段（抽样 20%）</strong>；纯失败轨迹<strong>绝不进 SFT</strong>，只进强化学习（RL）负样本库。</p>
+<blockquote>
+<p><strong>一句话小结</strong>：10 ms 精度的实时接管打点，把昂贵的线上故障直接转化成了策略最稀缺的「纠错教材」。</p>
+</blockquote>
+<hr />
+<h3 id="3">3. 仿真增殖三路线 与 静止对准段稀释动作块监督</h3>
+<p>真机只采了 10–50 条种子演示，怎么在仿真轨（<code>sim</code>）放大 100–1000 倍？主流有三条路线：
+1. <strong>DexMimicGen 物体相对变换增殖</strong>：把每段抓取轨迹视作绑定在目标物体局部坐标系下的刚体运动。当仿真器把物体随机摆到新位姿 <span class="arithmatex">\(T_{\text{obj,new}} \in \text{SE}(3)\)</span> 时，末端目标轨迹自动按刚体链式公式变换：
+   $<span class="arithmatex">\(T_{\text{new}}(t) = T_{\text{obj,new}} \, T_{\text{obj,demo}}^{-1} \, T_{\text{ee,demo}}(t)\)</span>$
+   手算小例子（平面 <span class="arithmatex">\(\text{SE}(2)\)</span>）：旧物体在 <span class="arithmatex">\((0.40, 0.10, 0^\circ)\)</span>，种子轨迹从 <span class="arithmatex">\((0.30, 0.10)\)</span> 沿 <span class="arithmatex">\(+x\)</span> 接近到 <span class="arithmatex">\((0.40, 0.10)\)</span>；现在把新物体搬到 <span class="arithmatex">\((0.55, 0.25)\)</span> 并逆时针转 <span class="arithmatex">\(90^\circ\)</span>，旧的 <span class="arithmatex">\(-x\)</span> 偏移 <span class="arithmatex">\((-0.10, 0)\)</span> 旋转 <span class="arithmatex">\(90^\circ\)</span> 变成 <span class="arithmatex">\((0, -0.10)\)</span>，因此新起点自动变为 <strong><span class="arithmatex">\((0.55, 0.15)\)</span></strong>，新终点精准落在新物体中心 <strong><span class="arithmatex">\((0.55, 0.25)\)</span></strong>！
+2. <strong>SimFoundry Real2Sim 场景与物体表亲</strong>：用单段真实视频自动重建物理孪生与几何变体，并用 <strong>Task-DAG 谓词</strong>自动校验每一步子目标成功，零幻觉写入 <code>subtasks[]</code>。
+3. <strong>神经轨迹（Cosmos / DreamGen）</strong>：微调视频生成模型换 prompt 生成新轨迹，再用逆动力学模型（IDM）反推伪动作，同样标置信度并记录 <code>parent_episode_id</code>——<strong>谱系传导铁律</strong>：一旦某条种子演示后续被质检判为 <code>reject_*</code>，从它增殖出的全部仿真轨迹自动联动降级。</p>
+<p><img alt="DexMimicGen 物体相对增殖与静止驻留段对动作块的稀释" src="../figures/03-mimicgen-and-dwell-dilution.png" /></p>
+<p>更反直觉的是 X2Real 在 12 层高精度叠积木任务中揭示的现象：<strong>纯仿真合成轨迹训出的策略能叠 4.40 层，反而大幅超过人工遥操的 1.90 层</strong>！根因就在<strong>静止对准段稀释了动作块（Action Chunk）监督</strong>（动作分块原理见 <a href="https://wikieden.github.io/vla-from-scratch/lessons/03-action-chunking.html">《VLA 从零到 π0》第 03 章</a>）：
+- 人工遥操作在精对准前会犹豫停顿、来回微调，大量帧的速度 <span class="arithmatex">\(\|v_t\| &lt; \epsilon_v\)</span>。
+- 算一笔账：10 帧动作里如果有 6 帧在犹豫停顿（速度 <span class="arithmatex">\(0.01\text{–}0.02\)</span>），另外 4 帧正常移动（平均速度 <span class="arithmatex">\(0.45\)</span>），全段平均速度被拉低到 <span class="arithmatex">\(0.188\)</span>——<strong>有效运动信号保留率仅 <span class="arithmatex">\(0.188 / 0.45 = 41.78\%\)</span></strong>！
+- 策略学完之后，一到对准位置就会预测「未来 50 步几乎原地不动」，导致机械臂在空中卡死。因此要么在清洗阶段做帧级静止降采样，要么混入无犹豫停顿的干净合成轨迹。</p>
+<blockquote>
+<p><strong>一句话小结</strong>：仿真增殖靠物体相对刚体变换把 10 条种子变 1000 条，还能靠消除人类犹豫停顿反过来拯救动作块梯度。</p>
+</blockquote>
+<hr />
+<h3 id="4-mimicgen">4. 真实工程场景代码：接管切窗、MimicGen 变换与驻留稀释检测</h3>
+<pre><code class="language-python">import math, numpy as np
+from ch03_teleop_and_sim import extract_correction_windows, se2_matrix, mimicgen_transform_trajectory, dwell_dilution_ratio
+
+# 1. 提取 ±5s 接管黄金窗口
+win = extract_correction_windows(np.arange(0.0, 30.0, 1.0), [(12.0, 16.0)], pad_s=5.0)
+# 2. SE(2) 刚体变换增殖
+out = mimicgen_transform_trajectory(
+    [se2_matrix(0.30, 0.10, 0.0), se2_matrix(0.40, 0.10, 0.0)],
+    se2_matrix(0.40, 0.10, 0.0),
+    se2_matrix(0.55, 0.25, math.pi / 2),
+)
+# 3. 测量犹豫静止段稀释程度
+stats = dwell_dilution_ratio(np.array([0.4, 0.5, 0.01, 0.01, 0.02, 0.01, 0.01, 0.02, 0.45, 0.45]))
+print(&quot;纠错帧数:&quot;, int(win.sum()), &quot;新起点:&quot;, np.round(out[0][:2, 2], 2).tolist(), &quot;信号保留:&quot;, stats[&quot;signal_retention&quot;])
+</code></pre>
+<h3 id="_2">动画演示</h3>
+<p><img alt="MimicGen 物体相对增殖与驻留稀释" src="../animations/03-takeover-and-mimicgen.gif" /></p>
+<p><a href="../animations/03-takeover-and-mimicgen.html">打开可交互动画：拖动新物体偏角观察轨迹自适应变形与驻留稀释</a></p>
+<hr />
+<h2 id="_3">练习与作答记录</h2>
+<h3 id="1">练习 1（刚体变换手算）</h3>
+<p>在平面 <span class="arithmatex">\(\text{SE}(2)\)</span> 中，旧物体在 <span class="arithmatex">\((0.20, 0.00, 0^\circ)\)</span>，种子轨迹某点末端在 <span class="arithmatex">\((0.20, 0.15)\)</span>。现将新物体移到 <span class="arithmatex">\((0.50, 0.30)\)</span> 并顺时针旋转 <span class="arithmatex">\(90^\circ\)</span>（即 <span class="arithmatex">\(\theta = -\pi/2\)</span>）。求增殖后该点的世界坐标 <span class="arithmatex">\((x_{\text{new}}, y_{\text{new}})\)</span>。</p>
+<blockquote>
+<p><strong>你的作答</strong>：（待作答）</p>
+</blockquote>
+<h3 id="2">练习 2（血缘传导）</h3>
+<p>如果 1 条真机种子 episode 经 DexMimicGen 增殖出了 500 条仿真轨迹，两周后质检团队发现这条真机种子的手眼外参标偏了 3 cm。数据平台应该怎样处理这 500 条仿真轨迹？如果当初没记录 <code>parent_episode_id</code> 会发生什么？</p>
+<blockquote>
+<p><strong>你的作答</strong>：（待作答）</p>
+</blockquote>
+<h3 id="3_1">练习 3（车队回流分层）</h3>
+<p>为什么车队回流里的「纯失败 rollout」不能直接放进监督微调（SFT）训练集，却在强化学习（RL）阶段非常宝贵？</p>
+<blockquote>
+<p><strong>你的作答</strong>：（待作答）</p>
+</blockquote>
+<hr />
+<h2 id="_4">口诀</h2>
+<blockquote>
+<p><strong>接管十毫秒，前后五秒金；相对变轨扩，去停保梯度。</strong></p>
+</blockquote>
+<p>本章复习卡片：<a href="../review.html#第一部分四轨飞轮与采集硬件ch01ch03">DP07、DP08、DP09</a></p>
+<hr />
+<h2 id="_5">附录 · 延伸阅读</h2>
+<h3 id="_6">推荐读物（★ 先读）</h3>
+<ul>
+<li>★ <strong>DexMimicGen</strong>（Jiang et al., <code>arXiv:2410.24185</code>）：从少量人类演示自动化生成 78 万条双臂/灵巧手仿真轨迹的方法（GR00T N1 数据金字塔中层引擎）。</li>
+<li><strong><span class="arithmatex">\(\pi^*_{0.6}\)</span> RECAP</strong>（Physical Intelligence, 2025, <code>arXiv:2511.14759</code>）：系统展示如何把真机自主 rollout 与人工接管纠错片段变成营业级闭环燃料。</li>
+<li><strong>InternData-A1</strong>（上海 AI Lab, 2025, <code>arXiv:2511.16651</code>）：7,433 小时纯合成数据在真机任务上追平真机预训练基线的证据。</li>
+</ul>
+<h3 id="_7">本章用到的数学原理</h3>
+<ul>
+<li>刚体变换群 <span class="arithmatex">\(\text{SE}(2)/\text{SE}(3)\)</span> 相对坐标复合（详见 <a href="https://wikieden.github.io/math-and-eval-stats/lessons/18-rotations-rigid-transforms.html">《数学与实验统计》第 18 章旋转与刚体变换</a>）。</li>
+</ul>
+<h3 id="_8">公式清单</h3>
+<ul>
+<li>接管纠错窗口：<span class="arithmatex">\(W_{\text{corr}} = [t_{\text{start}} - \Delta_{\text{pad}},\; t_{\text{end}} + \Delta_{\text{pad}}]\)</span></li>
+<li>DexMimicGen 增殖变换：<span class="arithmatex">\(T_{\text{new}}(t) = T_{\text{obj,new}} \, T_{\text{obj,demo}}^{-1} \, T_{\text{ee,demo}}(t)\)</span></li>
+<li>静止稀释保留率：<span class="arithmatex">\(R_{\text{sig}} = \frac{\text{mean}(|v_t|)}{\text{mean}(|v_t| \mid |v_t| \ge \epsilon_v)}\)</span></li>
+</ul>
+<h3 id="_9">代码对照：把本章的数字用代码算一遍</h3>
+<ul>
+<li>本地脚本：ch03_teleop_and_sim.py</li>
+<li>交互 Notebook：ch03_teleop_and_sim.ipynb</li>
+</ul>
+<pre><code class="language-text">纠错窗口帧数: 15 / 30（时间 7s–21s）
+增殖起点 (x, y): [0.55, 0.15]
+增殖终点 (x, y): [0.55, 0.25]
+含驻留段稀释统计: {'dwell_fraction': 0.6, 'mean_speed_all': 0.188, 'mean_speed_active': 0.45, 'signal_retention': 0.4178}
+</code></pre><nav class="pager"><a href="02-capture-devices-and-isomorphism.html">← 02 · 采集设备构型学：手持夹爪、穿戴手套与外骨骼灵巧手</a><a href="04-clock-domains-and-time-sync.html">04 · 多流时间基准与跨时钟域同步 →</a></nav>
+</main></div>
+<footer>来自个人学习仓库的对话讲义，含练习作答记录。源码：<a href="https://github.com/wikieden/embodied-data-pipeline">github.com/wikieden/embodied-data-pipeline</a>。更多讲义书：<a href="https://wikieden.github.io/ai-books/">Physical AI 0-1-♾️（合集）</a><br>联系与合作：<a href="mailto:wikieden@gmail.com">wikieden@gmail.com</a>（讲义勘误与建议、课程 / 企业内训、内容合作与转载授权）· 赞助请发邮件联系</footer>
+<script>(function(){var d=document.documentElement,K=["s","m","l","xl"];
+function save(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}
+var s=document.getElementById("ab-theme");if(s){s.value=d.dataset.theme||"";s.onchange=function(){if(s.value)d.dataset.theme=s.value;else delete d.dataset.theme;save("ab-theme",s.value)}}
+document.querySelectorAll("[data-fs-step]").forEach(function(b){b.onclick=function(){var i=K.indexOf(d.dataset.fs||"m")+(+b.dataset.fsStep);i=Math.max(0,Math.min(K.length-1,i));d.dataset.fs=K[i];save("ab-fs",K[i])}});
+var nb=document.getElementById("nav-toggle"),side=document.querySelector("nav.side");if(nb&&side){nb.onclick=function(){side.classList.toggle("open")}}
+var cur=side&&side.querySelector(".cur");if(cur)cur.scrollIntoView({block:"center"});
+})();</script>
+</body></html>

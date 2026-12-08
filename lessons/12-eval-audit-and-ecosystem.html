@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12 · 评测协议、厂商数字审计与开源数据生态总复盘 · 具身数据采集与管线</title>
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
+<style>:root{--bg:#fbfbfa;--fg:#1f2328;--mute:#5d6470;--line:#e3e5e8;--card:#fff;--acc:#2f6fdf;--code:#f2f3f5;--quote:#f4f6fa;--fs:16px}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#15181d;--fg:#e4e7ec;--mute:#9aa3b2;--line:#2c323b;--card:#1c2026;--acc:#7aa7ff;--code:#22272f;--quote:#1b2029}}
+:root[data-theme="light"]{--bg:#fbfbfa;--fg:#1f2328;--mute:#5d6470;--line:#e3e5e8;--card:#fff;--acc:#2f6fdf;--code:#f2f3f5;--quote:#f4f6fa}
+:root[data-theme="dark"]{--bg:#15181d;--fg:#e4e7ec;--mute:#9aa3b2;--line:#2c323b;--card:#1c2026;--acc:#7aa7ff;--code:#22272f;--quote:#1b2029}
+:root[data-theme="sepia"]{--bg:#f6efe1;--fg:#3b3127;--mute:#7a6a58;--line:#e2d6bf;--card:#fbf6ec;--acc:#a0522d;--code:#ece2cd;--quote:#efe5d2}
+:root[data-theme="green"]{--bg:#e3eddf;--fg:#22301f;--mute:#566650;--line:#c9d8c3;--card:#eef5eb;--acc:#2e7d4f;--code:#d6e4d0;--quote:#dae7d5}
+:root[data-theme="navy"]{--bg:#0f1a2b;--fg:#dde6f3;--mute:#93a4bd;--line:#23324a;--card:#15233a;--acc:#6cc4ff;--code:#1a2a44;--quote:#16243b}
+:root[data-fs="s"]{--fs:15px}
+:root[data-fs="m"]{--fs:16px}
+:root[data-fs="l"]{--fs:18px}
+:root[data-fs="xl"]{--fs:20px}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:var(--fs)/1.75 -apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif}
+a{color:var(--acc)}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header.top .in{max-width:860px;margin:0 auto;padding:10px 16px;display:flex;gap:6px 16px;align-items:center;flex-wrap:wrap;font-size:14px}
+header.top .brand{font-weight:600;color:var(--fg);text-decoration:none;margin-right:auto}
+header.top a{text-decoration:none}
+.prefs{display:inline-flex;gap:4px;align-items:center}
+.prefs button,.prefs select,#nav-toggle{font:inherit;font-size:13px;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:2px 8px;cursor:pointer}
+main{max-width:860px;margin:0 auto;padding:24px 16px 72px;overflow-wrap:anywhere}
+h1{font-size:1.75em;line-height:1.35;margin:8px 0 16px} h2{font-size:1.375em;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)} h3{font-size:1.125em;margin:28px 0 8px}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1180px;margin:0 auto}
+.layout main{margin:0;max-width:880px}
+nav.side{position:sticky;top:49px;align-self:start;max-height:calc(100vh - 49px);overflow-y:auto;padding:20px 8px 40px 16px;border-right:1px solid var(--line);font-size:14px;line-height:1.5}
+nav.side .h{font-weight:600;color:var(--mute);margin:4px 8px 8px;font-size:13px}
+nav.side a{display:block;padding:5px 8px;border-radius:6px;color:var(--fg);text-decoration:none}
+nav.side a:hover{background:var(--code)} nav.side a.cur{background:var(--quote);color:var(--acc);font-weight:600}
+nav.side a .n{color:var(--mute);margin-right:6px;font-variant-numeric:tabular-nums}
+#nav-toggle{display:none}
+@media (max-width:960px){.layout{display:block} nav.side{display:none;position:fixed;z-index:6;top:49px;left:0;bottom:0;width:min(300px,85vw);max-height:none;background:var(--bg);box-shadow:2px 0 12px rgba(0,0,0,.2)} nav.side.open{display:block} #nav-toggle{display:inline-block}}
+.run{display:flex;flex-wrap:wrap;align-items:center;gap:4px 0;margin:4px 0 12px}
+.run details{flex-basis:100%;margin:6px 0 0;font-size:.94em}
+img{max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff}
+blockquote{margin:16px 0;padding:10px 16px;background:var(--quote);border-left:3px solid var(--acc);border-radius:4px;color:var(--mute)}
+blockquote p{margin:4px 0}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.9em}
+pre{background:var(--code);padding:12px 14px;border-radius:8px;overflow-x:auto} pre code{padding:0;background:none}
+table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%;margin:12px 0;font-size:.94em}
+th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{background:var(--code)}
+details{border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin:8px 0;background:var(--card)}
+details[open]{padding-bottom:10px} summary{cursor:pointer;color:var(--acc);font-weight:500}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.btn{display:inline-block;margin:4px 8px 4px 0;padding:6px 14px;border:1px solid var(--acc);border-radius:999px;text-decoration:none;font-size:14px}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:16px 0}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;color:inherit;text-decoration:none}
+.card:hover{border-color:var(--acc)} .card img{border:0;border-bottom:1px solid var(--line);border-radius:0;aspect-ratio:16/10;object-fit:contain;width:100%}
+.card .no{color:var(--mute);font-size:13px;padding:8px 12px 0} .card .t{padding:0 12px 12px;font-weight:500;line-height:1.5}
+.lead{font-size:1.06em;color:var(--mute)}
+footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font-size:13px}
+</style>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"],["$$","$$"]],processEscapes:true,processEnvironments:true}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+</head><body>
+<header class="top"><div class="in">
+<button type="button" id="nav-toggle" aria-label="打开章节列表">☰ 章节</button><a class="brand" href="../index.html">具身数据采集与管线</a>
+<a href="../lessons/index.html">讲义目录</a>
+<a href="../animations/index.html">动画</a>
+<a href="../review.html">复习卡片</a>
+<a href="../lessons/appendix-glossary.html">缩写表</a>
+<a href="https://wikieden.github.io/ai-books/glossary.html">全局词汇</a>
+<a href="https://wikieden.github.io/ai-books/">← 全部讲义书</a>
+<span class="prefs" title="字号与主题"><button type="button" data-fs-step="-1" aria-label="字号变小">A−</button><button type="button" data-fs-step="1" aria-label="字号变大">A+</button><select id="ab-theme" aria-label="主题色"><option value="">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option><option value="sepia">米黄护眼</option><option value="green">豆沙绿护眼</option><option value="navy">夜蓝</option></select></span>
+</div></header>
+<div class="layout"><nav class="side" aria-label="章节"><div class="h">具身数据采集与管线</div><a href="index.html">讲义目录</a><a href="01-data-flywheel-and-tracks.html"><span class="n">1</span>01 · 具身数据飞轮全景与四轨架构</a><a href="02-capture-devices-and-isomorphism.html"><span class="n">2</span>02 · 采集设备构型学：手持夹爪、穿戴手套与外骨骼灵巧手</a><a href="03-teleop-takeover-and-sim-amplification.html"><span class="n">3</span>03 · 真机遥操作、接管打点与仿真增殖</a><a href="04-clock-domains-and-time-sync.html"><span class="n">4</span>04 · 多流时间基准与跨时钟域同步</a><a href="05-onboard-recorder-and-mcap-storage.html"><span class="n">5</span>05 · 机上录制端与 MCAP 采集态容器</a><a href="06-ingest-and-lerobot-v3-schema.html"><span class="n">6</span>06 · 入湖流水线（Ingest）与 LeRobotDataset v3 训练态映射</a><a href="07-cascaded-qc-and-cleaning-gates.html"><span class="n">7</span>07 · 级联质量门与清洗算法选型</a><a href="08-subtask-segmentation-and-pseudo-labels.html"><span class="n">8</span>08 · 子任务分割、事后分层标注与人类视频伪标签工厂</a><a href="09-dedup-rebalancing-and-leakage-guard.html"><span class="n">9</span>09 · 向量去重、四轴多样性再平衡与防评测泄漏</a><a href="10-industry-recipes-and-data-model-tiers.html"><span class="n">10</span>10 · 数据怎么喂模型：业界预训练配方分歧与收敛</a><a href="11-mixing-laws-scaling-fitter-and-fleet-loop.html"><span class="n">11</span>11 · 配比律、缩放拟合器与四阶段训练及真机回流</a><a href="12-eval-audit-and-ecosystem.html" class="cur"><span class="n">12</span>12 · 评测协议、厂商数字审计与开源数据生态总复盘</a><a href="appendix-glossary.html">附录 · 缩写与术语表</a></nav><main>
+<h1 id="12">12 · 评测协议、厂商数字审计与开源数据生态总复盘</h1><div class="run"><a class="btn" href="../animations/12-eval-power-and-claim-auditor.html">▶ 打开本章可交互动画</a><a class="btn" href="https://colab.research.google.com/github/wikieden/embodied-data-pipeline/blob/main/code/notebooks/ch12_eval_and_audit.ipynb" target="_blank" rel="noopener">在 Colab 运行本章代码</a><a class="btn" href="../code/notebooks/ch12_eval_and_audit.ipynb" download>下载 notebook</a><details><summary>本地运行</summary><pre><code>git clone https://github.com/wikieden/embodied-data-pipeline
+cd embodied-data-pipeline/code/notebooks
+pip install jupyterlab torch numpy
+jupyter lab ch12_eval_and_audit.ipynb</code></pre><p>也可以下载后直接用 VS Code 打开 .ipynb 运行。需要 GPU 的章节在 Colab 里选「代码执行程序 → 更改运行时类型 → GPU」。</p></details></div>
+<blockquote>
+<p><strong>本章回答</strong>：为什么某个新清洗阈值在 20 次真机测试里「成功率从 50% 涨到 60%」大概率只是掷硬币噪声？为什么 LIBERO 刷到 97% 依然被 2026 基准审计论文判为失效？面对宣传战报与五花八门的开源数据集，怎样建立一套既骗不了自己、又不踩法务红线的评测与合规体系？</p>
+<p>讲解日期：2026-12-07 · <a href="../lessons/11-mixing-laws-scaling-fitter-and-fleet-loop.html">← 上一章：11 配比律、缩放拟合器与回流</a> · <a href="../lessons/index.html">目录</a></p>
+<p>对应原文：eval-protocol.md L1–L82、research-open-ecosystem-2026.md L1–L261、architecture.md L220–L259</p>
+<p>本章缩写：SR（Success Rate：任务成功率）、MDE（Minimum Detectable Effect：最小可检出效应）、MMRV（Mean Maximum Rank Violation：平均最大排名违背度）、RMSE（Root Mean Square Error：均方根误差）</p>
+</blockquote>
+<hr />
+<h2 id="_1">讲解</h2>
+<h3 id="1-n20">1. 三张指标字典 与 消融统计裁决铁律（别被 <span class="arithmatex">\(n=20\)</span> 的噪声骗了！）</h3>
+<p>如果评测尺子是橡皮做的，前面十一章建起来的数据清洗门就会越调越歪。一个成熟的具身数据平台只认<strong>三张正交指标表</strong>：
+- <strong>数据侧指标</strong>：过审率 <span class="arithmatex">\(p_k\)</span>、有效运动帧占比、四轴有效簇数 <span class="arithmatex">\(N_{\text{eff}}\)</span>、伪标签金标准 Spearman <span class="arithmatex">\(\rho\)</span>；
+- <strong>模型侧指标</strong>：真机盲测成功率（SR）、细粒度任务进度分（Progress Score，避免复杂长任务全 0 分看不出进步）、成对盲测胜率（RoboArena Elo）、营业级<strong>每小时人工介入率（Interventions/h）</strong>；
+- <strong>规模侧指标</strong>：每等效小时综合成本（$/eff·h）、每涨 1 个百分点的算力消耗（GPU·h/pp）。</p>
+<p>最常见的数据工程陷阱是：某同学加严了一道模糊过滤阈值，砍掉 20% 数据，在真机上跑了 20 次测试，基线成功 10/20（50%），新模型成功 12/20（60%），高兴地宣布「清洗提点 +10 pp！」并合入主分支。</p>
+<p>算一下精确统计账（完整推导见 <a href="https://wikieden.github.io/math-and-eval-stats/lessons/03-power-sample-size.html">《数学与实验统计》第 01–03 章</a> 与 <a href="https://wikieden.github.io/vla-from-scratch/lessons/19-evaluation.html">《VLA 从零到 π0》第 19 章</a>）：
+- 10/20 vs 12/20 的双侧 <strong>Fisher 精确检验 <span class="arithmatex">\(p = \mathbf{0.7512}\)</span></strong>——两枚完全相同的硬币随便抛 20 次，出现这么大差距的概率高达 75%！
+- 在双侧显著性 <span class="arithmatex">\(\alpha = 0.05\)</span>（<span class="arithmatex">\(z_{\alpha/2}=1.96\)</span>）、统计功效 <span class="arithmatex">\(1-\beta = 80\%\)</span>（<span class="arithmatex">\(z_\beta=0.84\)</span>）、基线 <span class="arithmatex">\(p_0=0.5\)</span> 下，独立双组每组 <span class="arithmatex">\(n\)</span> 次试验的<strong>最小可检出效应（MDE）</strong>近似为：
+  $<span class="arithmatex">\(\text{MDE}(n) \approx (z_{\alpha/2} + z_\beta)\sqrt{\frac{2\,p_0(1-p_0)}{n}} = 2.8\sqrt{\frac{0.5}{n}}\)</span>$
+  代入 <span class="arithmatex">\(n=20\)</span>，<span class="arithmatex">\(\text{MDE} = \mathbf{44.27\text{ pp}}\)</span>；哪怕升到每组 <span class="arithmatex">\(n=80\)</span>（例如 40/80 vs 56/80，+20 pp，此时 Fisher <span class="arithmatex">\(p = \mathbf{0.0152} &lt; 0.05\)</span>），独立检验的 MDE 也在 <strong><span class="arithmatex">\(22.14\text{ pp}\)</span></strong> 左右（若要可靠检出 10 pp 提升，必须扩到每组 150+ 次或改用<strong>同初始摆位配对盲测 A/B</strong> 抵消场景方差）。</p>
+<p><img alt="消融样本量功效曲线（MDE）与 Sim-Real 探针（r / MMRV）" src="../figures/12-ablation-power-and-mmrv.png" /></p>
+<p>因此平台立下<strong>消融放行死规矩</strong>：
+1. 任何数据清洗门或配比改动，必须同时满足 <strong><span class="arithmatex">\(p &lt; 0.05\)</span> 且效应量 <span class="arithmatex">\(\Delta \ge 5\text{ pp}\)</span></strong> 才准合入默认分支；
+2. <strong>回退铁律</strong>：凡是把质量门阈值改严（可用数据变少）却没有统计显著涨分的改动，<strong>一律自动回退</strong>，绝不允许凭「看着更干净」白白损失数据覆盖度！</p>
+<blockquote>
+<p><strong>一句话小结</strong>：每组 20 次测试根本测不出 10 个点的改进；不满足「<span class="arithmatex">\(p&lt;0.05\)</span> 且 <span class="arithmatex">\(\Delta \ge 5\text{ pp}\)</span>」的清洗加严必须无条件回退。</p>
+</blockquote>
+<hr />
+<h3 id="2-sim-real-pearson-r-mmrv">2. 仿真基准审计风暴 与 Sim-Real 孪生探针（Pearson <span class="arithmatex">\(r\)</span> &amp; MMRV）</h3>
+<p>2026 年 6 月的基准审计研究（TTIC, <code>arXiv:2606.04233</code>）给整个社区敲响了警钟：<strong>曾经刷到 97%+ SOTA 的 LIBERO 和 CALVIN 审计失败</strong>——一个完全砍掉语言输入的 0.09B 微型探针靠记忆初始视觉画面捷径就能刷平 SOTA，且文献中不到 20% 的 SOTA 声明具有统计显著性！</p>
+<p>因此回归评测体系必须升级为双层：
+- <strong>开源主回归组合</strong>：把 LIBERO 降级为仅供社区对照的参考项，主力改跑抗捷径更强的 <strong>RoboCasa-GR1</strong>（人形台面，显著性 53%）、<strong>LIBERO-Plus</strong>（10,030 实例 7 类视角/光照/初态扰动）与 <strong>RoboTwin 2.0</strong>（双臂强域随机化，显著性 74%）；真机采用 <strong>RoboChallenge Table30</strong> 与 <strong>RoboArena</strong> 分布式盲测成对排名。
+- <strong>自建 Sim-Real 孪生探针校验</strong>：如果你用 SimFoundry 或 1X 式世界模型做离线预筛评测器，怎么确认它没在瞎打分？拿 <span class="arithmatex">\(M\)</span> 个不同强弱的策略同时跑仿真得分 <span class="arithmatex">\(s_i\)</span> 和真机盲测得分 <span class="arithmatex">\(r_i\)</span>，必须同时卡住两个硬指标：
+  1. <strong>线性相关性 Pearson <span class="arithmatex">\(r \ge 0.80\)</span></strong>；
+  2. <strong>平均最大排名违背度（MMRV）接近 0</strong>：衡量「仿真认为 A 比 B 强，真机上 A 却比 B 弱多少」：
+     $<span class="arithmatex">\(\text{MMRV} = \frac{1}{M}\sum_{i=1}^{M} \max_{j:\,(s_i - s_j)(r_i - r_j) &lt; 0} |r_i - r_j|\)</span>$
+  在 <code>ch12_eval_and_audit.py</code> 的 5 策略探针例子中，<code>sim=[0.32, 0.46, 0.58, 0.71, 0.82]</code> 对 <code>real=[0.29, 0.44, 0.53, 0.68, 0.79]</code>，测得 <span class="arithmatex">\(r = \mathbf{0.9985}\)</span>、<span class="arithmatex">\(\text{MMRV} = \mathbf{0.0}\)</span>（排序零翻转），该仿真场景才获准接入每日数据 CI。</p>
+<blockquote>
+<p><strong>一句话小结</strong>：别在被捷径攻破的基准上调清洗参数；仿真评测器必须先过 <code>Pearson r &gt;= 0.80</code> 与低 <code>MMRV</code> 排序一致性大考。</p>
+</blockquote>
+<hr />
+<h3 id="3">3. 厂商战报审计、开源数据集许可证防火墙 与 全书十二章总复盘</h3>
+<p>在这个融资新闻满天飞的时代，作为具身算法或数据负责人，读任何厂商宣传或引入任何外部数据集时都必须过两道防火墙：</p>
+<ol>
+<li><strong>厂商自报数字（<code>⚠️ 自报</code>）三问审计法</strong>：
+   - <strong>一问口径漏斗</strong>：宣传的「1 万小时 / 百万轨迹」是开机录制总时长、上传原始量，还是过了 L1–L4 质检后的可用有效小时？开源放出的子集与自报全集是否存在数量级落差（例如宣称数千小时但公开包仅几十 GB）？
+   - <strong>二问介入率与一镜到底协议</strong>：宣称「连续干活 N 小时」时，人工接管率（Interventions/h）是多少？初始摆位是否由独立第三方盲摆？（行业曾多次出现「零干预自主产线」高调宣传与合作工厂实际披露口径不符的争议。）<strong>在自己的团队内部，所有真机评测必须绑定机读 <code>protocol.yaml</code> + 原始未剪辑 MCAP 日志 + 强制披露介入率</strong>，把不诚实的捷径从制度上锁死。
+   - <strong>三问成本分母</strong>：宣称「采集成本降到 1/20」时，分母对比的是昂贵人形整机还是低成本双臂台面？是否算入了后期清洗、VLM 标注与废片折旧？</li>
+<li><strong>2026 开源数据集许可证防火墙（入湖强制分流）</strong>：
+   - <strong>商用默认绿灯分支（<code>Apache-2.0 / MIT / CC BY 4.0</code>）</strong>：如 <strong>Egocentric-10K</strong>（1 万小时真实工厂第一视角，Apache-2.0）、<strong>Humanoid Everyday</strong>（Unitree G1/H1 10.3K 轨迹，CC BY 4.0），以及核实官方卡许可后的 <strong>Unitree UnifoLM-WBT</strong>。
+   - <strong>研究隔离红灯分支（<code>CC BY-NC-SA 4.0</code> 等非商用）</strong>：如 <strong>AgiBot World 2026</strong>（13.6 TB 9 路相机高质量轮式人形数据）、<strong>Galaxea</strong>、<strong>InternVLA-A1</strong>——质量极高、非常适合用来校准研究分支的 QC 质量门阈值，但<strong>严禁混入商用产品默认训练权重</strong>！
+   - <strong>未明示许可隔离区</strong>：凡 Hugging Face 数据卡未明确标注 SPDX 许可证的（如部分社区子集），入湖自动路由至 <code>quarantine</code> 待法务补核。</li>
+</ol>
+<p><img alt="全书十二章工程总蓝图与许可证/诚实性防火墙" src="../figures/12-full-pipeline-blueprint.png" /></p>
+<h4 id="_2">全书十二章闭环总复盘</h4>
+<p>回看我们从第 01 章一路搭建的具身数据引擎：
+- <strong>Ch01–03（源头）</strong>：用四轨飞轮算清等效小时账，用五因子选对同构采集器，靠 10 ms 接管打点与物体相对增殖拿齐精度与规模；
+- <strong>Ch04–06（地基）</strong>：用单调时钟曝光中点与分段 NCC 锁死 5 ms 同步预算，用优先级有界队列 + CRC32 + Topic-Group 分块守住录制黑匣子，再经三元幂等入湖映射为 96 维物理掩码槽位；
+- <strong>Ch07–09（提纯）</strong>：在永不删 raw 的前提下用 L1–L4 漏斗省下一半 GPU 账单，用物理锚点 + VIO 自运动解耦炼出子任务与伪标签，再用幂采样拉平长尾、用组隔离单向去重封死评测泄漏；
+- <strong>Ch10–12（进化）</strong>：顺应早期骨化规律按数据量阶梯选 S/M/L 模型档位，用 <code>scaling-fitter</code> 指挥下一笔采集预算，靠三同源与四信号 OOD 回流驱动强化学习闭环，最后用统计功效与许可证防火墙守住工程诚实底线。</p>
+<blockquote>
+<p><strong>全书结语</strong>：算法架构每隔半年就会换一代 SOTA，但一条<strong>时间对齐精准、血缘可回滚、分布无泄漏、评测不自欺</strong>的数据管线，才是具身智能团队真正带得走、滚得起来的复利护城河。</p>
+</blockquote>
+<hr />
+<h3 id="4">4. 真实工程场景代码</h3>
+<pre><code class="language-python">import numpy as np
+from ch12_eval_and_audit import fisher_exact_two_sided, min_detectable_effect_pp, sim_real_probe, route_dataset_license
+
+print(&quot;n=20 (+10pp) Fisher p =&quot;, fisher_exact_two_sided(10, 20, 12, 20))
+print(&quot;n=80 (+20pp) Fisher p =&quot;, fisher_exact_two_sided(40, 80, 56, 80))
+print(&quot;Sim-Real 孪生探针:&quot;, sim_real_probe(np.array([0.32, 0.46, 0.58, 0.71, 0.82]), np.array([0.29, 0.44, 0.53, 0.68, 0.79])))
+print(&quot;AgiBot 许可路由:&quot;, route_dataset_license(&quot;CC-BY-NC-SA-4.0&quot;))
+</code></pre>
+<h3 id="_3">动画演示</h3>
+<p><img alt="消融样本量功效与阈值放行审计器" src="../animations/12-eval-power-and-claim-auditor.gif" /></p>
+<p><a href="../animations/12-eval-power-and-claim-auditor.html">打开可交互动画：拖动每组试验次数 n 观察 95% 置信区间收缩与 +15 pp 显著放行门槛</a></p>
+<hr />
+<h2 id="_4">练习与作答记录</h2>
+<h3 id="1">练习 1（样本量反推）</h3>
+<p>利用本章独立双组公式 <span class="arithmatex">\(\text{MDE}(n) \approx 2.8\sqrt{0.5/n}\)</span>（基线 <span class="arithmatex">\(p_0=0.5\)</span>，双侧 <span class="arithmatex">\(\alpha=0.05\)</span>，80% 功效），如果团队希望可靠检出 <span class="arithmatex">\(\text{MDE} = 10\text{ pp}\)</span>（即 <span class="arithmatex">\(0.10\)</span>）的真机成功率提升，每组至少需要做多少次独立试验 <span class="arithmatex">\(n\)</span>？在预算做不到这么多次时，实验设计上可以怎么减方差？</p>
+<blockquote>
+<p><strong>你的作答</strong>：（待作答）</p>
+</blockquote>
+<h3 id="2mmrv">练习 2（MMRV 排序翻转手算）</h3>
+<p>有 3 个候选策略 A、B、C，在仿真里的成功率分别为 <code>(0.60, 0.75, 0.85)</code>（仿真认为 C &gt; B &gt; A），而在真机盲测上的成功率分别为 <code>(0.58, 0.78, 0.70)</code>（真机实际是 B &gt; C &gt; A）。请按本章公式手算这组仿真探针的 <span class="arithmatex">\(\text{MMRV}\)</span>。如果你只看仿真挑第 1 名上线，会在真机上损失多少个百分点？</p>
+<blockquote>
+<p><strong>你的作答</strong>：（待作答）</p>
+</blockquote>
+<h3 id="3_1">练习 3（开源混合合规审查）</h3>
+<p>某工程师为了冲人形双臂预训练规模，把 <code>Egocentric-10K</code>（Apache-2.0）、<code>Humanoid Everyday</code>（CC BY 4.0）和 <code>AgiBot World 2026</code>（CC BY-NC-SA 4.0）按 <code>1:1:1</code> 混进同一个 WebDataset 分片训出了公司商用基础权重 <code>v1.0</code>。这会触发什么法律合规事故？入湖架构上应该怎样从源头杜绝这种混装？</p>
+<blockquote>
+<p><strong>你的作答</strong>：（待作答）</p>
+</blockquote>
+<hr />
+<h2 id="_5">口诀</h2>
+<blockquote>
+<p><strong>小样莫轻信，五点且显著；仿真验排序，商用查许可。</strong></p>
+</blockquote>
+<p>本章复习卡片：<a href="../review.html#第四部分模型配方缩放闭环与评测审计ch10ch12">DP34、DP35、DP36</a></p>
+<hr />
+<h2 id="_6">附录 · 延伸阅读</h2>
+<h3 id="_7">推荐读物（★ 先读）</h3>
+<ul>
+<li>★ <strong>Manipulation Benchmark Audit</strong>（TTIC, 2026, <code>arXiv:2606.04233</code>）：系统揭示主流操作基准的捷径可解、统计不显著与过拟合问题。</li>
+<li><strong>RoboArena</strong>（UC Berkeley / Stanford 等 7 校, <code>arXiv:2506.18123</code>）：分布式众包真机双盲成对比较评测协议。</li>
+<li><strong>SIMPLEREnv</strong>（Li et al., CoRL 2024, <code>arXiv:2405.05941</code>）：提出用 Pearson <span class="arithmatex">\(r\)</span> 与 MMRV 定量审计仿真与真机策略排序一致性。</li>
+</ul>
+<h3 id="_8">本章用到的数学原理</h3>
+<ul>
+<li>超几何分布与双侧 Fisher 精确检验、双比例检验功效与样本量（MDE）、Pearson 相关系数与排名违背度 MMRV。</li>
+</ul>
+<h3 id="_9">公式清单</h3>
+<ul>
+<li>双侧 Fisher 超几何概率：<span class="arithmatex">\(P(K=k) = \frac{\binom{n_1}{k}\binom{n_2}{S-k}}{\binom{n_1+n_2}{S}}\)</span></li>
+<li>80% 功效最小可检出效应：<span class="arithmatex">\(\text{MDE}(n) \approx (z_{\alpha/2} + z_\beta)\sqrt{\frac{2p_0(1-p_0)}{n}}\)</span></li>
+<li>平均最大排名违背度：<span class="arithmatex">\(\text{MMRV} = \frac{1}{M}\sum_{i=1}^M \max_{j:(s_i-s_j)(r_i-r_j)&lt;0} |r_i - r_j|\)</span></li>
+</ul>
+<h3 id="_10">代码对照：把本章的数字用代码算一遍</h3>
+<ul>
+<li>本地脚本：ch12_eval_and_audit.py</li>
+<li>交互 Notebook：ch12_eval_and_audit.ipynb</li>
+</ul>
+<pre><code class="language-text">n=20 (10/20 vs 12/20, +10pp) Fisher p = 0.7512
+n=80 (40/80 vs 56/80, +20pp) Fisher p = 0.0152
+MDE (n=20): 44.27 pp; MDE (n=80): 22.14 pp
+Sim-Real 探针: {'pearson_r': 0.9985, 'mmrv': 0.0}
+许可证路由: {'Apache-2.0': 'commercial_default', 'CC-BY-NC-SA-4.0': 'research_isolated_only', 'Unknown': 'quarantine_pending_legal_review'}
+</code></pre><nav class="pager"><a href="11-mixing-laws-scaling-fitter-and-fleet-loop.html">← 11 · 配比律、缩放拟合器与四阶段训练及真机回流</a><span></span></nav>
+</main></div>
+<footer>来自个人学习仓库的对话讲义，含练习作答记录。源码：<a href="https://github.com/wikieden/embodied-data-pipeline">github.com/wikieden/embodied-data-pipeline</a>。更多讲义书：<a href="https://wikieden.github.io/ai-books/">Physical AI 0-1-♾️（合集）</a><br>联系与合作：<a href="mailto:wikieden@gmail.com">wikieden@gmail.com</a>（讲义勘误与建议、课程 / 企业内训、内容合作与转载授权）· 赞助请发邮件联系</footer>
+<script>(function(){var d=document.documentElement,K=["s","m","l","xl"];
+function save(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}
+var s=document.getElementById("ab-theme");if(s){s.value=d.dataset.theme||"";s.onchange=function(){if(s.value)d.dataset.theme=s.value;else delete d.dataset.theme;save("ab-theme",s.value)}}
+document.querySelectorAll("[data-fs-step]").forEach(function(b){b.onclick=function(){var i=K.indexOf(d.dataset.fs||"m")+(+b.dataset.fsStep);i=Math.max(0,Math.min(K.length-1,i));d.dataset.fs=K[i];save("ab-fs",K[i])}});
+var nb=document.getElementById("nav-toggle"),side=document.querySelector("nav.side");if(nb&&side){nb.onclick=function(){side.classList.toggle("open")}}
+var cur=side&&side.querySelector(".cur");if(cur)cur.scrollIntoView({block:"center"});
+})();</script>
+</body></html>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="315" viewBox="0 0 760 315">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="bold">07 · 四层级联质量门（L1→L4）成本漏斗</text>
+<text x="16.0" y="305.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">越便宜的门放越前面：先用零成本 CPU 规则拦掉 35% 坏片，再把昂贵 GPU / VLM 算力留给可疑样本</text>
+<rect x="30.0" y="56.0" width="640.0" height="48.0" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4" opacity="1"/>
+<text x="350.0" y="76.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="bold">L1 传统规则 &amp; 运动学（CPU ≈ $0）   [输入 100% → 拦 35%]</text>
+<text x="350.0" y="91.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10" fill="#4b5563" text-anchor="middle" font-weight="normal">丢帧 / 过曝 / Laplacian 模糊 / 静止空转 / Jerk 99.9%</text>
+<rect x="100.0" y="116.0" width="500.0" height="48.0" rx="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.4" opacity="1"/>
+<text x="350.0" y="136.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="bold">L2 轻量视觉检测（小 GPU）   [剩 65% → 拦 12%]</text>
+<text x="350.0" y="151.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10" fill="#4b5563" text-anchor="middle" font-weight="normal">EgoBlur 脱敏 / 手部可见率 / 马氏距离坏标定</text>
+<rect x="165.0" y="176.0" width="370.0" height="48.0" rx="8" fill="#e0ecff" stroke="#2563eb" stroke-width="1.4" opacity="1"/>
+<text x="350.0" y="196.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="bold">L3 几何与重模型（中 GPU）   [剩 53% → 拦 8%]</text>
+<text x="350.0" y="211.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10" fill="#4b5563" text-anchor="middle" font-weight="normal">SLAM 回环漂移 / 手姿关键点 / RAFT 光流</text>
+<rect x="220.0" y="236.0" width="260.0" height="48.0" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4" opacity="1"/>
+<text x="350.0" y="256.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="bold">L4 VLM 联系图粗筛 + 细检（大 GPU）   [剩 45% → 精锐 40%]</text>
+<text x="350.0" y="271.6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10" fill="#4b5563" text-anchor="middle" font-weight="normal">4×4 拼图判语义一致性 + 失败归因 + 抽检回放</text>
+</svg>
