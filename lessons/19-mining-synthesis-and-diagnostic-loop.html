@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>19 · 片段级挖掘、跨源合成与三分支回流诊断闭环 · 具身数据采集与管线</title>
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
+<style>:root{--bg:#fbfbfa;--fg:#1f2328;--mute:#5d6470;--line:#e3e5e8;--card:#fff;--acc:#2f6fdf;--code:#f2f3f5;--quote:#f4f6fa;--fs:16px}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#15181d;--fg:#e4e7ec;--mute:#9aa3b2;--line:#2c323b;--card:#1c2026;--acc:#7aa7ff;--code:#22272f;--quote:#1b2029}}
+:root[data-theme="light"]{--bg:#fbfbfa;--fg:#1f2328;--mute:#5d6470;--line:#e3e5e8;--card:#fff;--acc:#2f6fdf;--code:#f2f3f5;--quote:#f4f6fa}
+:root[data-theme="dark"]{--bg:#15181d;--fg:#e4e7ec;--mute:#9aa3b2;--line:#2c323b;--card:#1c2026;--acc:#7aa7ff;--code:#22272f;--quote:#1b2029}
+:root[data-theme="sepia"]{--bg:#f6efe1;--fg:#3b3127;--mute:#7a6a58;--line:#e2d6bf;--card:#fbf6ec;--acc:#a0522d;--code:#ece2cd;--quote:#efe5d2}
+:root[data-theme="green"]{--bg:#e3eddf;--fg:#22301f;--mute:#566650;--line:#c9d8c3;--card:#eef5eb;--acc:#2e7d4f;--code:#d6e4d0;--quote:#dae7d5}
+:root[data-theme="navy"]{--bg:#0f1a2b;--fg:#dde6f3;--mute:#93a4bd;--line:#23324a;--card:#15233a;--acc:#6cc4ff;--code:#1a2a44;--quote:#16243b}
+:root[data-fs="s"]{--fs:15px}
+:root[data-fs="m"]{--fs:16px}
+:root[data-fs="l"]{--fs:18px}
+:root[data-fs="xl"]{--fs:20px}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:var(--fs)/1.75 -apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif}
+a{color:var(--acc)}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header.top .in{max-width:860px;margin:0 auto;padding:10px 16px;display:flex;gap:6px 16px;align-items:center;flex-wrap:wrap;font-size:14px}
+header.top .brand{font-weight:600;color:var(--fg);text-decoration:none;margin-right:auto}
+header.top a{text-decoration:none}
+.prefs{display:inline-flex;gap:4px;align-items:center}
+.prefs button,.prefs select,#nav-toggle{font:inherit;font-size:13px;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:2px 8px;cursor:pointer}
+main{max-width:860px;margin:0 auto;padding:24px 16px 72px;overflow-wrap:anywhere}
+h1{font-size:1.75em;line-height:1.35;margin:8px 0 16px} h2{font-size:1.375em;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)} h3{font-size:1.125em;margin:28px 0 8px}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1180px;margin:0 auto}
+.layout main{margin:0;max-width:880px}
+nav.side{position:sticky;top:49px;align-self:start;max-height:calc(100vh - 49px);overflow-y:auto;padding:20px 8px 40px 16px;border-right:1px solid var(--line);font-size:14px;line-height:1.5}
+nav.side .h{font-weight:600;color:var(--mute);margin:4px 8px 8px;font-size:13px}
+nav.side a{display:block;padding:5px 8px;border-radius:6px;color:var(--fg);text-decoration:none}
+nav.side a:hover{background:var(--code)} nav.side a.cur{background:var(--quote);color:var(--acc);font-weight:600}
+nav.side a .n{color:var(--mute);margin-right:6px;font-variant-numeric:tabular-nums}
+#nav-toggle{display:none}
+@media (max-width:960px){.layout{display:block} nav.side{display:none;position:fixed;z-index:6;top:49px;left:0;bottom:0;width:min(300px,85vw);max-height:none;background:var(--bg);box-shadow:2px 0 12px rgba(0,0,0,.2)} nav.side.open{display:block} #nav-toggle{display:inline-block}}
+.run{display:flex;flex-wrap:wrap;align-items:center;gap:4px 0;margin:4px 0 12px}
+.run details{flex-basis:100%;margin:6px 0 0;font-size:.94em}
+img{max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff}
+blockquote{margin:16px 0;padding:10px 16px;background:var(--quote);border-left:3px solid var(--acc);border-radius:4px;color:var(--mute)}
+blockquote p{margin:4px 0}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.9em}
+pre{background:var(--code);padding:12px 14px;border-radius:8px;overflow-x:auto} pre code{padding:0;background:none}
+table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%;margin:12px 0;font-size:.94em}
+th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{background:var(--code)}
+details{border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin:8px 0;background:var(--card)}
+details[open]{padding-bottom:10px} summary{cursor:pointer;color:var(--acc);font-weight:500}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.btn{display:inline-block;margin:4px 8px 4px 0;padding:6px 14px;border:1px solid var(--acc);border-radius:999px;text-decoration:none;font-size:14px}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:16px 0}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;color:inherit;text-decoration:none}
+.card:hover{border-color:var(--acc)} .card img{border:0;border-bottom:1px solid var(--line);border-radius:0;aspect-ratio:16/10;object-fit:contain;width:100%}
+.card .no{color:var(--mute);font-size:13px;padding:8px 12px 0} .card .t{padding:0 12px 12px;font-weight:500;line-height:1.5}
+.lead{font-size:1.06em;color:var(--mute)}
+footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font-size:13px}
+</style>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"],["$$","$$"]],processEscapes:true,processEnvironments:true}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+</head><body>
+<header class="top"><div class="in">
+<button type="button" id="nav-toggle" aria-label="打开章节列表">☰ 章节</button><a class="brand" href="../index.html">具身数据采集与管线</a>
+<a href="../lessons/index.html">讲义目录</a>
+<a href="../animations/index.html">动画</a>
+<a href="../review.html">复习卡片</a>
+<a href="../lessons/appendix-glossary.html">缩写表</a>
+<a href="https://wikieden.github.io/ai-books/glossary.html">全局词汇</a>
+<a href="https://wikieden.github.io/ai-books/">← 全部讲义书</a>
+<span class="prefs" title="字号与主题"><button type="button" data-fs-step="-1" aria-label="字号变小">A−</button><button type="button" data-fs-step="1" aria-label="字号变大">A+</button><select id="ab-theme" aria-label="主题色"><option value="">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option><option value="sepia">米黄护眼</option><option value="green">豆沙绿护眼</option><option value="navy">夜蓝</option></select></span>
+</div></header>
+<div class="layout"><nav class="side" aria-label="章节"><div class="h">具身数据采集与管线</div><a href="index.html">讲义目录</a><a href="01-data-flywheel-and-tracks.html"><span class="n">1</span>01 · 具身数据飞轮全景与四轨架构</a><a href="02-capture-devices-and-isomorphism.html"><span class="n">2</span>02 · 采集设备构型学：手持夹爪、穿戴手套与外骨骼灵巧手</a><a href="03-teleop-takeover-and-sim-amplification.html"><span class="n">3</span>03 · 真机遥操作、接管打点与仿真增殖</a><a href="04-clock-domains-and-time-sync.html"><span class="n">4</span>04 · 多流时间基准与跨时钟域同步</a><a href="05-onboard-recorder-and-mcap-storage.html"><span class="n">5</span>05 · 机上录制端与 MCAP 采集态容器</a><a href="06-ingest-and-lerobot-v3-schema.html"><span class="n">6</span>06 · 入湖流水线（Ingest）与 LeRobotDataset v3 训练态映射</a><a href="07-cascaded-qc-and-cleaning-gates.html"><span class="n">7</span>07 · 级联质量门与清洗算法选型</a><a href="08-subtask-segmentation-and-pseudo-labels.html"><span class="n">8</span>08 · 子任务分割、事后分层标注与人类视频伪标签工厂</a><a href="09-dedup-rebalancing-and-leakage-guard.html"><span class="n">9</span>09 · 向量去重、四轴多样性再平衡与防评测泄漏</a><a href="10-industry-recipes-and-data-model-tiers.html"><span class="n">10</span>10 · 数据怎么喂模型：业界预训练配方分歧与收敛</a><a href="11-mixing-laws-scaling-fitter-and-fleet-loop.html"><span class="n">11</span>11 · 配比律、缩放拟合器与四阶段训练及真机回流</a><a href="12-eval-audit-and-ecosystem.html"><span class="n">12</span>12 · 评测协议、厂商数字审计与开源数据生态总复盘</a><a href="13-dexterous-hand-hardware-and-control.html"><span class="n">13</span>13 · 灵巧手构型、传动非线性与接触阻抗控制</a><a href="14-dexterous-data-collection-and-qc.html"><span class="n">14</span>14 · 灵巧手数据采集、对捏重定向与专属质检门</a><a href="15-dexterous-model-adaptation-and-rl.html"><span class="n">15</span>15 · 灵巧手跨本体模型适配与触觉闭环后训练</a><a href="16-dexterous-sim-eval-and-calibration.html"><span class="n">16</span>16 · 灵巧手仿真评测：接触物理失真、迟滞注入与探针校准</a><a href="17-dexterous-real-world-eval-protocol.html"><span class="n">17</span>17 · 灵巧手真机评测协议：分阶段进度、力安全与百次热衰减</a><a href="18-remote-intervention-and-progressive-autonomy.html"><span class="n">18</span>18 · 远程介入、渐进式自主定档与车队坐席调度</a><a href="19-mining-synthesis-and-diagnostic-loop.html" class="cur"><span class="n">19</span>19 · 片段级挖掘、跨源合成与三分支回流诊断闭环</a><a href="20-collection-scheme-applications.html"><span class="n">20</span>20 · 数据采集方案应用：五件套配型、七因子约束与多场景落地全案</a><a href="appendix-glossary.html">附录 · 缩写与术语表</a></nav><main>
+<h1 id="19">19 · 片段级挖掘、跨源合成与三分支回流诊断闭环</h1><div class="run"><a class="btn" href="../animations/19-diagnostic-loop-simulator.html">▶ 打开本章可交互动画</a><a class="btn" href="https://colab.research.google.com/github/wikieden/embodied-data-pipeline/blob/main/code/notebooks/ch19_mining_and_loop.ipynb" target="_blank" rel="noopener">在 Colab 运行本章代码</a><a class="btn" href="../code/notebooks/ch19_mining_and_loop.ipynb" download>下载 notebook</a><details><summary>本地运行</summary><pre><code>git clone https://github.com/wikieden/embodied-data-pipeline
+cd embodied-data-pipeline/code/notebooks
+pip install jupyterlab torch numpy
+jupyter lab ch19_mining_and_loop.ipynb</code></pre><p>也可以下载后直接用 VS Code 打开 .ipynb 运行。需要 GPU 的章节在 Colab 里选「代码执行程序 → 更改运行时类型 → GPU」。</p></details></div>
+<blockquote>
+<p><strong>本章回答</strong>：已经有了第 09 章的向量去重，为什么全链路总图里还要单独建一个 <strong>⑤ 片段级挖掘</strong> 环节？人类第一视角视频怎样通过六步深度合成变成真机可用的 <strong>⑥ 跨源合成数据</strong>，成本熔断线画在哪？当真机评测失败或车队降档时，<strong>⑨ 回流闭环</strong>怎样用同一把尺子把根因精准归入「缺数据 / 被误杀 / 标错」三分支，做到<strong>评测不涨一键回退</strong>？</p>
+<p>讲解日期：2026-12-08 · <a href="../lessons/18-remote-intervention-and-progressive-autonomy.html">← 上一章：18 远程介入与渐进式自主</a> · <a href="../lessons/index.html">目录</a> · <a href="../lessons/20-collection-scheme-applications.html">下一章：20 数据采集方案应用 →</a></p>
+<p>本章缩写：VLM（Vision-Language Model：视觉 / 语言 / 模型）、IK（Inverse Kinematics：逆 / 运动学）、QC（Quality Control：质量 / 控制）、IDM（Inverse Dynamics Model：逆 / 动力学 / 模型）、GPU（Graphics Processing Unit：图形 / 处理器）、pp（percentage points：百分点）</p>
+</blockquote>
+<hr />
+<h2 id="_1">讲解</h2>
+<h3 id="1-5">1. 为什么去重向量不能拿来搜动作？—— ⑤ 三级片段挖掘漏斗</h3>
+<p>在 <a href="../lessons/09-dedup-rebalancing-and-leakage-guard.html">第 09 章</a> 里，我们用 SigLIP 等双塔视觉向量给整条 episode 去重。但当你真正想做以下四件事时，双塔向量会立刻失效：
+1. <strong>演示库检索（Physical Prompting）</strong>：按任务找 <code>3–12 s</code> 干净片段喂进上下文；
+2. <strong>难例与长尾挖掘</strong>：从百万片段里精准捞出“右手逆时针拧紧失败、瓶盖滑脱”的片段；
+3. <strong>技能原语盘点</strong>：统计每个原子动作的真实小时数与覆盖场景数；
+4. <strong>评测失败反查</strong>：拿现场失败视频去训练集里找最像的样本，诊断到底是缺数据还是脏数据。</p>
+<p>原因很简单：<strong>去重只看“画面像不像”，挖掘必须分清“左手还是右手、顺时针还是逆时针、抓起来了还是掉地上了”</strong>。两段在同一个灶台拍的视频，一个是“右手顺时针拧紧”，一个是“右手逆时针拧松”，双塔 Embedding 的余弦相似度经常高达 <code>0.999</code>！</p>
+<p>因此，生产级片段挖掘必须采用<strong>三级漏斗</strong>（且把每次查询保存为版本化 YAML 配置，结果快照写入 <code>manifest</code>，保证“这批训练集怎么挑出来的”100% 可复现）：</p>
+<ol>
+<li><strong>第一级 · 结构化过滤（元数据库）</strong>：先按 <code>track</code>、任务名、质检状态过滤，<strong>默认强制排除 <code>held_out</code> 评测集与 <code>reject_*</code> 坏样本</strong>，从入口堵死评测泄漏。</li>
+<li><strong>第二级 · 双塔 Embedding 粗召回（Top-K = 200）</strong>：在子任务段和 <code>3–12 s</code> 演示库切片索引上毫秒级召回候选集（千万级以下用 <code>pgvector</code>，千万级以上切 Milvus / Qdrant）。</li>
+<li><strong>第三级 · 交叉编码器 Rerank 精排</strong>：把查询意图与候选片段的视频帧/结构化槽位送入交叉编码器联合打分，显式区分手别、运动方向与成败结果。</li>
+</ol>
+<p><strong>怎么验收挖掘引擎？</strong> 不要抄自动驾驶图片检索的案例分数，而是直接用自己的标注数据自动构造<strong>「成对难查询（Hard Paired Queries）」</strong>——同一个任务只把方向取反、左右手互换或成败反转，考引擎的 <strong>Top-1 精排正确率</strong>。</p>
+<p><img alt="三级片段挖掘漏斗与人类视频六步深度合成管线" src="../figures/19-mining-rerank-and-synthesis.png" /></p>
+<hr />
+<h3 id="2-6">2. ⑥ 人类视频到机器人演示：六步深度合成与经济熔断门</h3>
+<p>当挖掘引擎发现某个长尾技能（如“擦除玻璃水渍”或“单手拨开软袋”）在真机池里极度稀缺，除了去现场补采，还可以调用 <strong>⑥ 多源合成</strong>。除了 <a href="../lessons/03-teleop-takeover-and-sim-amplification.html">第 03 章</a> 讲过的仿真增殖和穿戴具身转换，2026 年补齐的关键支路是<strong>「人类第一视角视频 → 机器人演示深度合成」</strong>：</p>
+<ol>
+<li><strong>3D 手姿重建与重定向平滑</strong>（前置门槛：必须已通过第 08 章伪标签工厂与 IK 可行门）；</li>
+<li><strong>人体手臂语义分割</strong>（精确扣出前臂与手部掩码）；</li>
+<li><strong>人手擦除与背景修复（Inpainting）</strong>（把人手从真实背景中抹净）；</li>
+<li><strong>机器人底座搜索与逆运动学 IK 求解</strong>（把人手轨迹映射到目标本体的合法无碰撞关节轨迹）；</li>
+<li><strong>深度引导的机器人臂渲染合成</strong>（按真实场景深度图处理前后遮挡，把目标机器人臂自然合进画面）；</li>
+<li><strong>合成专属 QC（虚线送回 ② 质检）</strong>：专门查<strong>人手擦除残留率</strong> <span class="arithmatex">\(r_{\text{res}}\)</span>（目标检测器在擦除帧上还能检出人手即判废）、<strong>深度遮挡一致性</strong>与<strong>渲染姿态反投影误差</strong> <span class="arithmatex">\(e_{\text{reproj}}\)</span>，不通过的标 <code>reject_synthesis_*</code>。</li>
+</ol>
+<p>合成不是免费午餐，必须受两条硬约束管束：
+- <strong>单有效小时成本熔断门</strong>：设原始人类视频 <span class="arithmatex">\(H_{\text{raw}}\)</span> 小时、放大倍数 <span class="arithmatex">\(M_{\text{exp}}\)</span>、IK 合法率 <span class="arithmatex">\(p_{\text{IK}}\)</span>、擦除残留率 <span class="arithmatex">\(r_{\text{res}}\)</span>、每合成小时消耗 GPU 算力 <span class="arithmatex">\(g\)</span>（GPU·h/h）与单价 <span class="arithmatex">\(c_{\text{GPU}}\)</span>，则单有效合成小时全成本为：</p>
+<div class="arithmatex">\[C_{\text{synth}} = \frac{g \cdot c_{\text{GPU}}}{p_{\text{IK}}\cdot (1 - r_{\text{res}})}\]</div>
+<p><strong>熔断铁律</strong>：一旦 <span class="arithmatex">\(C_{\text{synth}} &gt; C_{\text{device}}\)</span>（同等有效小时的同构采集器成本），立刻停止扩量！同时，<strong>合成数据永不进评测集，且严禁拿 <code>held_out</code> 评测集里的视频当合成种子</strong>。</p>
+<h4 id="ch19_mining_and_looppy">手算小数字例（与本章代码 <code>ch19_mining_and_loop.py</code> 完全一致）</h4>
+<p>假设拿 <span class="arithmatex">\(100\text{ h}\)</span> 人类视频做 <span class="arithmatex">\(8\times\)</span> 跨本体合成（毛产出 <span class="arithmatex">\(800\text{ h}\)</span>），专属 QC 测得人手残留率 <span class="arithmatex">\(r_{\text{res}} = 3\% \le 5\%\)</span>、反投影误差 <code>4.2 px ≤ 6.0 px</code>（通过 QC），IK 合法率 <span class="arithmatex">\(p_{\text{IK}} = 0.80\)</span>：
+- 有效合成小时：<span class="arithmatex">\(800 \times 0.80 \times (1 - 0.03) = \mathbf{620.8\text{ h}}\)</span>；
+- 若每毛合成小时耗 <code>4.5 GPU·h</code>、算力 <code>3.0 USD/(GPU·h)</code>，总算力费 <span class="arithmatex">\(800 \times 4.5 \times 3.0 = 10{,}800\text{ USD}\)</span>；
+- 单有效合成小时成本：<span class="arithmatex">\(10{,}800 / 620.8 = \mathbf{17.40\text{ USD/h}} &lt; 35.0\text{ USD/h}\)</span>（同构采集器成本）→ <strong>准予用于长尾补齐</strong>；若算力涨到 <code>12 GPU·h/h</code> 且 IK 率跌到 <code>0.50</code>，单价飙至 <code>73.5 USD/h</code>，触发熔断停扩！</p>
+<hr />
+<h3 id="3-9">3. ⑨ 回流诊断闭环：把所有失败收敛到三个确定性出口</h3>
+<p>数据飞轮到底有没有在转，不看上传了多少 TB，只看一件事：<strong>发现真机或评测失败后，下一版数据集训出来的模型到底涨没涨？</strong></p>
+<p>很多团队遇到失败只会“拍脑袋再去多录 100 条”，结果白花钱还不涨点——因为失败根因其实只有三种，且每种对应数据管线上完全不同的修理口：</p>
+<p><img alt="回流诊断闭环三分支决策树与不可变 Loop 账本" src="../figures/19-three-branch-diagnostic-loop.png" /></p>
+<p>给定一簇现场/评测失败片段，先按统一失败模式词表归类，再调用 <strong>⑤ 片段挖掘</strong>去训练集里反查它的近邻分布（总近邻数 <span class="arithmatex">\(N_{\text{near}}\)</span>、被质检拦截数 <span class="arithmatex">\(N_{\text{rej}}\)</span>、通过样本中标注分歧数 <span class="arithmatex">\(N_{\text{dis}}\)</span>）：</p>
+<ol>
+<li><strong>分支 A · 缺数据（<span class="arithmatex">\(N_{\text{near}} &lt; 30\)</span>）</strong>：训练池里本来就没见过这种姿态或光照 → 向采集运营下发带冻结 <code>collection_rule</code> 的精准补采配额，或把少量种子送进 <strong>⑥ 合成</strong>做长尾扩增。</li>
+<li><strong>分支 B · 被质检误杀（拦截率 <span class="arithmatex">\(r_{\text{rej}} = N_{\text{rej}}/N_{\text{near}} \ge 40\%\)</span>）</strong>：数据其实早就采过，全被过严的规则门（比如静止占比或速度阈值）拦在训练池外面了 → <strong>严禁直接手改阈值</strong>，必须走消融实验验证放宽阈值后的净收益。</li>
+<li><strong>分支 C · 标注冲突（分歧率 <span class="arithmatex">\(r_{\text{dis}} = N_{\text{dis}}/(N_{\text{near}}-N_{\text{rej}}) \ge 25\%\)</span>）</strong>：数据也在训练池里，但一半标成“提起”、一半标成“侧拉”，梯度互相抵消 → 送入人工作业台的<strong>待裁决队列</strong>，把裁决结果写回标注规范 <code>vN+1</code>，再对历史标注做确定性离线重映射。</li>
+</ol>
+<p><strong>不可变 <code>loop</code> 账本与回退纪律</strong>：每一轮闭环生成新版冻结 <code>manifest</code> 并重新跑统计评测；只有满足<strong>效应量 <span class="arithmatex">\(\Delta\text{SR} \ge +5\text{ pp}\)</span> 且 <span class="arithmatex">\(p &lt; 0.05\)</span></strong>（pp = percentage points：百分点）才执行 <code>commit</code> 保留，<strong>不显著涨分一律一键回退（<code>rollback</code>）</strong>。由此定义整个数据系统的北极星效率指标：</p>
+<div class="arithmatex">\[\text{闭环有效率} = \frac{\text{评测显著提升并保留的 loop 轮次}}{\text{总执行 loop 轮次}}\]</div>
+<h4 id="_2">实际工程场景代码片段</h4>
+<pre><code class="language-python">import numpy as np
+from ch19_mining_and_loop import (
+    ClipRecord, ThreeStageMiner, diagnose_failure_cluster, evaluate_loop_commit,
+)
+
+# 1. 成对难查询验证：仅 Embedding 会被“顺时针拧”骗过，Rerank 才能锁定“逆时针拧”
+q = np.array([1.0, 0.2, 0.1, 0.0])
+miner = ThreeStageMiner([
+    ClipRecord(&quot;c1_wrong_dir&quot;, &quot;unscrew_cap&quot;, &quot;right&quot;, &quot;cw&quot;,  &quot;success&quot;, &quot;train&quot;,    &quot;pass&quot;, q + [0, 0.01, 0, 0]),
+    ClipRecord(&quot;c2_target&quot;,    &quot;unscrew_cap&quot;, &quot;right&quot;, &quot;ccw&quot;, &quot;success&quot;, &quot;train&quot;,    &quot;pass&quot;, q + [0, 0.08, 0, 0]),
+    ClipRecord(&quot;c3_heldout&quot;,   &quot;unscrew_cap&quot;, &quot;right&quot;, &quot;ccw&quot;, &quot;success&quot;, &quot;held_out&quot;, &quot;pass&quot;, q),
+])
+print(&quot;无 Rerank:&quot;, miner.query(q, &quot;unscrew_cap&quot;, &quot;right&quot;, &quot;ccw&quot;, &quot;success&quot;, use_rerank=False)[0])
+print(&quot;加 Rerank:&quot;, miner.query(q, &quot;unscrew_cap&quot;, &quot;right&quot;, &quot;ccw&quot;, &quot;success&quot;, use_rerank=True)[0])
+
+# 2. 三分支诊断与不可变 loop 账本裁决
+print(diagnose_failure_cluster(near_total_neighbors=80, near_rejected_qc=48, near_label_disagreements=3))
+print(evaluate_loop_commit(before_sr=0.62, after_sr=0.71, p_value=0.018))  # +9.0 pp -&gt; commit
+</code></pre>
+<hr />
+<h3 id="4">4. 交互动画：片段挖掘反查与三分支回流诊断闭环</h3>
+<p><img alt="片段挖掘与三分支诊断闭环" src="../animations/19-diagnostic-loop-simulator.gif" /></p>
+<p>👉 <a href="../animations/19-diagnostic-loop-simulator.html">打开交互动画：演练缺数据 / 被误杀 / 标错三分支诊断与不涨自动回退账本</a></p>
+<hr />
+<h2 id="_3">练习与作答记录</h2>
+<h3 id="1">题 1（检索设计）</h3>
+<p>为什么挖掘引擎在第一步结构化过滤时必须默认排除 <code>held_out</code> 评测集？如果反查失败时不小心把 <code>held_out</code> 放进了候选池会出什么事？</p>
+<details>
+<summary>参考作答要点</summary>
+<p>挖掘快照会被直接引用进新版训练集的 <code>manifest</code>。如果检索默认不排除 <code>held_out</code>，那么按失败片段反查出来的近邻就会把评测集里的样本或同源切片悄悄带回训练集，造成灾难性的<strong>数据泄漏</strong>，让后续 <code>loop</code> 账本里的“评测涨分”全部变成虚假自嗨。</p>
+</details>
+<h3 id="2">题 2（经济账）</h3>
+<p>某团队用人类视频做六步机器人合成，实测每毛合成小时需 <code>6 GPU·h</code>（单价 <code>3 USD/GPU·h</code>），IK 合法率 <code>0.75</code>，人手残留率 <code>4%</code>。若同构手持采集器的单有效小时全成本为 <code>30 USD/h</code>，这条合成管线该不该放量？</p>
+<details>
+<summary>参考作答要点</summary>
+<p>单有效合成小时成本 <span class="arithmatex">\(C_{\text{synth}} = \frac{6 \times 3}{0.75 \times (1 - 0.04)} = \frac{18}{0.72} = \mathbf{25.0\text{ USD/h}} &lt; 30\text{ USD/h}\)</span>，且残留率 <code>4% ≤ 5%</code> 过 QC 门，可以在长尾稀缺簇上适度放量（但仍须受配比上限与不进评测集纪律约束）。</p>
+</details>
+<h3 id="3">题 3（闭环纪律）</h3>
+<p>反查发现某“单手开抽屉”失败簇在训练集里共有 80 条近邻，其中 10 条被 QC 拦掉，剩下的 70 条通过样本里有 28 条标注了互相矛盾的动作方向。请问该走哪条修复分支？为什么不能靠再补采 200 条解决？</p>
+<details>
+<summary>参考作答要点</summary>
+<p>拦截率 <span class="arithmatex">\(10/80 = 12.5\% &lt; 40\%\)</span>，但标注分歧率 <span class="arithmatex">\(28/70 = \mathbf{40\%} \ge 25\%\)</span>，明确命中<strong>分支 C（标错）</strong>！如果不先修订标注规范并离线重映射，继续补采 200 条只会按旧规范继续制造新的矛盾标签，模型梯度依然互相打架。</p>
+</details>
+<hr />
+<h2 id="_4">本章口诀</h2>
+<blockquote>
+<p><strong>去重看像不看向，精排难对验手方；</strong><br><br />
+<strong>人转机合先查残，贵过真采即停产；</strong><br><br />
+<strong>失败反查分三路，评测不涨一键还。</strong></p>
+</blockquote>
+<h2 id="_5">本章复习卡片</h2>
+<ul>
+<li><code>DP55</code> · 为什么去重向量不能替代片段挖掘？三级检索漏斗与成对难查询</li>
+<li><code>DP56</code> · 人类视频六步深度合成专属 QC 门与单有效小时经济熔断公式</li>
+<li><code>DP57</code> · 回流闭环三分支归因（缺数 / 被误杀 / 标错）与 <code>loop</code> 账本回退铁律</li>
+</ul>
+<hr />
+<h2 id="_6">附录 · 延伸阅读</h2>
+<h3 id="_7">推荐资料</h3>
+<ul>
+<li><strong>RoVi-Aug / Masquerade / Phantom（2025–2026）</strong>：面向跨本体与人类视频的人手擦除修复 + 深度引导机械臂合成代表方法。</li>
+<li><strong>NVIDIA GR00T 2 Whitepaper</strong> §4.2.4 &amp; §4.4（Flora 自动化标注引擎与单段人类视频→仿真→真机管线）。</li>
+<li><strong>本地规范对照</strong>：curation-pipeline.md、cleaning-algo-selection.md。</li>
+</ul>
+<h3 id="_8">本章用到的数学原理与公式清单</h3>
+<ol>
+<li><strong>合成单有效小时成本</strong>：<span class="arithmatex">\(C_{\text{synth}} = \dfrac{g \cdot c_{\text{GPU}}}{p_{\text{IK}}\cdot (1 - r_{\text{res}})}\)</span></li>
+<li><strong>闭环三分支诊断比率</strong>：拦截率 <span class="arithmatex">\(r_{\text{rej}} = \dfrac{N_{\text{rej}}}{N_{\text{near}}}\)</span>，分歧率 <span class="arithmatex">\(r_{\text{dis}} = \dfrac{N_{\text{dis}}}{N_{\text{near}} - N_{\text{rej}}}\)</span></li>
+<li><strong>数据系统闭环有效率</strong>：<span class="arithmatex">\(\eta_{\text{loop}} = \dfrac{N_{\text{commit}}}{N_{\text{total}}}\)</span></li>
+</ol><nav class="pager"><a href="18-remote-intervention-and-progressive-autonomy.html">← 18 · 远程介入、渐进式自主定档与车队坐席调度</a><a href="20-collection-scheme-applications.html">20 · 数据采集方案应用：五件套配型、七因子约束与多场景落地全案 →</a></nav>
+</main></div>
+<footer>来自个人学习仓库的对话讲义，含练习作答记录。源码：<a href="https://github.com/wikieden/embodied-data-pipeline">github.com/wikieden/embodied-data-pipeline</a>。更多讲义书：<a href="https://wikieden.github.io/ai-books/">Physical AI 0-1-♾️（合集）</a><br>联系与合作：<a href="mailto:wikieden@gmail.com">wikieden@gmail.com</a>（讲义勘误与建议、课程 / 企业内训、内容合作与转载授权）· 赞助请发邮件联系</footer>
+<script>(function(){var d=document.documentElement,K=["s","m","l","xl"];
+function save(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}
+var s=document.getElementById("ab-theme");if(s){s.value=d.dataset.theme||"";s.onchange=function(){if(s.value)d.dataset.theme=s.value;else delete d.dataset.theme;save("ab-theme",s.value)}}
+document.querySelectorAll("[data-fs-step]").forEach(function(b){b.onclick=function(){var i=K.indexOf(d.dataset.fs||"m")+(+b.dataset.fsStep);i=Math.max(0,Math.min(K.length-1,i));d.dataset.fs=K[i];save("ab-fs",K[i])}});
+var nb=document.getElementById("nav-toggle"),side=document.querySelector("nav.side");if(nb&&side){nb.onclick=function(){side.classList.toggle("open")}}
+var cur=side&&side.querySelector(".cur");if(cur)cur.scrollIntoView({block:"center"});
+})();</script>
+</body></html>

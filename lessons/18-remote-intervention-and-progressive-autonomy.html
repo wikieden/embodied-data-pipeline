@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>18 · 远程介入、渐进式自主定档与车队坐席调度 · 具身数据采集与管线</title>
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
+<style>:root{--bg:#fbfbfa;--fg:#1f2328;--mute:#5d6470;--line:#e3e5e8;--card:#fff;--acc:#2f6fdf;--code:#f2f3f5;--quote:#f4f6fa;--fs:16px}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#15181d;--fg:#e4e7ec;--mute:#9aa3b2;--line:#2c323b;--card:#1c2026;--acc:#7aa7ff;--code:#22272f;--quote:#1b2029}}
+:root[data-theme="light"]{--bg:#fbfbfa;--fg:#1f2328;--mute:#5d6470;--line:#e3e5e8;--card:#fff;--acc:#2f6fdf;--code:#f2f3f5;--quote:#f4f6fa}
+:root[data-theme="dark"]{--bg:#15181d;--fg:#e4e7ec;--mute:#9aa3b2;--line:#2c323b;--card:#1c2026;--acc:#7aa7ff;--code:#22272f;--quote:#1b2029}
+:root[data-theme="sepia"]{--bg:#f6efe1;--fg:#3b3127;--mute:#7a6a58;--line:#e2d6bf;--card:#fbf6ec;--acc:#a0522d;--code:#ece2cd;--quote:#efe5d2}
+:root[data-theme="green"]{--bg:#e3eddf;--fg:#22301f;--mute:#566650;--line:#c9d8c3;--card:#eef5eb;--acc:#2e7d4f;--code:#d6e4d0;--quote:#dae7d5}
+:root[data-theme="navy"]{--bg:#0f1a2b;--fg:#dde6f3;--mute:#93a4bd;--line:#23324a;--card:#15233a;--acc:#6cc4ff;--code:#1a2a44;--quote:#16243b}
+:root[data-fs="s"]{--fs:15px}
+:root[data-fs="m"]{--fs:16px}
+:root[data-fs="l"]{--fs:18px}
+:root[data-fs="xl"]{--fs:20px}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:var(--fs)/1.75 -apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif}
+a{color:var(--acc)}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header.top .in{max-width:860px;margin:0 auto;padding:10px 16px;display:flex;gap:6px 16px;align-items:center;flex-wrap:wrap;font-size:14px}
+header.top .brand{font-weight:600;color:var(--fg);text-decoration:none;margin-right:auto}
+header.top a{text-decoration:none}
+.prefs{display:inline-flex;gap:4px;align-items:center}
+.prefs button,.prefs select,#nav-toggle{font:inherit;font-size:13px;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:2px 8px;cursor:pointer}
+main{max-width:860px;margin:0 auto;padding:24px 16px 72px;overflow-wrap:anywhere}
+h1{font-size:1.75em;line-height:1.35;margin:8px 0 16px} h2{font-size:1.375em;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)} h3{font-size:1.125em;margin:28px 0 8px}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1180px;margin:0 auto}
+.layout main{margin:0;max-width:880px}
+nav.side{position:sticky;top:49px;align-self:start;max-height:calc(100vh - 49px);overflow-y:auto;padding:20px 8px 40px 16px;border-right:1px solid var(--line);font-size:14px;line-height:1.5}
+nav.side .h{font-weight:600;color:var(--mute);margin:4px 8px 8px;font-size:13px}
+nav.side a{display:block;padding:5px 8px;border-radius:6px;color:var(--fg);text-decoration:none}
+nav.side a:hover{background:var(--code)} nav.side a.cur{background:var(--quote);color:var(--acc);font-weight:600}
+nav.side a .n{color:var(--mute);margin-right:6px;font-variant-numeric:tabular-nums}
+#nav-toggle{display:none}
+@media (max-width:960px){.layout{display:block} nav.side{display:none;position:fixed;z-index:6;top:49px;left:0;bottom:0;width:min(300px,85vw);max-height:none;background:var(--bg);box-shadow:2px 0 12px rgba(0,0,0,.2)} nav.side.open{display:block} #nav-toggle{display:inline-block}}
+.run{display:flex;flex-wrap:wrap;align-items:center;gap:4px 0;margin:4px 0 12px}
+.run details{flex-basis:100%;margin:6px 0 0;font-size:.94em}
+img{max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff}
+blockquote{margin:16px 0;padding:10px 16px;background:var(--quote);border-left:3px solid var(--acc);border-radius:4px;color:var(--mute)}
+blockquote p{margin:4px 0}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.9em}
+pre{background:var(--code);padding:12px 14px;border-radius:8px;overflow-x:auto} pre code{padding:0;background:none}
+table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%;margin:12px 0;font-size:.94em}
+th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{background:var(--code)}
+details{border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin:8px 0;background:var(--card)}
+details[open]{padding-bottom:10px} summary{cursor:pointer;color:var(--acc);font-weight:500}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.btn{display:inline-block;margin:4px 8px 4px 0;padding:6px 14px;border:1px solid var(--acc);border-radius:999px;text-decoration:none;font-size:14px}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:16px 0}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;color:inherit;text-decoration:none}
+.card:hover{border-color:var(--acc)} .card img{border:0;border-bottom:1px solid var(--line);border-radius:0;aspect-ratio:16/10;object-fit:contain;width:100%}
+.card .no{color:var(--mute);font-size:13px;padding:8px 12px 0} .card .t{padding:0 12px 12px;font-weight:500;line-height:1.5}
+.lead{font-size:1.06em;color:var(--mute)}
+footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font-size:13px}
+</style>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"],["$$","$$"]],processEscapes:true,processEnvironments:true}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+</head><body>
+<header class="top"><div class="in">
+<button type="button" id="nav-toggle" aria-label="打开章节列表">☰ 章节</button><a class="brand" href="../index.html">具身数据采集与管线</a>
+<a href="../lessons/index.html">讲义目录</a>
+<a href="../animations/index.html">动画</a>
+<a href="../review.html">复习卡片</a>
+<a href="../lessons/appendix-glossary.html">缩写表</a>
+<a href="https://wikieden.github.io/ai-books/glossary.html">全局词汇</a>
+<a href="https://wikieden.github.io/ai-books/">← 全部讲义书</a>
+<span class="prefs" title="字号与主题"><button type="button" data-fs-step="-1" aria-label="字号变小">A−</button><button type="button" data-fs-step="1" aria-label="字号变大">A+</button><select id="ab-theme" aria-label="主题色"><option value="">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option><option value="sepia">米黄护眼</option><option value="green">豆沙绿护眼</option><option value="navy">夜蓝</option></select></span>
+</div></header>
+<div class="layout"><nav class="side" aria-label="章节"><div class="h">具身数据采集与管线</div><a href="index.html">讲义目录</a><a href="01-data-flywheel-and-tracks.html"><span class="n">1</span>01 · 具身数据飞轮全景与四轨架构</a><a href="02-capture-devices-and-isomorphism.html"><span class="n">2</span>02 · 采集设备构型学：手持夹爪、穿戴手套与外骨骼灵巧手</a><a href="03-teleop-takeover-and-sim-amplification.html"><span class="n">3</span>03 · 真机遥操作、接管打点与仿真增殖</a><a href="04-clock-domains-and-time-sync.html"><span class="n">4</span>04 · 多流时间基准与跨时钟域同步</a><a href="05-onboard-recorder-and-mcap-storage.html"><span class="n">5</span>05 · 机上录制端与 MCAP 采集态容器</a><a href="06-ingest-and-lerobot-v3-schema.html"><span class="n">6</span>06 · 入湖流水线（Ingest）与 LeRobotDataset v3 训练态映射</a><a href="07-cascaded-qc-and-cleaning-gates.html"><span class="n">7</span>07 · 级联质量门与清洗算法选型</a><a href="08-subtask-segmentation-and-pseudo-labels.html"><span class="n">8</span>08 · 子任务分割、事后分层标注与人类视频伪标签工厂</a><a href="09-dedup-rebalancing-and-leakage-guard.html"><span class="n">9</span>09 · 向量去重、四轴多样性再平衡与防评测泄漏</a><a href="10-industry-recipes-and-data-model-tiers.html"><span class="n">10</span>10 · 数据怎么喂模型：业界预训练配方分歧与收敛</a><a href="11-mixing-laws-scaling-fitter-and-fleet-loop.html"><span class="n">11</span>11 · 配比律、缩放拟合器与四阶段训练及真机回流</a><a href="12-eval-audit-and-ecosystem.html"><span class="n">12</span>12 · 评测协议、厂商数字审计与开源数据生态总复盘</a><a href="13-dexterous-hand-hardware-and-control.html"><span class="n">13</span>13 · 灵巧手构型、传动非线性与接触阻抗控制</a><a href="14-dexterous-data-collection-and-qc.html"><span class="n">14</span>14 · 灵巧手数据采集、对捏重定向与专属质检门</a><a href="15-dexterous-model-adaptation-and-rl.html"><span class="n">15</span>15 · 灵巧手跨本体模型适配与触觉闭环后训练</a><a href="16-dexterous-sim-eval-and-calibration.html"><span class="n">16</span>16 · 灵巧手仿真评测：接触物理失真、迟滞注入与探针校准</a><a href="17-dexterous-real-world-eval-protocol.html"><span class="n">17</span>17 · 灵巧手真机评测协议：分阶段进度、力安全与百次热衰减</a><a href="18-remote-intervention-and-progressive-autonomy.html" class="cur"><span class="n">18</span>18 · 远程介入、渐进式自主定档与车队坐席调度</a><a href="19-mining-synthesis-and-diagnostic-loop.html"><span class="n">19</span>19 · 片段级挖掘、跨源合成与三分支回流诊断闭环</a><a href="20-collection-scheme-applications.html"><span class="n">20</span>20 · 数据采集方案应用：五件套配型、七因子约束与多场景落地全案</a><a href="appendix-glossary.html">附录 · 缩写与术语表</a></nav><main>
+<h1 id="18">18 · 远程介入、渐进式自主定档与车队坐席调度</h1><div class="run"><a class="btn" href="../animations/18-progressive-autonomy-and-fleet-desk.html">▶ 打开本章可交互动画</a><a class="btn" href="https://colab.research.google.com/github/wikieden/embodied-data-pipeline/blob/main/code/notebooks/ch18_remote_intervention.ipynb" target="_blank" rel="noopener">在 Colab 运行本章代码</a><a class="btn" href="../code/notebooks/ch18_remote_intervention.ipynb" download>下载 notebook</a><details><summary>本地运行</summary><pre><code>git clone https://github.com/wikieden/embodied-data-pipeline
+cd embodied-data-pipeline/code/notebooks
+pip install jupyterlab torch numpy
+jupyter lab ch18_remote_intervention.ipynb</code></pre><p>也可以下载后直接用 VS Code 打开 .ipynb 运行。需要 GPU 的章节在 Colab 里选「代码执行程序 → 更改运行时类型 → GPU」。</p></details></div>
+<blockquote>
+<p><strong>本章回答</strong>：跨公网的<strong>远程介入（Remote Intervention）</strong>为什么不能直接照搬实验室本地 VR 遥操作？网络往返时延越过 <code>150 ms</code> 怎样平滑降级为航点/语义辅助？<code>1:N</code> 远程坐席池按什么数学公式排班才能既不让机器人排长队又跑正商业毛利？车队怎样按「任务簇 × 站点」在 <strong><code>T0 全遥操 → T1 共享自主 → T2 全自主</code></strong> 三档之间科学晋降档，并把每一次远程救场都固化为 <code>[-30 s, +60 s]</code> 高价值回流数据？</p>
+<p>讲解日期：2026-12-08 · <a href="../lessons/17-dexterous-real-world-eval-protocol.html">← 上一章：17 灵巧手真机评测协议</a> · <a href="../lessons/index.html">目录</a> · <a href="../lessons/19-mining-synthesis-and-diagnostic-loop.html">下一章：19 片段级挖掘、跨源合成与三分支诊断闭环 →</a></p>
+<p>本章缩写：RTT（Round-Trip Time：往返 / 时延）、WebRTC（Web Real-Time Communication：网页 / 实时 / 通信）、IPK（Interventions Per 1,000 Tasks：每千次任务 / 干预数）、SLA（Service Level Agreement：服务 / 等级 / 协议）、OOD（Out-of-Distribution：分布外）、DAgger（Dataset Aggregation：数据集 / 聚合）、RECAP（RL with Experience and Corrections via Advantage-conditioned Policies：基于经验与纠错的优势条件强化学习）、KPI（Key Performance Indicator：关键 / 绩效 / 指标）</p>
+</blockquote>
+<hr />
+<h2 id="_1">讲解</h2>
+<h3 id="1">1. 为什么部署现场的远程介入，绝不是“把实验室遥操作线拉长”？</h3>
+<p>在 <a href="../lessons/03-teleop-takeover-and-sim-amplification.html">第 03 章</a> 里，操作员站在机器人旁边 3 米内，用局域网线连着工控机做遥操作（延迟 <code>&lt; 20 ms</code>）。但当机器人真正走进几十家门店、工厂或家庭后，你不可能给每台机器旁边配一名驻场工程师——必须由远程运营中心的坐席池（Remote Operations Desk）跨城、跨公网完成 <strong>1 对 N（<code>1:N</code>）</strong> 实时监看与异常接管。</p>
+<p>把线拉长到公网后，物理规律立刻变了。假设视频编解码 + 跨网传输 + 动作回传的<strong>有效往返时延</strong>为：</p>
+<div class="arithmatex">\[\text{RTT}_{\text{eff}} = \text{RTT} + 2\,\sigma_{\text{jitter}}\]</div>
+<p>其中 <span class="arithmatex">\(\text{RTT}\)</span> 是平均往返时延（Round-Trip Time：往返 / 时延），<span class="arithmatex">\(\sigma_{\text{jitter}}\)</span> 是网络抖动标准差。根据控制环的相位裕度边界，远程介入必须按时延自动分成<strong>三档处置模式</strong>：</p>
+<ol>
+<li><strong>连续高频远程遥操（<span class="arithmatex">\(\text{RTT}_{\text{eff}} \le 150\text{ ms}\)</span>）</strong>：同城专线或低时延 WebRTC（Web Real-Time Communication：网页 / 实时 / 通信）通道，操作员戴头显或推摇杆直接接管末端位姿与手部开合，用于柔顺织物解缠、精密插拔救场。</li>
+<li><strong>端侧阻抗保持 + 远程航点/语义辅助（<span class="arithmatex">\(150 &lt; \text{RTT}_{\text{eff}} \le 500\text{ ms}\)</span>）</strong>：跨城公网延迟偏高时，直接连续手控会产生明显相位滞后、人手越纠越抖（像开着 0.3 秒延迟的远程赛车）。此时改由机上底层阻抗控制器锁死安全力矩，远程坐席不再发高频关节目标，而是在回传画面上<strong>点选抓取点、重选子任务航点或发出慢速共享控制指令</strong>（类似自动驾驶的 Fleet Response 远程协助）。</li>
+<li><strong>死人开关硬停机（心跳丢失 <span class="arithmatex">\(&gt; 200\text{ ms}\)</span> 或 <span class="arithmatex">\(\text{RTT}_{\text{eff}} &gt; 500\text{ ms}\)</span> 或三级 OOD）</strong>：主控硬件看门狗立刻切断远程控制权并触发安全急停（<code>estop</code>），同时冻结环形缓冲，绝不允许策略在“失联盲飞”状态下继续发力。</li>
+</ol>
+<p><img alt="跨网远程介入时延相变与 1:N 远程坐席池 Erlang-C 排队曲线" src="../figures/18-remote-intervention-modes.png" /></p>
+<blockquote>
+<p><strong>一句话小结</strong>：本地遥操作拼的是高频跟手，远程介入拼的是「延迟超界即降级模式 + 心跳断联 200 ms 硬停机」。</p>
+</blockquote>
+<hr />
+<h3 id="2-1n-erlang-c">2. 1:N 远程坐席池的排队经济学：Erlang-C 怎么算清人机比与单任务成本？</h3>
+<p>把一个远程运营中心想成医院急诊台：60 台机器人同时在门店干活，每台机器每小时做 <span class="arithmatex">\(R = 40\)</span> 次任务；如果当前模型的干预率是 <span class="arithmatex">\(\text{IPK} = 25\)</span>（Interventions Per 1,000 Tasks：每千次任务 / 干预数），那么单台机器每小时平均触发 <span class="arithmatex">\(40 \times 25 / 1000 = 1.0\)</span> 次远程求助，60 台车队合起来每小时到达 <span class="arithmatex">\(\lambda_{\text{fleet}} = 60\)</span> 次求助。</p>
+<p>假设远程坐席每处置一次异常（看前情回放 + 接管恢复 + 确认复位）平均花 <span class="arithmatex">\(\tau = 90\text{ s}\)</span>（即单名坐席每小时服务率 <span class="arithmatex">\(\mu = 3600 / 90 = 40\text{ 次/h}\)</span>），则车队总话务强度（单位：Erlang）为：</p>
+<div class="arithmatex">\[A = \frac{\lambda_{\text{fleet}}}{\mu} = M \cdot R \cdot \frac{\text{IPK}}{1000} \cdot \frac{\tau}{3600}\]</div>
+<p>要让 <span class="arithmatex">\(K\)</span> 名并发坐席稳住队列（必须满足 <span class="arithmatex">\(K &gt; A\)</span>，利用率 <span class="arithmatex">\(\rho = A/K &lt; 1\)</span>），新求助到来时<strong>需要排队等待的概率</strong>由排队论经典 <strong>Erlang-C 公式</strong>给出：</p>
+<div class="arithmatex">\[P_{\text{queue}} = \frac{\dfrac{A^K}{K!}\cdot\dfrac{1}{1-\rho}}{\displaystyle\sum_{n=0}^{K-1}\frac{A^n}{n!} + \frac{A^K}{K!}\cdot\dfrac{1}{1-\rho}}, \qquad P(W &gt; t_{\max}) = P_{\text{queue}}\cdot \exp\!\left(-(K - A)\frac{t_{\max}}{\tau}\right)\]</div>
+<p>其中 <span class="arithmatex">\(t_{\max}\)</span> 是现场可容忍的最大等待时间（SLA = Service Level Agreement：服务 / 等级 / 协议，例如门店里机器人僵住超过 <code>15 s</code> 就会堵产线或吓到顾客）。</p>
+<h4 id="ch18_remote_interventionpy">手算小数字例（与本章代码 <code>ch18_remote_intervention.py</code> 完全一致）</h4>
+<p>给定 <span class="arithmatex">\(M = 60\)</span> 台车队、<span class="arithmatex">\(R = 40\text{ 次/(台·h)}\)</span>、<span class="arithmatex">\(\text{IPK} = 25\)</span>、<span class="arithmatex">\(\tau = 90\text{ s}\)</span>、SLA 要求 <span class="arithmatex">\(P(W &gt; 15\text{ s}) \le 5\%\)</span>，每名坐席综合人力成本 <code>24 USD/h</code>：</p>
+<ol>
+<li><strong>车队总话务强度</strong>：<span class="arithmatex">\(A = 60 \times 40 \times (25/1000) \times (90/3600) = \mathbf{1.50\text{ Erlang}}\)</span>。</li>
+<li><strong>如果只配 <span class="arithmatex">\(K = 2\)</span> 名坐席（1:30）</strong>：<span class="arithmatex">\(\rho = 0.75\)</span>，代入得 <span class="arithmatex">\(P_{\text{queue}} \approx 64.3\%\)</span>，<span class="arithmatex">\(P(W &gt; 15\text{ s}) = 64.3\% \times e^{-0.5 \times 15/90} \approx \mathbf{59.2\%}\)</span>——现场一半以上的异常都在干等，直接崩盘！</li>
+<li><strong>配 <span class="arithmatex">\(K = 3\)</span> 名坐席（1:20）</strong>：<span class="arithmatex">\(P(W &gt; 15\text{ s}) \approx \mathbf{18.6\%}\)</span>，依然远超 5% 红线。</li>
+<li><strong>配 <span class="arithmatex">\(K = 4\)</span> 名坐席（1:15）</strong>：<span class="arithmatex">\(P(W &gt; 15\text{ s}) = \mathbf{4.92\%} \le 5\%\)</span>，恰好达标！</li>
+<li><strong>单任务远程人力摊销成本</strong>：全车队每小时产出 <span class="arithmatex">\(60 \times 40 = 2{,}400\)</span> 次任务，4 名坐席花费 <span class="arithmatex">\(4 \times 24 = 96\text{ USD/h}\)</span>，摊到每次任务仅 <strong><code>0.0400 USD/次</code></strong>！如果模型继续迭代把 IPK 从 25 压到 7，坐席可再缩减到 <span class="arithmatex">\(K=2\)</span>（人机比冲到 <code>1:30</code>），运维毛利立刻转正。</li>
+</ol>
+<hr />
+<h3 id="3-t0-t1-t2-d5">3. 渐进式自主（<code>T0 / T1 / T2</code>）与 D5 环形缓冲回流闭环</h3>
+<p>真实商业部署绝不是“上线第一天就全自主”，而是像 1X 等团队采用的三档<strong>渐进式自主（Progressive Autonomy）</strong>，按 <strong>「任务簇 × 站点」</strong> 独立定档（新任务、新站点、新本体一律从 <code>T0</code> 起步）：</p>
+<p><img alt="渐进式自主：T0 / T1 / T2 档位、晋降档门与数据回流" src="../figures/18-progressive-autonomy-tiers.png" /></p>
+<table>
+<thead>
+<tr>
+<th>档位</th>
+<th>控制权与人机比</th>
+<th>现场产出数据</th>
+<th>训练用途</th>
+<th>回坞上传策略</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>T0</code> 全遥操</strong></td>
+<td>1:1 操作员全程示教（本地站或低时延远程）</td>
+<td>完整演示 episode（动作真值）</td>
+<td>物理对齐集 · BC 后训练</td>
+<td>全量上传</td>
+</tr>
+<tr>
+<td><strong><code>T1</code> 共享自主</strong></td>
+<td>策略自主执行，<code>1:N</code> 远程坐席池监看；OOD 二级或主动接管</td>
+<td><strong>黄金干预段</strong>（触发点前后 <code>[-30 s, +60 s]</code>）</td>
+<td><strong>DAgger / RECAP / 残差 RL</strong></td>
+<td>干预段 100% 最高优先级</td>
+</tr>
+<tr>
+<td><strong><code>T2</code> 全自主</strong></td>
+<td>策略独立运行，远程坐席仅抽检与告警待命</td>
+<td>自主 rollout + 成败标记 + OOD 事件</td>
+<td>车队 RL · 成败条件化 · 负样本</td>
+<td>失败/OOD 优先，成功抽样 20%</td>
+</tr>
+</tbody>
+</table>
+<p>每台部署机器人都内嵌 <strong>D5 车队回流录制器</strong>（固件规范，而非新增传感器）：
+- <strong>内存 <code>5 min</code> 高码率环形缓冲</strong>：平时不把海量重复成功画面直接灌满云端带宽；一旦 <code>10 Hz</code> 隐状态 OOD 探针越阈、远程坐席按下接管键或任务失败，立刻在 <code>&lt; 2 s</code> 内把触发点前 <strong><code>-30 s</code></strong>（完整暴露策略怎样一步步滑向分布外）到后 <strong><code>+60 s</code></strong>（完整记录远程操作员怎样把现场救回正轨）固化成不可变 MCAP 片段，重叠窗口自动合并。
+- <strong>晋档门（全部通过才升档）</strong>：① 评测集 95% Wilson 下界过线（例如 <code>T1 → T2</code> 要求 96/100 成功，下界 <code>90.16% ≥ 90%</code>）；② 内部干预率 IPK 连续 <span class="arithmatex">\(N=2\)</span> 周低于档线（如 <code>T2</code> 要求 <span class="arithmatex">\(\le 10\)</span>）；③ 部署检查单通过（延迟预算、安全过滤器、OOD 阈值与当前 <code>dataset_version</code> 严格同源）；④ <strong>新 checkpoint 严禁直接继承上一版的 <code>T2</code> 档位</strong>，必须先在 <code>T1</code> 复核。
+- <strong>自动降档与隐私披露</strong>：若某站点接管率<strong>周环比恶化超过 <code>30%</code></strong> 或成功率跌破红线，自动降一档并触发 Stage D 经验后训练与下一章的 <code>⑨ 回流诊断闭环</code>；在家庭或商业开放空间发生远程介入时，机上必须强制开启<strong>实时脱敏（未脱敏帧不出机）+ 地理禁入区（Geofence）+ 硬件级在场声光披露（<code>/event/presence_disclosure</code>，胸前灯环亮起明确告知周围人员此刻有远程坐席在线）</strong>。</p>
+<h4 id="_2">实际工程场景代码片段</h4>
+<pre><code class="language-python">from ch18_remote_intervention import (
+    RingBufferFreezer,
+    TriggerEvent,
+    evaluate_tier_transition,
+    min_operators_for_sla,
+)
+
+# 1. 核算 60 台门店车队在 IPK=25 时的最小并发远程坐席数
+sla = min_operators_for_sla(
+    num_robots=60, ipk=25.0, tasks_per_robot_hour=40.0,
+    handle_sec=90.0, max_wait_sec=15.0, max_exceed_prob=0.05,
+)
+print(f&quot;K={int(sla['min_operators'])}, 1:{sla['fan_out_ratio']:.0f}, P(&gt;15s)={sla['p_wait_exceed']*100:.2f}%&quot;)
+
+# 2. 合并相邻 OOD (100s) 与远程接管 (135s) 触发事件为统一 [-30s, +60s] 上传窗口
+wins = RingBufferFreezer().freeze_windows(
+    [TriggerEvent(100.0, &quot;ood&quot;), TriggerEvent(135.0, &quot;intervention&quot;)],
+    episode_duration_sec=300.0,
+)
+print(&quot;固化窗口:&quot;, wins[0])  # [70.0s, 195.0s], priority=1.0 (intervention)
+
+# 3. 判定是否允许从 T1 晋档 T2
+print(evaluate_tier_transition(&quot;T1&quot;, 96, 100, [8.5, 7.2], 8.5, 7.2, checklist_passed=True)[&quot;action&quot;])
+</code></pre>
+<hr />
+<h3 id="4-1n">4. 交互动画：渐进式自主定档与 1:N 远程坐席调度台</h3>
+<p><img alt="渐进式自主与 1:N 远程坐席台" src="../animations/18-progressive-autonomy-and-fleet-desk.gif" /></p>
+<p>👉 <a href="../animations/18-progressive-autonomy-and-fleet-desk.html">打开交互动画：调节网络 RTT 与并发坐席数 K，体验 T0–T2 晋降档与 Erlang-C 排队</a></p>
+<hr />
+<h2 id="_3">练习与作答记录</h2>
+<h3 id="1_1">题 1（概念判断）</h3>
+<p>某团队把 50 台双臂机器人部署到异地门店，公网平均 RTT 为 <code>210 ms</code>、抖动 <code>25 ms</code>。工程师坚持让远程操作员戴 VR 头显做 100 Hz 连续位置遥操作救场，结果操作员频繁撞翻桌面餐具。请用本章公式解释原因并给出工程改法。</p>
+<details>
+<summary>参考作答要点</summary>
+<ol>
+<li>有效往返时延 <span class="arithmatex">\(\text{RTT}_{\text{eff}} = 210 + 2 \times 25 = 260\text{ ms}\)</span>，远超连续遥操作稳定边界 <code>150 ms</code>。人手看到画面并做出修正时已经落后 <code>0.26 s</code>，必然触发过冲振荡。</li>
+<li>改法：自动降级为<strong>「端侧阻抗安全锁位 + 远程航点/抓取点指派」</strong>，操作员只需在视频帧里点选抓取点或重排子任务，由机上底层控制环闭环执行；同时配置 <code>200 ms</code> 心跳看门狗防断网失控。</li>
+</ol>
+</details>
+<h3 id="2">题 2（手算排班）</h3>
+<p>若某车队规模翻倍到 <span class="arithmatex">\(M = 120\)</span> 台（其余条件不变：每台 40 任务/h、单次远程处置 90 s），但模型迭代把干预率 IPK 从 <code>25</code> 降到了 <code>12.5</code>。请问车队总话务强度 <span class="arithmatex">\(A\)</span> 变了吗？并发坐席数 <span class="arithmatex">\(K\)</span> 是否需要跟着翻倍？</p>
+<details>
+<summary>参考作答要点</summary>
+<p><span class="arithmatex">\(A = 120 \times 40 \times (12.5/1000) \times (90/3600) = 1.50\text{ Erlang}\)</span>，总话务强度与 60 台、IPK=25 时完全相同！因此仍只需 <strong><span class="arithmatex">\(K = 4\)</span> 名坐席</strong>即可把 <span class="arithmatex">\(P(W &gt; 15\text{ s})\)</span> 压在 <code>4.92%</code>，人机比直接从 <code>1:15</code> 翻倍到 <strong><code>1:30</code></strong>，单任务远程人力摊销成本减半到 <strong><code>0.0200 USD/次</code></strong>。</p>
+</details>
+<h3 id="3">题 3（治理纪律）</h3>
+<p>为什么新训出的 checkpoint 在离线评测集上分数更高，系统仍然禁止它直接继承上一版的 <code>T2 全自主</code> 档位？</p>
+<details>
+<summary>参考作答要点</summary>
+<p>离线评测集无法覆盖现场所有的隐性分布偏移（如新一批耗材反光、机械臂热衰减、传感器轻微移位）。新 checkpoint 必须先降入 <strong><code>T1 共享自主</code></strong> 在远程坐席监看下跑过复核周期、确认真实 IPK 未恶化且无新型 OOD 失败模式后，才能重新晋升 <code>T2</code>。</p>
+</details>
+<hr />
+<h2 id="_4">本章口诀</h2>
+<blockquote>
+<p><strong>百五遥操五百航，两百断联硬急停；</strong><br><br />
+<strong>排队坐席算爱尔，前三十后六十金；</strong><br><br />
+<strong>三档晋升看下界，周涨三成退一程。</strong></p>
+</blockquote>
+<h2 id="_5">本章复习卡片</h2>
+<ul>
+<li><code>DP52</code> · 跨网远程介入三档时延边界与 <code>200 ms</code> 心跳停机</li>
+<li><code>DP53</code> · <code>1:N</code> 远程坐席池 Erlang-C 排队与单任务成本算账</li>
+<li><code>DP54</code> · 渐进式自主 <code>T0 / T1 / T2</code> 晋降档门与 <code>[-30 s, +60 s]</code> 环形缓冲截窗</li>
+</ul>
+<hr />
+<h2 id="_6">附录 · 延伸阅读</h2>
+<h3 id="_7">推荐资料</h3>
+<ul>
+<li>★ <strong>1X Technologies</strong>《Three Tiers of Autonomy &amp; Expert Mode》官方文档：渐进式三档自主与家庭远程在场披露的工程范例。</li>
+<li>★ <strong>Dyna Robotics</strong>《Scaling Customer Deployments》（2026）：生产车队内存环形缓冲触发提升为可回放 episode、本地先落盘再异步上传的实操架构。</li>
+<li><strong>Luo et al. (2025)</strong> <em>HIL-SERL</em>（arXiv:2410.21845）：人在环在线纠错与自动复位控制器。</li>
+<li><strong>本地规范对照</strong>：runtime-and-deployment.md §2–§5、capture-devices-design.md §5（D5 车队回流录制器）。</li>
+</ul>
+<h3 id="_8">本章用到的数学原理与公式清单</h3>
+<ol>
+<li><strong>有效往返时延</strong>：<span class="arithmatex">\(\text{RTT}_{\text{eff}} = \text{RTT} + 2\,\sigma_{\text{jitter}}\)</span></li>
+<li><strong>车队话务强度（Erlang）</strong>：<span class="arithmatex">\(A = M \cdot R \cdot \dfrac{\text{IPK}}{1000} \cdot \dfrac{\tau}{3600}\)</span></li>
+<li><strong>Erlang-C 等待超限概率</strong>：<span class="arithmatex">\(P(W &gt; t_{\max}) = P_{\text{queue}}\cdot \exp\!\left(-(K - A)\dfrac{t_{\max}}{\tau}\right)\)</span></li>
+<li><strong>95% Wilson 置信下界</strong>：<span class="arithmatex">\(p_{\text{LB}} = \dfrac{\hat p + \frac{z^2}{2n} - z\sqrt{\frac{\hat p(1-\hat p) + z^2/(4n)}{n}}}{1 + z^2/n}\)</span></li>
+</ol><nav class="pager"><a href="17-dexterous-real-world-eval-protocol.html">← 17 · 灵巧手真机评测协议：分阶段进度、力安全与百次热衰减</a><a href="19-mining-synthesis-and-diagnostic-loop.html">19 · 片段级挖掘、跨源合成与三分支回流诊断闭环 →</a></nav>
+</main></div>
+<footer>来自个人学习仓库的对话讲义，含练习作答记录。源码：<a href="https://github.com/wikieden/embodied-data-pipeline">github.com/wikieden/embodied-data-pipeline</a>。更多讲义书：<a href="https://wikieden.github.io/ai-books/">Physical AI 0-1-♾️（合集）</a><br>联系与合作：<a href="mailto:wikieden@gmail.com">wikieden@gmail.com</a>（讲义勘误与建议、课程 / 企业内训、内容合作与转载授权）· 赞助请发邮件联系</footer>
+<script>(function(){var d=document.documentElement,K=["s","m","l","xl"];
+function save(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}
+var s=document.getElementById("ab-theme");if(s){s.value=d.dataset.theme||"";s.onchange=function(){if(s.value)d.dataset.theme=s.value;else delete d.dataset.theme;save("ab-theme",s.value)}}
+document.querySelectorAll("[data-fs-step]").forEach(function(b){b.onclick=function(){var i=K.indexOf(d.dataset.fs||"m")+(+b.dataset.fsStep);i=Math.max(0,Math.min(K.length-1,i));d.dataset.fs=K[i];save("ab-fs",K[i])}});
+var nb=document.getElementById("nav-toggle"),side=document.querySelector("nav.side");if(nb&&side){nb.onclick=function(){side.classList.toggle("open")}}
+var cur=side&&side.querySelector(".cur");if(cur)cur.scrollIntoView({block:"center"});
+})();</script>
+</body></html>

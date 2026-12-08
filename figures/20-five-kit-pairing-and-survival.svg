@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="325" viewBox="0 0 760 325">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="bold">20 · 五件套采集装备 + 环境事件流配对矩阵 与 F6 硬件换代存活架构</text>
+<text x="16.0" y="315.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">设备只为控制点服务；主动作存相机系相对位姿 + 多视图兼容投影，末端从二指升多指旧数据照样复用</text>
+<rect x="18.0" y="48.0" width="366.0" height="238.0" rx="10" fill="#e0ecff" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="5 4" opacity="0.55"/>
+<text x="28.0" y="66.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#2563eb" text-anchor="start" font-weight="bold">D1–D5 五件套 + 第六源事件流 与核心配对校准</text>
+<rect x="32.0" y="74.0" width="338.0" height="34.0" rx="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.4" opacity="1"/>
+<text x="201.0" y="93.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.8" fill="#1f2937" text-anchor="middle" font-weight="bold">D1 同构手持/穿戴器：device 轨主力 · 硬件真值+力/触觉</text>
+<rect x="32.0" y="114.0" width="338.0" height="34.0" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4" opacity="1"/>
+<text x="201.0" y="133.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.8" fill="#1f2937" text-anchor="middle" font-weight="bold">D2 受控头戴参考套件：human 轨时钟源 · 与 D1 同戴标定汇率</text>
+<rect x="32.0" y="154.0" width="338.0" height="34.0" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4" opacity="1"/>
+<text x="201.0" y="173.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.8" fill="#1f2937" text-anchor="middle" font-weight="bold">D3 手机众包套件：零硬件成本 · 端上强制脱敏 · 场景扫描</text>
+<rect x="32.0" y="194.0" width="338.0" height="34.0" rx="8" fill="#e0ecff" stroke="#2563eb" stroke-width="1.4" opacity="1"/>
+<text x="201.0" y="213.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.8" fill="#1f2937" text-anchor="middle" font-weight="bold">D4 高频遥操站 / D5 车队固件：robot 轨对齐锚 + [-30s,+60s] 干预段</text>
+<rect x="32.0" y="234.0" width="338.0" height="34.0" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4" opacity="1"/>
+<text x="201.0" y="253.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.8" fill="#1f2937" text-anchor="middle" font-weight="bold">E6 环境/智能设备事件流：门磁/称重/程序进度 → 零人工奖励标签</text>
+<rect x="400.0" y="48.0" width="342.0" height="238.0" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4" stroke-dasharray="5 4" opacity="0.55"/>
+<text x="410.0" y="66.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#16a34a" text-anchor="start" font-weight="bold">F6 硬件换代存活度：防本体升级导致数据报废</text>
+<rect x="416.0" y="78.0" width="310.0" height="62.0" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4" opacity="1"/>
+<text x="571.0" y="105.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#1f2937" text-anchor="middle" font-weight="bold">反面教材：只存关节角 q_joint</text>
+<text x="571.0" y="119.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.3" fill="#4b5563" text-anchor="middle" font-weight="normal">夹爪换多指手或臂长微调 → 历史万小时数据直接归零！</text>
+<rect x="416.0" y="152.0" width="310.0" height="56.0" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4" opacity="1"/>
+<text x="571.0" y="176.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.2" fill="#1f2937" text-anchor="middle" font-weight="bold">正确存法：相机系相对末端 + 原始编码器双视图</text>
+<text x="571.0" y="190.1" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.2" fill="#4b5563" text-anchor="middle" font-weight="normal">主视图 = ΔT_cam(6D) + 开合/对捏投影；关节角作次级视图</text>
+<rect x="416.0" y="220.0" width="310.0" height="52.0" rx="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.4" opacity="1"/>
+<text x="571.0" y="242.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.2" fill="#1f2937" text-anchor="middle" font-weight="bold">开环物理回放门（Physical Replay Gate）</text>
+<text x="571.0" y="256.1" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.2" fill="#4b5563" text-anchor="middle" font-weight="normal">同构采集器轨迹在目标真机开环复现成功率 ≥ 90% 才准量产</text>
+</svg>

@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>20 · 数据采集方案应用：五件套配型、七因子约束与多场景落地全案 · 具身数据采集与管线</title>
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
+<style>:root{--bg:#fbfbfa;--fg:#1f2328;--mute:#5d6470;--line:#e3e5e8;--card:#fff;--acc:#2f6fdf;--code:#f2f3f5;--quote:#f4f6fa;--fs:16px}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#15181d;--fg:#e4e7ec;--mute:#9aa3b2;--line:#2c323b;--card:#1c2026;--acc:#7aa7ff;--code:#22272f;--quote:#1b2029}}
+:root[data-theme="light"]{--bg:#fbfbfa;--fg:#1f2328;--mute:#5d6470;--line:#e3e5e8;--card:#fff;--acc:#2f6fdf;--code:#f2f3f5;--quote:#f4f6fa}
+:root[data-theme="dark"]{--bg:#15181d;--fg:#e4e7ec;--mute:#9aa3b2;--line:#2c323b;--card:#1c2026;--acc:#7aa7ff;--code:#22272f;--quote:#1b2029}
+:root[data-theme="sepia"]{--bg:#f6efe1;--fg:#3b3127;--mute:#7a6a58;--line:#e2d6bf;--card:#fbf6ec;--acc:#a0522d;--code:#ece2cd;--quote:#efe5d2}
+:root[data-theme="green"]{--bg:#e3eddf;--fg:#22301f;--mute:#566650;--line:#c9d8c3;--card:#eef5eb;--acc:#2e7d4f;--code:#d6e4d0;--quote:#dae7d5}
+:root[data-theme="navy"]{--bg:#0f1a2b;--fg:#dde6f3;--mute:#93a4bd;--line:#23324a;--card:#15233a;--acc:#6cc4ff;--code:#1a2a44;--quote:#16243b}
+:root[data-fs="s"]{--fs:15px}
+:root[data-fs="m"]{--fs:16px}
+:root[data-fs="l"]{--fs:18px}
+:root[data-fs="xl"]{--fs:20px}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:var(--fs)/1.75 -apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif}
+a{color:var(--acc)}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header.top .in{max-width:860px;margin:0 auto;padding:10px 16px;display:flex;gap:6px 16px;align-items:center;flex-wrap:wrap;font-size:14px}
+header.top .brand{font-weight:600;color:var(--fg);text-decoration:none;margin-right:auto}
+header.top a{text-decoration:none}
+.prefs{display:inline-flex;gap:4px;align-items:center}
+.prefs button,.prefs select,#nav-toggle{font:inherit;font-size:13px;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:2px 8px;cursor:pointer}
+main{max-width:860px;margin:0 auto;padding:24px 16px 72px;overflow-wrap:anywhere}
+h1{font-size:1.75em;line-height:1.35;margin:8px 0 16px} h2{font-size:1.375em;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)} h3{font-size:1.125em;margin:28px 0 8px}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1180px;margin:0 auto}
+.layout main{margin:0;max-width:880px}
+nav.side{position:sticky;top:49px;align-self:start;max-height:calc(100vh - 49px);overflow-y:auto;padding:20px 8px 40px 16px;border-right:1px solid var(--line);font-size:14px;line-height:1.5}
+nav.side .h{font-weight:600;color:var(--mute);margin:4px 8px 8px;font-size:13px}
+nav.side a{display:block;padding:5px 8px;border-radius:6px;color:var(--fg);text-decoration:none}
+nav.side a:hover{background:var(--code)} nav.side a.cur{background:var(--quote);color:var(--acc);font-weight:600}
+nav.side a .n{color:var(--mute);margin-right:6px;font-variant-numeric:tabular-nums}
+#nav-toggle{display:none}
+@media (max-width:960px){.layout{display:block} nav.side{display:none;position:fixed;z-index:6;top:49px;left:0;bottom:0;width:min(300px,85vw);max-height:none;background:var(--bg);box-shadow:2px 0 12px rgba(0,0,0,.2)} nav.side.open{display:block} #nav-toggle{display:inline-block}}
+.run{display:flex;flex-wrap:wrap;align-items:center;gap:4px 0;margin:4px 0 12px}
+.run details{flex-basis:100%;margin:6px 0 0;font-size:.94em}
+img{max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff}
+blockquote{margin:16px 0;padding:10px 16px;background:var(--quote);border-left:3px solid var(--acc);border-radius:4px;color:var(--mute)}
+blockquote p{margin:4px 0}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.9em}
+pre{background:var(--code);padding:12px 14px;border-radius:8px;overflow-x:auto} pre code{padding:0;background:none}
+table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%;margin:12px 0;font-size:.94em}
+th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{background:var(--code)}
+details{border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin:8px 0;background:var(--card)}
+details[open]{padding-bottom:10px} summary{cursor:pointer;color:var(--acc);font-weight:500}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.btn{display:inline-block;margin:4px 8px 4px 0;padding:6px 14px;border:1px solid var(--acc);border-radius:999px;text-decoration:none;font-size:14px}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:16px 0}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;color:inherit;text-decoration:none}
+.card:hover{border-color:var(--acc)} .card img{border:0;border-bottom:1px solid var(--line);border-radius:0;aspect-ratio:16/10;object-fit:contain;width:100%}
+.card .no{color:var(--mute);font-size:13px;padding:8px 12px 0} .card .t{padding:0 12px 12px;font-weight:500;line-height:1.5}
+.lead{font-size:1.06em;color:var(--mute)}
+footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font-size:13px}
+</style>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"],["$$","$$"]],processEscapes:true,processEnvironments:true}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+</head><body>
+<header class="top"><div class="in">
+<button type="button" id="nav-toggle" aria-label="打开章节列表">☰ 章节</button><a class="brand" href="../index.html">具身数据采集与管线</a>
+<a href="../lessons/index.html">讲义目录</a>
+<a href="../animations/index.html">动画</a>
+<a href="../review.html">复习卡片</a>
+<a href="../lessons/appendix-glossary.html">缩写表</a>
+<a href="https://wikieden.github.io/ai-books/glossary.html">全局词汇</a>
+<a href="https://wikieden.github.io/ai-books/">← 全部讲义书</a>
+<span class="prefs" title="字号与主题"><button type="button" data-fs-step="-1" aria-label="字号变小">A−</button><button type="button" data-fs-step="1" aria-label="字号变大">A+</button><select id="ab-theme" aria-label="主题色"><option value="">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option><option value="sepia">米黄护眼</option><option value="green">豆沙绿护眼</option><option value="navy">夜蓝</option></select></span>
+</div></header>
+<div class="layout"><nav class="side" aria-label="章节"><div class="h">具身数据采集与管线</div><a href="index.html">讲义目录</a><a href="01-data-flywheel-and-tracks.html"><span class="n">1</span>01 · 具身数据飞轮全景与四轨架构</a><a href="02-capture-devices-and-isomorphism.html"><span class="n">2</span>02 · 采集设备构型学：手持夹爪、穿戴手套与外骨骼灵巧手</a><a href="03-teleop-takeover-and-sim-amplification.html"><span class="n">3</span>03 · 真机遥操作、接管打点与仿真增殖</a><a href="04-clock-domains-and-time-sync.html"><span class="n">4</span>04 · 多流时间基准与跨时钟域同步</a><a href="05-onboard-recorder-and-mcap-storage.html"><span class="n">5</span>05 · 机上录制端与 MCAP 采集态容器</a><a href="06-ingest-and-lerobot-v3-schema.html"><span class="n">6</span>06 · 入湖流水线（Ingest）与 LeRobotDataset v3 训练态映射</a><a href="07-cascaded-qc-and-cleaning-gates.html"><span class="n">7</span>07 · 级联质量门与清洗算法选型</a><a href="08-subtask-segmentation-and-pseudo-labels.html"><span class="n">8</span>08 · 子任务分割、事后分层标注与人类视频伪标签工厂</a><a href="09-dedup-rebalancing-and-leakage-guard.html"><span class="n">9</span>09 · 向量去重、四轴多样性再平衡与防评测泄漏</a><a href="10-industry-recipes-and-data-model-tiers.html"><span class="n">10</span>10 · 数据怎么喂模型：业界预训练配方分歧与收敛</a><a href="11-mixing-laws-scaling-fitter-and-fleet-loop.html"><span class="n">11</span>11 · 配比律、缩放拟合器与四阶段训练及真机回流</a><a href="12-eval-audit-and-ecosystem.html"><span class="n">12</span>12 · 评测协议、厂商数字审计与开源数据生态总复盘</a><a href="13-dexterous-hand-hardware-and-control.html"><span class="n">13</span>13 · 灵巧手构型、传动非线性与接触阻抗控制</a><a href="14-dexterous-data-collection-and-qc.html"><span class="n">14</span>14 · 灵巧手数据采集、对捏重定向与专属质检门</a><a href="15-dexterous-model-adaptation-and-rl.html"><span class="n">15</span>15 · 灵巧手跨本体模型适配与触觉闭环后训练</a><a href="16-dexterous-sim-eval-and-calibration.html"><span class="n">16</span>16 · 灵巧手仿真评测：接触物理失真、迟滞注入与探针校准</a><a href="17-dexterous-real-world-eval-protocol.html"><span class="n">17</span>17 · 灵巧手真机评测协议：分阶段进度、力安全与百次热衰减</a><a href="18-remote-intervention-and-progressive-autonomy.html"><span class="n">18</span>18 · 远程介入、渐进式自主定档与车队坐席调度</a><a href="19-mining-synthesis-and-diagnostic-loop.html"><span class="n">19</span>19 · 片段级挖掘、跨源合成与三分支回流诊断闭环</a><a href="20-collection-scheme-applications.html" class="cur"><span class="n">20</span>20 · 数据采集方案应用：五件套配型、七因子约束与多场景落地全案</a><a href="appendix-glossary.html">附录 · 缩写与术语表</a></nav><main>
+<h1 id="20">20 · 数据采集方案应用：五件套配型、七因子约束与多场景落地全案</h1><div class="run"><a class="btn" href="../animations/20-collection-scheme-planner.html">▶ 打开本章可交互动画</a><a class="btn" href="https://colab.research.google.com/github/wikieden/embodied-data-pipeline/blob/main/code/notebooks/ch20_scheme_applications.ipynb" target="_blank" rel="noopener">在 Colab 运行本章代码</a><a class="btn" href="../code/notebooks/ch20_scheme_applications.ipynb" download>下载 notebook</a><details><summary>本地运行</summary><pre><code>git clone https://github.com/wikieden/embodied-data-pipeline
+cd embodied-data-pipeline/code/notebooks
+pip install jupyterlab torch numpy
+jupyter lab ch20_scheme_applications.ipynb</code></pre><p>也可以下载后直接用 VS Code 打开 .ipynb 运行。需要 GPU 的章节在 Colab 里选「代码执行程序 → 更改运行时类型 → GPU」。</p></details></div>
+<blockquote>
+<p><strong>本章回答</strong>：回到真实业务现场，「选采集设备」为什么本质上是在替训练算法做选择？在五因子之外，为什么必须补上 <strong><code>F6 硬件换代存活度</code></strong> 和 <strong><code>F7 遮挡/恶劣工况抗干扰</code></strong>？<code>D1–D5</code> 五件套装备加「环境设备事件流」怎样组合成配对校准矩阵？面对<strong>结构化产线、商业柔顺织物/餐饮站点、开放家庭服务、高自由度灵巧研发</strong>四大真实场景，怎样配型、算 ROI 并按<strong>数据门（<code>P-α → P-β → P-γ</code>）</strong>稳步推进？</p>
+<p>讲解日期：2026-12-08 · <a href="../lessons/19-mining-synthesis-and-diagnostic-loop.html">← 上一章：19 片段级挖掘、跨源合成与三分支诊断闭环</a> · <a href="../lessons/index.html">目录</a></p>
+<p>本章缩写：UMI（Universal Manipulation Interface：通用 / 操作 / 接口）、VIO（Visual-Inertial Odometry：视觉 / 惯性 / 里程计）、IoT（Internet of Things：物联 / 网）、ROI（Return on Investment：投资 / 回报 / 率）、BOM（Bill of Materials：物料 / 清单）、WAM（World-Action Model：世界 / 动作 / 模型）、TCP（Tool Center Point：工具 / 中心 / 点）</p>
+</blockquote>
+<hr />
+<h2 id="_1">讲解</h2>
+<h3 id="1">1. 选采集设备 = 替训练算法做选择：从五因子升级到实战七因子</h3>
+<p>在 <a href="../lessons/02-capture-devices-and-isomorphism.html">第 02 章</a> 里，我们用五因子（<code>F1</code> 观测同构、<code>F2</code> 动作真值、<code>F3</code> 力/接触、<code>F4</code> 规模经济、<code>F5</code> 任务广度）对比了不同硬件。但一旦把采集方案推向真实商用落地，还有两个足以决定<strong>百万元数据资产会不会一夜报废</strong>的实战因子必须补齐：</p>
+<table>
+<thead>
+<tr>
+<th>新增因子</th>
+<th>核心追问</th>
+<th>对数据架构与训练算法的硬约束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>F6</code> 硬件换代存活度</strong></td>
+<td>当机器人从二指夹爪升级成三指两节同构手或换臂长时，历史几万小时数据还能不能用？</td>
+<td><strong>只存关节角 → 换代即报废！</strong> 必须把<strong>相机系相对末端位姿 <span class="arithmatex">\(\Delta T_{\text{cam}}\)</span> + 归一化开合度/对捏投影</strong>作为主存储视图，关节角只做次级视图；新多指手同时导出「拇-食指尖间距 → 二指开合度」兼容视图，实现跨代双向复用</td>
+</tr>
+<tr>
+<td><strong><code>F7</code> 工况抗干扰适配度</strong></td>
+<td>面对<strong>湿布遮挡人手、满视野移动布料、筒内暗光深处</strong>时，设备还能稳定出有效数据吗？</td>
+<td>人手大半被布遮住时，纯视频 3D 手姿估计通过率雪崩；鱼眼对着移动织物时 VIO（Visual-Inertial Odometry：视觉 / 惯性 / 里程计）会剧烈漂移——必须改为<strong>同构硬件真值 + 朝外上方看静态环境的定位鱼眼</strong></td>
+</tr>
+</tbody>
+</table>
+<p>不同动作真值等级决定了数据只能喂给模型的哪一层——<strong>切忌把低可靠度伪动作直接灌进高精度动作头</strong>：
+- <strong>无标签人类视频</strong> → 视觉表征 / WAM（World-Action Model：世界 / 动作 / 模型）未来帧预测打底；
+- <strong>视觉伪动作</strong> → 预训练阶段按可靠性加权，绝不直接拿来做精细接触微调；
+- <strong>同构采集器硬件真值（<code>D1</code>）</strong> → 观测与动作同分布，可直接与遥操作混训进动作专家；
+- <strong>真机遥操作（<code>D4</code>）与车队干预段（<code>D5</code>）</strong> → 物理锚定（电机延迟、摩擦、限位）与 DAgger / RL 闭环。</p>
+<hr />
+<h3 id="2-d1d5">2. 五件套装备（<code>D1–D5</code>）+ 第六源「环境/设备事件流」与物理回放门</h3>
+<p>实战落地的采集体系不是“买一堆各自为战的玩具”，而是围绕三个核心控制点（<strong>① 真机校准评测、② 跨源汇率配对集、③ 低成本合规供给</strong>）搭建的<strong>五件套 + 第六源事件流</strong>：</p>
+<p><img alt="五件套采集装备与 F6 硬件换代存活架构" src="../figures/20-five-kit-pairing-and-survival.png" /></p>
+<ol>
+<li><strong><code>D1</code> 同构手持 / 穿戴采集器（<code>device</code> 轨主力）</strong>：直接复用目标机器人末端的同模具指尖零件、同款同位腕/掌相机与 <code>200 Hz</code> 夹持力/指宽编码器，并加可调阻尼把人手速度限制在机器人包络内。<strong>放量前唯一硬门槛是自变量式「开环物理回放门（Physical Replay Gate）」</strong>：把 <code>D1</code> 采出的轨迹直接发给目标真机开环回放，要求<strong>复现成功率 <span class="arithmatex">\(\ge 90\%\)</span>、视觉编码器特征距离 <span class="arithmatex">\(\le 0.25\)</span>、夹持力标定误差 <span class="arithmatex">\(\le 10\%\)</span></strong>。</li>
+<li><strong><code>D2</code> 受控场地头戴参考套件（<code>human</code> 轨时钟源）</strong>：双目全局快门 + 双 IMU + 同步脉冲输出口，做参考设计不盲目自建产线；它的核心价值是<strong>与 <code>D1</code> 同戴做配对采集</strong>，用真值标定“1 小时人类视频到底顶几小时真值”的换算汇率。</li>
+<li><strong><code>D3</code> Creator 手机众包套件（零硬件成本入口）</strong>：用户自有手机 + <code>&lt; 15 USD</code> 胸戴支架 + 端上强制脱敏 App（30 秒内即时返回手部可见率、曝光与抖动反馈，未脱敏帧永不出手机），铺开家庭与长尾场景广度。</li>
+<li><strong><code>D4</code> 高频遥操作站（<code>robot</code> 轨对齐锚）</strong>：VR 头显 + <code>≥200 Hz</code> 数据手套 + <code>≤10 ms</code> 接管脚踏 + 速度带节拍器（防操作员忽快忽慢引入有害速度多模态）。</li>
+<li><strong><code>D5</code> 车队回流录制器（固件规范）</strong>：见 <a href="../lessons/18-remote-intervention-and-progressive-autonomy.html">第 18 章</a>，部署现场自动捕获 <code>[-30 s, +60 s]</code> 黄金干预段。</li>
+<li><strong><code>E6</code> 环境与智能设备事件流（常被忽视的零人工标注金矿！）</strong>：在商业站点或智能家居场景里，洗衣机/烘干机/咖啡机/传送带的 IoT（Internet of Things：物联 / 网）状态（门开关、筒内负载称重、程序进度、故障码）以及台面筐体秤读数，按同一纳秒时间轴写入 MCAP（<code>/event/appliance/*</code>、<code>/signal/bin_weight_*</code>），直接产出<strong>零人工成本的子任务边界、防漏件对账与 RL 奖励信号</strong>！</li>
+</ol>
+<hr />
+<h3 id="3-p-p-p-">3. 四大典型行业场景的采集方案配型与 <code>P-α → P-β → P-γ</code> 数据门</h3>
+<p>把公开商用落地案例（Figure BMW 汽车工位、Skild Foxconn 电子装配与日本商业厨房试点、Dyna 鼎泰丰餐巾折叠与 Monster Laundry 商业洗衣房、Sunday 家庭叠衣、1X 家庭部署；具体业务数字均标 <code>⚠️ 厂商自报</code>）放进七因子框架，四大场景的最优采集方案一目了然：</p>
+<p><img alt="四大行业场景采集方案配型与 P-α/β/γ 数据门演进" src="../figures/20-scenario-application-matrix.png" /></p>
+<table>
+<thead>
+<tr>
+<th>行业场景</th>
+<th>核心物理痛点</th>
+<th>推荐采集方案配型</th>
+<th>关键商用验收口径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>① 结构化产线</strong>（汽车总装 / 3C 精密插装）</td>
+<td>高节拍、毫米级接触、不允许磕碰停线</td>
+<td><strong>工装夹具先消自由度</strong> + 少量精策划 <code>D4</code> 遥操（8–50 h）+ 触觉残差 RL + <code>D5</code> 异常截窗</td>
+<td>班次节拍与可用率（如 Figure BMW 单班 <code>&gt;99%</code> 放置，Skild 强调“准但慢 10 倍不可部署”）</td>
+</tr>
+<tr>
+<td><strong>② 半结构化商业站点</strong>（餐饮布草折叠 / 柔顺织物洗护）</td>
+<td>湿布/柔顺物严重遮手、缠绕、筒内暗光</td>
+<td><strong>弃纯视频伪动作</strong>，以 <strong><code>D1</code> 同构穿戴器为主力</strong> + 定位鱼眼朝外上方看环境 + <strong><code>E6</code> 称重/设备事件流</strong> + <code>D4</code> 10:1 物理锚</td>
+<td><strong>班次可交付吞吐 ROI 线</strong>（如 Dyna 鼎泰丰口径 <code>⚠️ 厂商自报</code>：18 h 班次 1,500 件门槛，95 件/h × 93% 合格 = 1,590 件越线）</td>
+</tr>
+<tr>
+<td><strong>③ 开放非结构化家庭</strong>（C 端长尾家务）</td>
+<td>户户不同、无法改造环境、强隐私红线</td>
+<td><strong>「B 端驻场赚精度与回流 + C 端 <code>D3</code> 脱敏众包铺广度」</strong>，用 <code>F6</code> 相机系相对位姿汇成同一条数据资产线</td>
+<td>留出家庭零样本泛化 + 端上 100% 脱敏 + 远程在场披露</td>
+</tr>
+<tr>
+<td><strong>④ 灵巧研发实验室</strong>（多指工具与手内操作）</td>
+<td>20+ DoF 重定向难、采集慢</td>
+<td>穿戴同构外骨骼 / 高频数据手套 + <strong>1:1 本体无任务 <code>play</code> 数据</strong>（按关节分箱与体素覆盖率验收，不看成功率）</td>
+<td>跨本体零/少样本迁移 + 百次循环热衰减验收（第 17 章）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>千万别按日历启动从零预训练，而要按「数据门」触发三阶段课程</strong>：
+- <strong><code>P-α</code>（外取开源基座后训练）</strong>：先用 100–150 h 遥操 + 数百小时 <code>D1</code> 同构真值微调开源基座（如 <span class="arithmatex">\(\pi_{0.5}\)</span> + VLM 大脑），用最快速度在商业站点跑通吞吐 ROI 与首批 <code>T1</code> 干预回流。
+- <strong><code>P-β</code>（自有 S 档预训练）</strong>：只有当「同构真值 + 第一视角视频 <span class="arithmatex">\(\ge 1{,}000\text{ h}\)</span>」<strong>且</strong>留出物体/站点泛化探针不过关时，才启动自有 S 档预训练，直到在留出评测上显著超过外取基座。
+- <strong><code>P-γ</code>（M 档 2–4B + WAM 未来帧开关）</strong>：累积 <code>5,000–10,000 h</code> 跨场景资产后升 M 档并打开未来帧联合预测开关，把无法可靠提伪动作的海量柔顺视频变成世界动力学先验，平滑扩展到开放家庭。</p>
+<h4 id="ch20_scheme_applicationspy">手算小数字例（与本章代码 <code>ch20_scheme_applications.py</code> 完全一致）</h4>
+<ol>
+<li><strong>七因子配型验证</strong>：在商业柔顺织物场景（<code>F1=0.22, F2=0.20, F3=0.16, F7=0.14</code> 高权重）下，<code>D5</code>（<code>4.534</code>）与 <code>D1</code> 同构穿戴器（<code>4.510</code>）远超纯手机众包 <code>D3</code>（<code>2.190</code>）；而在开放家庭场景（<code>F4=0.25, F5=0.25, F6=0.15</code>）下，<code>D3</code> 跃升至 <code>3.746</code> 与 <code>D1</code> 形成黄金互补。</li>
+<li><strong>F6 换代兼容投影</strong>：多指同构手测得拇指尖 <code>[0, 0, 0]</code> 与食指尖 <code>[0.036, 0.027, 0]</code>（间距 <span class="arithmatex">\(\sqrt{36^2+27^2} = 45\text{ mm}\)</span>），投影到满开度 <code>90 mm</code> 的二指夹爪视图中得到精确兼容开合度 <strong><code>0.500</code></strong>。</li>
+<li><strong>开环物理回放门</strong>：<code>D1</code> 采集 30 条轨迹在真机开环复现成功 28 条（<code>93.3% ≥ 90%</code>），视觉编码器 L2 距离 <code>0.18 ≤ 0.25</code>，夹持力误差 <code>6% ≤ 10%</code> → <strong>放行量产</strong>。</li>
+<li><strong>商业班次吞吐 ROI</strong>：单机节拍 <code>95 件/h</code> × 合格率 <code>93%</code> = <code>88.35 件/h</code> 可交付，18 h 班次产出 <strong><code>1,590.3 件 ≥ 1,500 件</code></strong> 越过商业 ROI 线！</li>
+</ol>
+<h4 id="_2">实际工程场景代码片段</h4>
+<pre><code class="language-python">import numpy as np
+from ch20_scheme_applications import (
+    check_physical_replay_gate,
+    evaluate_commercial_shift_roi,
+    evaluate_curriculum_stage_gate,
+    project_multifinger_to_gripper_view,
+    score_capture_kits_for_scenario,
+)
+
+print(&quot;商业柔顺场景 Top-2:&quot;, score_capture_kits_for_scenario(&quot;commercial_deformable&quot;)[:2])
+print(&quot;多指 45mm 对捏 → 二指兼容开合:&quot;,
+      project_multifinger_to_gripper_view(np.zeros(3), np.array([0.036, 0.027, 0.0]), 0.090))
+print(&quot;物理回放门:&quot;, check_physical_replay_gate(28, 30, visual_feature_l2=0.18, grip_force_calib_err=0.06))
+print(&quot;数据门阶段:&quot;, evaluate_curriculum_stage_gate(650.0, 550.0, generalization_probe_passed=False)[&quot;stage&quot;])
+print(&quot;班次 ROI:&quot;, evaluate_commercial_shift_roi(95.0, 0.93, 18.0, 1500.0))
+</code></pre>
+<hr />
+<h3 id="4-p-">4. 交互动画：采集方案七因子配型与 <code>P-α/β/γ</code> 数据门演进沙盘</h3>
+<p><img alt="采集方案七因子配型沙盘" src="../animations/20-collection-scheme-planner.gif" /></p>
+<p>👉 <a href="../animations/20-collection-scheme-planner.html">打开交互动画：切换四大行业场景，对比七因子装备评分、物理回放门与演进阶段</a></p>
+<hr />
+<h2 id="_3">练习与作答记录</h2>
+<h3 id="1_1">题 1（场景反例）</h3>
+<p>某团队做商业布草叠衣与装取项目，为了省硬件成本决定完全放弃同构手持器，只花低价采购 5,000 小时头戴人类叠衣视频提 3D 手姿伪动作直接微调动作头。请用本章七因子指出两个致命硬伤。</p>
+<details>
+<summary>参考作答要点</summary>
+<ol>
+<li><strong><code>F7</code> 遮挡失效</strong>：叠衣与翻找湿布时，人手大半被织物遮挡，纯视觉 3D 手姿估计通过率极低且缺失夹持力信号（<code>F3 = 1.0</code>），单件分离与捏起单层布极易失败；</li>
+<li><strong>动作真值错配</strong>：不可靠的视觉伪动作不能直接喂给动作头微调（会导致严重负迁移），人类视频应只做视觉/WAM 未来帧先验，动作真值必须由 <code>D1</code> 同构采集器与 <code>D4</code> 物理锚提供。</li>
+</ol>
+</details>
+<h3 id="2">题 2（资产保值）</h3>
+<p>团队第一代本体用二指夹爪，计划 9 个月后升级为三指两节同构手。为了保证前 9 个月采的数千小时数据不报废，在数据契约和采集器设计上必须提前埋哪两条设计？</p>
+<details>
+<summary>参考作答要点</summary>
+<ol>
+<li><strong>主动作存具身无关的相机系相对末端位姿 + 归一化开合度</strong>（<code>F6</code> 换代存活），关节角只做次级视图；</li>
+<li><strong>双视图兼容投影</strong>：两节手数据同步保留原始编码器读数，并导出“拇-食指尖对捏间距 → 二指开合度”的兼容视图，让两代硬件数据在预训练层双向通用。</li>
+</ol>
+</details>
+<h3 id="3">题 3（商业验收）</h3>
+<p>某站点机器人内部实验室评测成功率达到 <code>98%</code>，但客户拒收。经查客户现场节拍要求是 <code>18 h</code> 班次产出 <code>1,500</code> 件可交付品，而该机器人为了追求稳妥把速度调慢到 <code>60 件/h</code>（现场合格率 <code>92%</code>）。算一算差了多少，说明什么问题？</p>
+<details>
+<summary>参考作答要点</summary>
+<p>现场每班次可交付产出为 <span class="arithmatex">\(60 \times 0.92 \times 18 = \mathbf{993.6\text{ 件}}\)</span>，比 <code>1,500 件</code> ROI 门槛足足差了 <strong>506 件（-33.8%）</strong>！这印证了商用落地的铁律：<strong>客户为「可交付吞吐与 ROI」买单，而不是为实验室慢动作的高成功率买单</strong>。</p>
+</details>
+<hr />
+<h2 id="_4">本章口诀</h2>
+<blockquote>
+<p><strong>选机即选训练路，七因补齐存与抗；</strong><br><br />
+<strong>同构回放过九成，设备事件当奖励；</strong><br><br />
+<strong>商站赚锚家铺广，数据过门再升档。</strong></p>
+</blockquote>
+<h2 id="_5">本章复习卡片</h2>
+<ul>
+<li><code>DP58</code> · 实战七因子新增的 <code>F6 硬件换代存活度</code> 与 <code>F7 工况抗干扰</code></li>
+<li><code>DP59</code> · 同构采集器「开环物理回放门（<span class="arithmatex">\(\ge 90\%\)</span>）」与第六源环境设备事件流</li>
+<li><code>DP60</code> · 四大行业场景采集方案配型与按数据门触发的 <code>P-α → P-β → P-γ</code> 演进</li>
+</ul>
+<hr />
+<h2 id="_6">附录 · 延伸阅读</h2>
+<h3 id="_7">推荐资料</h3>
+<ul>
+<li>★ <strong>Dyna Robotics</strong>《Scaling Customer Deployments》（2026）：餐饮门店 18 h 班次 1,500 件可交付吞吐 ROI 门槛与现场质检落差复盘（<code>⚠️ 厂商自报</code>）。</li>
+<li>★ <strong>Skild AI</strong>《Reindustrial Revolution / Crossing 100M ARR》（2026）：工厂 → 商业站点 → 家庭分阶段部署观与电子产线节拍约束。</li>
+<li><strong>X Square Robot（自变量）</strong>：无本体采集器与真机 10:1 物理锚配比及开环物理回放门实践（<code>⚠️ 厂商自报</code>）。</li>
+<li><strong>本地规范对照</strong>：capture-devices-design.md（五件套 D1–D5 与配对矩阵）、research-commercial-deployments.md（五大厂商商用落地盘点）。</li>
+</ul>
+<h3 id="_8">本章用到的数学原理与公式清单</h3>
+<ol>
+<li><strong>七因子场景加权选型分</strong>：<span class="arithmatex">\(S(\text{kit}, \text{scene}) = \sum_{i=1}^{7} w_i(\text{scene})\cdot F_i(\text{kit})\)</span></li>
+<li><strong>多指对捏到二指兼容开合度投影</strong>：<span class="arithmatex">\(g_{\text{compat}} = \text{clip}\!\left(\dfrac{\|\mathbf{p}_{\text{thumb}} - \mathbf{p}_{\text{index}}\|_2}{W_{\max}},\, 0,\, 1\right)\)</span></li>
+<li><strong>商业班次可交付吞吐</strong>：<span class="arithmatex">\(Q_{\text{shift}} = R_{\text{cycle}} \cdot p_{\text{qual}} \cdot T_{\text{shift}}\)</span></li>
+</ol><nav class="pager"><a href="19-mining-synthesis-and-diagnostic-loop.html">← 19 · 片段级挖掘、跨源合成与三分支回流诊断闭环</a><span></span></nav>
+</main></div>
+<footer>来自个人学习仓库的对话讲义，含练习作答记录。源码：<a href="https://github.com/wikieden/embodied-data-pipeline">github.com/wikieden/embodied-data-pipeline</a>。更多讲义书：<a href="https://wikieden.github.io/ai-books/">Physical AI 0-1-♾️（合集）</a><br>联系与合作：<a href="mailto:wikieden@gmail.com">wikieden@gmail.com</a>（讲义勘误与建议、课程 / 企业内训、内容合作与转载授权）· 赞助请发邮件联系</footer>
+<script>(function(){var d=document.documentElement,K=["s","m","l","xl"];
+function save(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}
+var s=document.getElementById("ab-theme");if(s){s.value=d.dataset.theme||"";s.onchange=function(){if(s.value)d.dataset.theme=s.value;else delete d.dataset.theme;save("ab-theme",s.value)}}
+document.querySelectorAll("[data-fs-step]").forEach(function(b){b.onclick=function(){var i=K.indexOf(d.dataset.fs||"m")+(+b.dataset.fsStep);i=Math.max(0,Math.min(K.length-1,i));d.dataset.fs=K[i];save("ab-fs",K[i])}});
+var nb=document.getElementById("nav-toggle"),side=document.querySelector("nav.side");if(nb&&side){nb.onclick=function(){side.classList.toggle("open")}}
+var cur=side&&side.querySelector(".cur");if(cur)cur.scrollIntoView({block:"center"});
+})();</script>
+</body></html>

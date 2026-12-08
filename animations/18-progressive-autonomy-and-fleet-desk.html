@@ -1,0 +1,84 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>18 · 渐进式自主定档与 1:N 远程坐席调度台</title><link rel="stylesheet" href="anim.css"></head><body><main>
+<h1>18 · 渐进式自主定档与 1:N 远程坐席调度台</h1>
+<p class="sub">《具身数据采集与管线》第 18 章 · <a href="../lessons/18-remote-intervention-and-progressive-autonomy.html">回到讲义</a></p>
+<div class="row">
+  <button id="play">▶ 播放</button><button id="step">单步</button><button id="reset">重置</button>
+  <label>网络 RTT <input id="rtt" type="range" min="60" max="360" step="20" value="120"> <b id="rttV">120 ms</b></label>
+  <label>坐席数 K <input id="ops" type="range" min="2" max="6" step="1" value="4"> <b id="opsV">4 人</b></label>
+</div>
+<div class="panel"><svg id="svg" viewBox="0 0 700 275"></svg></div>
+<div class="stats">
+  <div class="stat"><div class="l">当前自主档位</div><div class="v" id="stTier">-</div></div>
+  <div class="stat"><div class="l">远程介入模式</div><div class="v" id="stMode">-</div></div>
+  <div class="stat"><div class="l">60 台车队排队 P(>15s)</div><div class="v" id="stWait">-</div></div>
+</div>
+<p class="note">拖动网络 RTT 与并发坐席人数 K：RTT 超过 150 ms 时必须从连续遥操降级为航点/语义辅助；随着模型从 T0 晋档到 T2，干预率 IPK 下降，1:15 坐席池排队概率跌破 5% 红线，环形缓冲仅优先回传 [-30 s, +60 s] 黄金窗口。</p>
+</main><script src="anim.js"></script><script>
+const svg=$('svg');
+const stages=[
+  {tier:'T0 全遥操', ipk:250, sr:58, desc:'冷启动：1:1 全程示教，全量回传 MCAP'},
+  {tier:'T1 共享自主 (初期)', ipk:55, sr:82, desc:'策略执行 + 1:N 远程监看，OOD 触发固化 [-30s,+60s]'},
+  {tier:'T1 共享自主 (收敛)', ipk:25, sr:91, desc:'RECAP + DAgger 迭代后 IPK 降至 25，K=4 达标'},
+  {tier:'T2 全自主 (达标)', ipk:7.2, sr:96, desc:'连续 2 周 IPK<10 且 Wilson>90%，成功轨迹仅抽样 20%'},
+  {tier:'自动降档 → T1', ipk:12.5, sr:88, desc:'周环比接管率 +73% > 30%！自动降档并触发 Stage D'},
+];
+let cur=0;
+function fact(n){let r=1;for(let i=2;i<=n;i++)r*=i;return r;}
+function erlangWait(ipk, K){
+  const A = 60 * 40 * (ipk/1000) * (90/3600);
+  if(K <= A) return {A, pw:100};
+  const rho = A/K;
+  let s=0; for(let n=0;n<K;n++) s += Math.pow(A,n)/fact(n);
+  const last = Math.pow(A,K)/fact(K)/(1-rho);
+  const pq = last/(s+last);
+  const pw = pq * Math.exp(-(K-A)*(15/90)) * 100;
+  return {A, pw};
+}
+function render(k){
+  cur=k; clear(svg);
+  const rtt=+$('rtt').value, K=+$('ops').value;
+  $('rttV').textContent=rtt+' ms'; $('opsV').textContent=K+' 人';
+  const st=stages[k];
+  txt(`阶段 ${k+1}/5：${st.tier} — ${st.desc}`,{x:18,y:24,'font-weight':'600'},svg);
+  const boxes=[{t:'T0 全遥操',x:24},{t:'T1 共享自主',x:252},{t:'T2 全自主',x:480}];
+  const actIdx = k===0?0:(k===3?2:1);
+  boxes.forEach((b,i)=>{
+    const on = i===actIdx;
+    const col = on ? (k===4?'#dc2626':'#2563eb') : 'var(--line)';
+    el('rect',{x:b.x,y:44,width:196,height:54,rx:8,fill:on?(k===4?'#fee2e2':'#dbeafe'):'var(--bg)',stroke:col,'stroke-width':on?2.2:1},svg);
+    txt(b.t,{x:b.x+98,y:68,'text-anchor':'middle','font-weight':'600'},svg);
+    txt(i===0?'1:1 示教 · 全量上传':(i===1?'1:N 监看 · [-30s,+60s]':'远程待命 · 成功抽 20%'),{x:b.x+98,y:86,'text-anchor':'middle',class:'m'},svg);
+  });
+  // Ring buffer timeline
+  txt('D5 5 min 环形缓冲触发固化时间轴（实心红段 = 优先回传）',{x:24,y:126,class:'m'},svg);
+  el('rect',{x:24,y:136,width:652,height:26,rx:5,fill:'#f1f5f9',stroke:'var(--line)'},svg);
+  const wx = 190 + k*45;
+  el('rect',{x:wx,y:136,width:170,height:26,rx:4,fill:k===4?'#fca5a5':'#fde68a',stroke:k===4?'#dc2626':'#d97706','stroke-width':1.6},svg);
+  el('line',{x1:wx+56,y1:132,x2:wx+56,y2:166,stroke:'#dc2626','stroke-width':2},svg);
+  txt('−30 s 滑向 OOD',{x:wx+28,y:153,'text-anchor':'middle',class:'m'},svg);
+  txt('+60 s 远程救场恢复',{x:wx+114,y:153,'text-anchor':'middle',class:'m'},svg);
+
+  // Erlang-C bars for K=2..6
+  txt(`60 台车队排队延迟（IPK = ${st.ipk}，每机 40 任务/h，单次处置 90 s）`,{x:24,y:192,class:'m'},svg);
+  for(let kk=2;kk<=6;kk++){
+    const e=erlangWait(st.ipk,kk);
+    const bx=34+(kk-2)*132, h=Math.min(54, e.pw*0.54);
+    const sel = kk===K;
+    el('rect',{x:bx,y:252-h,width:84,height:Math.max(4,h),rx:4,fill:e.pw<=5?'#16a34a':'#dc2626',opacity:sel?1:0.35,stroke:sel?'#1f2328':'none','stroke-width':1.5},svg);
+    txt(`K=${kk} (${e.pw.toFixed(1)}%)`,{x:bx+42,y:268,'text-anchor':'middle',class:'m'},svg);
+  }
+  const curE=erlangWait(st.ipk,K);
+  $('stTier').textContent=st.tier;
+  $('stTier').className='v '+(k===4?'bad':(k===3?'good':''));
+  const mode = rtt<=150?'连续高频遥操':(rtt<=320?'航点/语义辅助':'高延迟风险');
+  $('stMode').textContent=`${mode} (${rtt}ms)`;
+  $('stMode').className='v '+(rtt<=150?'good':(rtt<=320?'':'bad'));
+  $('stWait').textContent=curE.pw.toFixed(1)+'% '+(curE.pw<=5?'✓':'✗');
+  $('stWait').className='v '+(curE.pw<=5?'good':'bad');
+}
+$('rtt').oninput=()=>render(cur);
+$('ops').oninput=()=>render(cur);
+setupPlayer({reset(){render(0)},next(){if(cur>=4)return false;render(cur+1);return true}},1200);
+</script><a href="https://wikieden.github.io/ai-books/" style="position:fixed;right:12px;bottom:12px;z-index:99;padding:4px 10px;border-radius:14px;background:rgba(127,127,127,.18);color:inherit;font:13px/1.6 system-ui,sans-serif;text-decoration:none">← 全部讲义书</a>
+</body></html>

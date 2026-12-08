@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="320" viewBox="0 0 760 320">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="bold">18 · 跨网远程介入时延相变 与 1:N 远程坐席池 Erlang-C 排队曲线</text>
+<text x="16.0" y="310.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">RTT 超过 150 ms 必须从连续遥操降级为「端侧阻抗保持 + 航点/语义指派」；坐席配比决定排队等待与毛利</text>
+<rect x="18.0" y="48.0" width="354.0" height="232.0" rx="10" fill="#e0ecff" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="5 4" opacity="0.55"/>
+<text x="28.0" y="66.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#2563eb" text-anchor="start" font-weight="bold">网络 RTT + 抖动决定远程介入控制范式</text>
+<rect x="32.0" y="76.0" width="326.0" height="56.0" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4" opacity="1"/>
+<text x="195.0" y="94.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.8" fill="#1f2937" text-anchor="middle" font-weight="bold">RTT ≤ 150 ms（专线 / 同城 5G）</text>
+<text x="195.0" y="108.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.3" fill="#4b5563" text-anchor="middle" font-weight="normal">连续高频远程遥操（WebRTC + 轨迹预测）</text>
+<text x="195.0" y="121.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.3" fill="#4b5563" text-anchor="middle" font-weight="normal">适用：复杂柔顺操作、精细插拔救场</text>
+<rect x="32.0" y="142.0" width="326.0" height="56.0" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4" opacity="1"/>
+<text x="195.0" y="160.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.8" fill="#1f2937" text-anchor="middle" font-weight="bold">150 &lt; RTT ≤ 500 ms（跨城公网）</text>
+<text x="195.0" y="174.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.3" fill="#4b5563" text-anchor="middle" font-weight="normal">共享自主 / 航点与抓取点指派（Fleet Response）</text>
+<text x="195.0" y="187.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.3" fill="#4b5563" text-anchor="middle" font-weight="normal">端侧阻抗锁位，人点目标/子任务由机上闭环执行</text>
+<rect x="32.0" y="208.0" width="326.0" height="56.0" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4" opacity="1"/>
+<text x="195.0" y="226.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.8" fill="#1f2937" text-anchor="middle" font-weight="bold">RTT &gt; 500 ms 或心跳丢失 &gt; 200 ms</text>
+<text x="195.0" y="240.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.3" fill="#4b5563" text-anchor="middle" font-weight="normal">死人开关硬停机（Safe Stop / estop）</text>
+<text x="195.0" y="253.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.3" fill="#4b5563" text-anchor="middle" font-weight="normal">切断远程控制权，冻结环形缓冲 [-30s, +60s]</text>
+<rect x="388.0" y="48.0" width="354.0" height="232.0" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4" stroke-dasharray="5 4" opacity="0.55"/>
+<text x="398.0" y="66.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#7c3aed" text-anchor="start" font-weight="bold">1:N 远程坐席池 Erlang-C（60 台车队，A = 1.5 Erlang）</text>
+<line x1="438.0" y1="232.0" x2="724.0" y2="232.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="432.0" y="236.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">0</text>
+<line x1="438.0" y1="195.5" x2="724.0" y2="195.5" stroke="#e5e7eb" stroke-width="1"/>
+<text x="432.0" y="199.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">20</text>
+<line x1="438.0" y1="159.0" x2="724.0" y2="159.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="432.0" y="163.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">40</text>
+<line x1="438.0" y1="122.5" x2="724.0" y2="122.5" stroke="#e5e7eb" stroke-width="1"/>
+<text x="432.0" y="126.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">60</text>
+<line x1="438.0" y1="86.0" x2="724.0" y2="86.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="432.0" y="90.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">80</text>
+<line x1="438.0" y1="86.0" x2="438.0" y2="232.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="438.0" y="247.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">2</text>
+<line x1="495.2" y1="86.0" x2="495.2" y2="232.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="495.2" y="247.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">3</text>
+<line x1="552.4" y1="86.0" x2="552.4" y2="232.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="552.4" y="247.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">4</text>
+<line x1="609.6" y1="86.0" x2="609.6" y2="232.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="609.6" y="247.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">5</text>
+<line x1="666.8" y1="86.0" x2="666.8" y2="232.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="666.8" y="247.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">6</text>
+<line x1="724.0" y1="86.0" x2="724.0" y2="232.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="724.0" y="247.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">7</text>
+<line x1="438.0" y1="232.0" x2="724.0" y2="232.0" stroke="#1f2937" stroke-width="1.3"/>
+<line x1="438.0" y1="86.0" x2="438.0" y2="232.0" stroke="#1f2937" stroke-width="1.3"/>
+<text x="581.0" y="264.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="normal">并发远程坐席人数 K（人机比 1:N）</text>
+<text transform="translate(398.0,159.0) rotate(-90)" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle">P(等待 &gt; 15 s) (%)</text>
+<line x1="438.0" y1="222.9" x2="724.0" y2="222.9" stroke="#16a34a" stroke-width="1.3" stroke-dasharray="5 3"/>
+<polyline points="438.0,130.9 495.2,198.1 552.4,223.1 609.6,230.0 666.8,231.6 724.0,231.9" fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<circle cx="438.0" cy="130.9" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="495.2" cy="198.1" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="552.4" cy="223.1" r="4.5" fill="#16a34a" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="609.6" cy="230.0" r="4.5" fill="#16a34a" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="666.8" cy="231.6" r="4.5" fill="#16a34a" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="724.0" cy="231.9" r="4.5" fill="#16a34a" stroke="#ffffff" stroke-width="1.2"/>
+<text x="655.4" y="213.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#16a34a" text-anchor="middle" font-weight="bold">SLA 红线 ≤ 5%</text>
+<text x="552.4" y="191.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#16a34a" text-anchor="middle" font-weight="bold">K=4 (1:15)
+4.9% 达标 ✓</text>
+</svg>

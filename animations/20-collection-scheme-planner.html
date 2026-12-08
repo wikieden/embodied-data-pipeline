@@ -1,0 +1,76 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>20 · 采集方案七因子配型与 P-α/β/γ 数据门演进沙盘</title><link rel="stylesheet" href="anim.css"></head><body><main>
+<h1>20 · 采集方案七因子配型与 P-α/β/γ 数据门演进沙盘</h1>
+<p class="sub">《具身数据采集与管线》第 20 章 · <a href="../lessons/20-collection-scheme-applications.html">回到讲义</a></p>
+<div class="row"><button id="play">▶ 播放</button><button id="step">单步</button><button id="reset">重置</button></div>
+<div class="panel"><svg id="svg" viewBox="0 0 700 275"></svg></div>
+<div class="stats">
+  <div class="stat"><div class="l">首选主力装备</div><div class="v" id="stKit">-</div></div>
+  <div class="stat"><div class="l">核心验收门</div><div class="v" id="stGate">-</div></div>
+  <div class="stat"><div class="l">推荐演进阶段</div><div class="v" id="stStage">-</div></div>
+</div>
+<p class="note">在五因子基础上补齐「F6 硬件换代存活度」与「F7 遮挡/柔顺工况抗干扰」：商业织物与餐饮站点因布料遮手不能迷信纯视频伪动作，应以同构采集器 + 设备事件流为主力；自有预训练按数据门触发，不按日历盲启。</p>
+</main><script src="anim.js"></script><script>
+const svg=$('svg');
+const scenarios=[
+  {
+    name:'① 结构化产线（汽车总装 / 3C 精密插装）',
+    kit:'D4 精策遥操 + D5 回流 + 触觉残差',
+    gate:'夹具消自由度 + 8–50h 精策过 99% 班次门',
+    stage:'P-α 外取基座后训练',
+    scores:[{l:'D4 遥操站',v:4.68,c:'#2563eb'},{l:'D5 车队回流',v:4.84,c:'#0d9488'},{l:'D1 同构器',v:4.54,c:'#16a34a'},{l:'D2 头戴视频',v:2.18,c:'#ea580c'},{l:'D3 手机众包',v:1.96,c:'#94a3b8'}],
+    note:'高节拍高接触精度，优先工装夹具 + 少量精策真机数据，不盲目铺大规模众包视频。'
+  },
+  {
+    name:'② 半结构化商业站点（餐饮布草 / 柔顺织物洗护）',
+    kit:'D1 同构穿戴器主力 + E6 称重/设备事件流',
+    gate:'开环物理回放 ≥ 90% + 18h 班次 1,500 件 ROI',
+    stage:'P-α → P-β（≥1e3 h 启动 S 档）',
+    scores:[{l:'D5 车队回流',v:4.53,c:'#0d9488'},{l:'D1 同构器',v:4.51,c:'#16a34a'},{l:'D4 遥操站',v:4.27,c:'#2563eb'},{l:'D2 头戴视频',v:2.35,c:'#ea580c'},{l:'D3 手机众包',v:2.19,c:'#94a3b8'}],
+    note:'织物严重遮挡人手导致视觉伪动作失效；同构器零重定向直出真值，设备称重给零人工奖励。'
+  },
+  {
+    name:'③ 开放非结构化家庭（C 端长尾家务）',
+    kit:'D1 跨代真值 + D3 端上脱敏众包 + D5 回流',
+    gate:'相机系相对动作双视图（F6 换代存活）+ 隐私脱敏',
+    stage:'P-γ（≥5e3–1e4 h 上 M 档 + WAM）',
+    scores:[{l:'D1 同构器',v:4.08,c:'#16a34a'},{l:'D5 车队回流',v:3.90,c:'#0d9488'},{l:'D3 手机众包',v:3.75,c:'#ea580c'},{l:'D2 头戴视频',v:3.73,c:'#f59e0b'},{l:'D4 遥操站',v:3.31,c:'#2563eb'}],
+    note:'先在 B 端赚回流与精度，靠 D3 众包铺家务广度，同一条相机系资产线平滑过渡到 C 端。'
+  },
+  {
+    name:'④ 灵巧手研发实验室（多指工具与手内操作）',
+    kit:'穿戴同构外骨骼 / 高频手套 + 1:1 本体 Play 数据',
+    gate:'主动轴掩码校验 + 对捏 IK 误差 < 2 mm',
+    stage:'P-β（多指跨本体预训练 + L3 残差 RL）',
+    scores:[{l:'D5 车队回流',v:4.61,c:'#0d9488'},{l:'D1 同构外骨骼',v:4.56,c:'#16a34a'},{l:'D4 高频遥操',v:4.45,c:'#2563eb'},{l:'D2 头戴视频',v:2.42,c:'#ea580c'},{l:'D3 手机众包',v:2.18,c:'#94a3b8'}],
+    note:'无任务 play 数据按关节分箱与体素覆盖率验收，专门打通人类/外骨骼演示到目标手的动作桥。'
+  }
+];
+let cur=0;
+function render(k){
+  cur=k; clear(svg);
+  const s=scenarios[k];
+  txt(s.name,{x:18,y:24,'font-weight':'600'},svg);
+  // Horizontal score bars
+  s.scores.forEach((sc,i)=>{
+    const y=52+i*38;
+    txt(sc.l,{x:24,y:y+16,class:'m'},svg);
+    el('rect',{x:132,y:y+2,width:320,height:20,rx:5,fill:'#f1f5f9'},svg);
+    el('rect',{x:132,y:y+2,width:(sc.v/5.0)*320,height:20,rx:5,fill:sc.c},svg);
+    txt(sc.v.toFixed(2)+' / 5.0',{x:462,y:y+16,'font-weight':'600',class:'m'},svg);
+  });
+  // Right summary card
+  el('rect',{x:530,y:48,width:152,height:190,rx:8,fill:'#f8fafc',stroke:'var(--line)'},svg);
+  txt('核心工程要点',{x:606,y:72,'text-anchor':'middle','font-weight':'600'},svg);
+  const lines = [s.note.slice(0,11), s.note.slice(11,22), s.note.slice(22,33), s.note.slice(33,44), s.note.slice(44)];
+  lines.forEach((ln,i)=>{ if(ln) txt(ln,{x:542,y:98+i*24,class:'m'},svg); });
+  txt('F6 换代存活：主存相机系 ΔT + 多指对捏投影',{x:24,y:258,class:'m'},svg);
+
+  $('stKit').textContent=s.kit;
+  $('stGate').textContent=s.gate;
+  $('stStage').textContent=s.stage;
+  $('stStage').className='v good';
+}
+setupPlayer({reset(){render(0)},next(){if(cur>=3)return false;render(cur+1);return true}},1500);
+</script><a href="https://wikieden.github.io/ai-books/" style="position:fixed;right:12px;bottom:12px;z-index:99;padding:4px 10px;border-radius:14px;background:rgba(127,127,127,.18);color:inherit;font:13px/1.6 system-ui,sans-serif;text-decoration:none">← 全部讲义书</a>
+</body></html>

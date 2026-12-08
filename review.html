@@ -805,6 +805,136 @@ footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font-
 <li>加入日期：2026-12-07</li>
 <li>复习记录：未复习</li>
 </ul>
+<h3 id="dp52-200-ms">DP52 · 跨网远程介入三档时延边界与 200 ms 心跳停机</h3>
+<p>为什么实验室本地遥操作不能直接拉长到公网？写出有效往返时延 <span class="arithmatex">\(\text{RTT}_{\text{eff}}\)</span> 对应的三档远程介入模式与断联保护规则。</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li>有效往返时延 <span class="arithmatex">\(\text{RTT}_{\text{eff}} = \text{RTT} + 2\sigma_{\text{jitter}}\)</span>：
+  1. <span class="arithmatex">\(\le 150\text{ ms}\)</span>：连续高频远程遥操（低时延 WebRTC）；
+  2. <span class="arithmatex">\(150 &lt; \text{RTT}_{\text{eff}} \le 500\text{ ms}\)</span>：端侧阻抗安全锁位 + 远程航点/抓取点指派（Fleet Response 共享辅助），避免相位滞后引发振荡；
+  3. <span class="arithmatex">\(&gt; 500\text{ ms}\)</span> 或心跳丢失 <span class="arithmatex">\(&gt; 200\text{ ms}\)</span> 或三级 OOD：硬件看门狗立刻触发 <code>estop</code> 安全停机并冻结环形缓冲。</li>
+</ul>
+</details>
+<ul>
+<li>来源：<a href="lessons/18-remote-intervention-and-progressive-autonomy.html">第 18 章 · 远程介入、渐进式自主定档与车队坐席调度</a></li>
+<li>加入日期：2026-12-08</li>
+<li>复习记录：未复习</li>
+</ul>
+<h3 id="dp53-1n-erlang-c">DP53 · 1:N 远程坐席池的 Erlang-C 排队与人机比算账</h3>
+<p>给定车队台数 <span class="arithmatex">\(M\)</span>、每机每小时任务数 <span class="arithmatex">\(R\)</span>、每千次任务干预数 <span class="arithmatex">\(\text{IPK}\)</span> 和单次远程处置时长 <span class="arithmatex">\(\tau\)</span>，写出车队话务强度 <span class="arithmatex">\(A\)</span>（Erlang）公式，并说明为什么 IPK 减半能让同坐席数支撑的车队规模翻倍。</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li>话务强度 <span class="arithmatex">\(A = M \cdot R \cdot \frac{\text{IPK}}{1000} \cdot \frac{\tau}{3600}\)</span>；排队等待超 <span class="arithmatex">\(t_{\max}\)</span> 的概率为 <span class="arithmatex">\(P(W &gt; t_{\max}) = P_{\text{queue}}\exp(-(K-A)t_{\max}/\tau)\)</span>。</li>
+<li><span class="arithmatex">\(M=60, R=40, \text{IPK}=25, \tau=90\text{ s}\)</span> 时 <span class="arithmatex">\(A=1.50\text{ Erlang}\)</span>，需 <span class="arithmatex">\(K=4\)</span> 名坐席（<code>1:15</code>）把 <span class="arithmatex">\(P(W&gt;15\text{ s})\)</span> 压到 <code>4.92% ≤ 5%</code>；若 IPK 降到 <code>12.5</code>，同等 4 名坐席即可看管 120 台（<code>1:30</code>），单任务远程人力成本直接腰斩。</li>
+</ul>
+</details>
+<ul>
+<li>来源：<a href="lessons/18-remote-intervention-and-progressive-autonomy.html">第 18 章 · 远程介入、渐进式自主定档与车队坐席调度</a></li>
+<li>加入日期：2026-12-08</li>
+<li>复习记录：未复习</li>
+</ul>
+<h3 id="dp54-t0-t1-t2-30-s-60-s">DP54 · 渐进式自主 T0 / T1 / T2 晋降档门与 [-30 s, +60 s] 环形缓冲截窗</h3>
+<p>渐进式自主三档分别按什么粒度定档？晋档、降档与新 checkpoint 上线各有什么硬规则？D5 环形缓冲为什么固化 <code>[-30 s, +60 s]</code>？</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li>定档粒度为<strong>「任务簇 × 站点」</strong>，新任务/新站点/新本体一律从 <code>T0</code> 起步；新 checkpoint 严禁直接继承上一版 <code>T2</code>，必须先在 <code>T1</code> 复核。</li>
+<li>晋档门：评测 95% Wilson 下界过线 + 连续 <span class="arithmatex">\(N\)</span> 周 IPK 低于档线 + 部署检查单通过；降档门：周环比接管率恶化 <code>&gt;30%</code> 或成功率跌破红线则自动降一档并启动 Stage D 后训练与回流诊断。</li>
+<li>固化 <code>[-30 s, +60 s]</code>：前 30 秒记录策略怎样一步步滑向 OOD，后 60 秒记录远程坐席怎样救场恢复，回坞最高优先级上传，同时在家庭/开放场景强制机上脱敏与硬件在场灯环披露。</li>
+</ul>
+</details>
+<ul>
+<li>来源：<a href="lessons/18-remote-intervention-and-progressive-autonomy.html">第 18 章 · 远程介入、渐进式自主定档与车队坐席调度</a></li>
+<li>加入日期：2026-12-08</li>
+<li>复习记录：未复习</li>
+</ul>
+<h3 id="dp55">DP55 · 为什么去重向量不能替代片段挖掘？三级检索漏斗与成对难查询</h3>
+<p>已经做了整条 episode 的双塔 Embedding 去重，为什么全链路里还要单独建「过滤 → 召回 → 精排」三级片段挖掘，并用「成对难查询」验收？</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li>去重只判断“画面像不像”，双塔视觉向量对“左手 vs 右手、顺时针 vs 逆时针、抓成 vs 滑脱”极度迟钝（余弦相似度常达 <code>0.999</code>）。</li>
+<li>三级漏斗：先在元数据库做结构化过滤（默认强制排除 <code>held_out</code> 防泄漏）→ 双塔 Embedding 在子任务段/演示库切片召回 Top-K → 交叉编码器 Rerank 精细区分手别、方向与成败，并把查询配置与快照写入 <code>manifest</code>。</li>
+<li>用同一任务只反转方向/手别/成败的「成对难查询」考 Top-1 准确率，直接检验挖掘与标注槽位质量。</li>
+</ul>
+</details>
+<ul>
+<li>来源：<a href="lessons/19-mining-synthesis-and-diagnostic-loop.html">第 19 章 · 片段级挖掘、跨源合成与三分支回流诊断闭环</a></li>
+<li>加入日期：2026-12-08</li>
+<li>复习记录：未复习</li>
+</ul>
+<h3 id="dp56-qc">DP56 · 人类视频六步深度合成专属 QC 门与成本熔断公式</h3>
+<p>人类第一视角视频经六步合成变成机器人演示后，专属 QC 必须查哪几项？写出单有效合成小时成本熔断条件。</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li>专属 QC（虚线送回 ② 质检）查三项：人手擦除残留率 <span class="arithmatex">\(r_{\text{res}}\)</span>（目标检测器仍检出人手即判废）、深度遮挡一致性、渲染臂姿态反投影误差 <span class="arithmatex">\(e_{\text{reproj}}\)</span> 与 IK 可行性。</li>
+<li>单有效合成小时成本 <span class="arithmatex">\(C_{\text{synth}} = \dfrac{g \cdot c_{\text{GPU}}}{p_{\text{IK}}(1 - r_{\text{res}})}\)</span>，一旦超过同等有效小时的同构采集器成本 <span class="arithmatex">\(C_{\text{device}}\)</span> 立刻触发熔断停扩；且合成数据永不进评测集、严禁以 <code>held_out</code> 为种子。</li>
+</ul>
+</details>
+<ul>
+<li>来源：<a href="lessons/19-mining-synthesis-and-diagnostic-loop.html">第 19 章 · 片段级挖掘、跨源合成与三分支回流诊断闭环</a></li>
+<li>加入日期：2026-12-08</li>
+<li>复习记录：未复习</li>
+</ul>
+<h3 id="dp57-loop">DP57 · 回流闭环三分支诊断与不可变 Loop 账本回退铁律</h3>
+<p>面对评测失败或车队降档，如何通过挖掘反查训练集近邻把根因归入三分支？什么叫「闭环有效率」？</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li>反查失败簇近邻（总数 <span class="arithmatex">\(N_{\text{near}}\)</span>、拦截数 <span class="arithmatex">\(N_{\text{rej}}\)</span>、分歧数 <span class="arithmatex">\(N_{\text{dis}}\)</span>）后走三分支：① 缺数据（<span class="arithmatex">\(N_{\text{near}}&lt;30\)</span>）→ 下发带 <code>collection_rule</code> 配额或合成种子；② 被误杀（<span class="arithmatex">\(r_{\text{rej}}\ge 40\%\)</span>）→ 走阈值消融实验，不盲改；③ 标错（<span class="arithmatex">\(r_{\text{dis}}\ge 25\%\)</span>）→ 送待裁决队列写规范 <code>vN+1</code> 并离线重映射。</li>
+<li>每轮写不可变 <code>loop</code> 记录并重新统计评测，不满足 <span class="arithmatex">\(\Delta\text{SR} \ge +5\text{ pp}\)</span> 且 <span class="arithmatex">\(p &lt; 0.05\)</span> 一律回退；闭环有效率 = 评测显著提升并保留的轮次 / 总执行轮次。</li>
+</ul>
+</details>
+<ul>
+<li>来源：<a href="lessons/19-mining-synthesis-and-diagnostic-loop.html">第 19 章 · 片段级挖掘、跨源合成与三分支回流诊断闭环</a></li>
+<li>加入日期：2026-12-08</li>
+<li>复习记录：未复习</li>
+</ul>
+<h3 id="dp58-f6-f7">DP58 · 实战七因子新增的 F6 硬件换代存活度与 F7 工况抗干扰</h3>
+<p>在经典采集五因子基础上，为什么商用落地必须补齐 <code>F6 硬件换代存活度</code> 与 <code>F7 工况抗干扰</code>？各自怎么落到数据与硬件设计上？</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li><strong><code>F6</code> 换代存活度</strong>：只存关节角在末端换代（如二指升级多指同构手）时历史数据会瞬间报废；主动作必须存相机系相对末端位姿 + 归一化开合度，并导出多指对捏到二指的兼容投影视图，关节角只做次级视图。</li>
+<li><strong><code>F7</code> 工况抗干扰</strong>：湿布/柔顺织物遮挡人手会让纯视频 3D 手姿估计雪崩，移动布料会让朝下鱼眼 VIO 漂移；必须改为同构硬件真值 + 朝外上方看静态环境的定位鱼眼。</li>
+</ul>
+</details>
+<ul>
+<li>来源：<a href="lessons/20-collection-scheme-applications.html">第 20 章 · 数据采集方案应用：五件套配型、七因子约束与多场景落地全案</a></li>
+<li>加入日期：2026-12-08</li>
+<li>复习记录：未复习</li>
+</ul>
+<h3 id="dp59">DP59 · 开环物理回放门与第六源「环境/智能设备事件流」</h3>
+<p>同构采集器量产前必须过的「开环物理回放门」测哪三项？为什么把洗衣机/烘干机/筐体秤等 IoT 事件流列为第六源采集设备？</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li><strong>开环物理回放门</strong>：同构采集器轨迹发给目标真机开环复现成功率 <span class="arithmatex">\(\ge 90\%\)</span>、同一视觉编码器下腕部画面特征距离 <span class="arithmatex">\(\le 0.25\)</span>、夹持力标定误差 <span class="arithmatex">\(\le 10\%\)</span>。</li>
+<li><strong>环境/设备事件流（<code>E6</code>）</strong>：门开关、筒内负载称重、程序进度与筐体秤读数按同一纳秒轴写入 MCAP，零人工成本直接产出精准子任务边界、防漏件订单对账与强化学习自动奖励信号。</li>
+</ul>
+</details>
+<ul>
+<li>来源：<a href="lessons/20-collection-scheme-applications.html">第 20 章 · 数据采集方案应用：五件套配型、七因子约束与多场景落地全案</a></li>
+<li>加入日期：2026-12-08</li>
+<li>复习记录：未复习</li>
+</ul>
+<h3 id="dp60-p-p-p-">DP60 · 四大行业场景配型与 P-α → P-β → P-γ 数据门演进</h3>
+<p>简述商业柔顺站点与开放家庭服务两类场景如何共用一条数据资产线，以及自有预训练为什么按「数据门」而非日历触发？</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li>商业柔顺站点（B 端半结构化）先用夹具消自由度 + <code>D1</code> 同构主力 + <code>E6</code> 称重事件流过班次吞吐 ROI 线（如 18 h 班次 1,500 件）并赚取首批 <code>T1</code> 干预回流；同时按 <code>F6</code> 相机系标准存数，叠加 C 端 <code>D3</code> 脱敏手机众包铺开家务广度，汇成同一条数据资产线。</li>
+<li>数据门演进：<code>P-α</code> 先用外取基座后训练跑通商用 → 同构+视频达 <span class="arithmatex">\(\ge 1{,}000\text{ h}\)</span> 且泛化探针不过时再开 <code>P-β</code> 自有 S 档预训练 → 达 <code>5,000–10,000 h</code> 且留出站点超越外取基座后再升 <code>P-γ</code> M 档并打开 WAM 未来帧预测开关。</li>
+</ul>
+</details>
+<ul>
+<li>来源：<a href="lessons/20-collection-scheme-applications.html">第 20 章 · 数据采集方案应用：五件套配型、七因子约束与多场景落地全案</a></li>
+<li>加入日期：2026-12-08</li>
+<li>复习记录：未复习</li>
+</ul>
 </main>
 <footer>来自个人学习仓库的对话讲义，含练习作答记录。源码：<a href="https://github.com/wikieden/embodied-data-pipeline">github.com/wikieden/embodied-data-pipeline</a>。更多讲义书：<a href="https://wikieden.github.io/ai-books/">Physical AI 0-1-♾️（合集）</a><br>联系与合作：<a href="mailto:wikieden@gmail.com">wikieden@gmail.com</a>（讲义勘误与建议、课程 / 企业内训、内容合作与转载授权）· 赞助请发邮件联系</footer>
 <script>(function(){var d=document.documentElement,K=["s","m","l","xl"];

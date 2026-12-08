@@ -1,0 +1,64 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>19 · 片段挖掘反查与三分支回流诊断闭环</title><link rel="stylesheet" href="anim.css"></head><body><main>
+<h1>19 · 片段挖掘反查与三分支回流诊断闭环</h1>
+<p class="sub">《具身数据采集与管线》第 19 章 · <a href="../lessons/19-mining-synthesis-and-diagnostic-loop.html">回到讲义</a></p>
+<div class="row"><button id="play">▶ 播放</button><button id="step">单步</button><button id="reset">重置</button></div>
+<div class="panel"><svg id="svg" viewBox="0 0 700 270"></svg></div>
+<div class="stats">
+  <div class="stat"><div class="l">反查训练集近邻</div><div class="v" id="stNear">-</div></div>
+  <div class="stat"><div class="l">诊断归因分支</div><div class="v" id="stBranch">-</div></div>
+  <div class="stat"><div class="l">再评测闭环裁决</div><div class="v" id="stCommit">-</div></div>
+</div>
+<p class="note">评测或现场失败后，先用「过滤 → 召回 → 精排」反查训练集近邻：数据少走采集/合成，拦截高走阈值消融，标错走规范裁决重映射；每轮写入不可变 loop 账本，再评测不涨 ≥5 pp 一律自动回退。</p>
+</main><script src="anim.js"></script><script>
+const svg=$('svg');
+const cases=[
+  {title:'场景 1：反查发现训练集稀疏（缺数据）', near:18, rej:2, dis:1, branch:'分支 A：缺数据', act:'下发 collection_rule 配额 + 合成种子', gain:'+9.0 pp (p=0.018)', commit:'保留 ✓', ok:true, col:'#2563eb'},
+  {title:'场景 2：样本充足但 60% 被质检拦截（被误杀）', near:80, rej:48, dis:3, branch:'分支 B：被误杀', act:'跑阈值消融实验，验证放宽净收益', gain:'+6.5 pp (p=0.031)', commit:'保留 ✓', ok:true, col:'#0d9488'},
+  {title:'场景 3：通过样本 40% 边界/指代冲突（标错）', near:80, rej:10, dis:28, branch:'分支 C：标错', act:'进待裁决队列 → 写规范 vN+1 + 离线重映射', gain:'+7.2 pp (p=0.022)', commit:'保留 ✓', ok:true, col:'#7c3aed'},
+  {title:'场景 4：盲目改阈值后评测仅涨 +2.0 pp（不显著）', near:60, rej:30, dis:4, branch:'分支 B：试探消融', act:'新 manifest 复测未达 ≥5 pp 门槛', gain:'+2.0 pp (p=0.24)', commit:'自动回退 ↺', ok:false, col:'#dc2626'},
+];
+let cur=0;
+function render(k){
+  cur=k; clear(svg);
+  const c=cases[k];
+  txt(c.title,{x:18,y:24,'font-weight':'600'},svg);
+  // Left: 3-stage miner box
+  el('rect',{x:22,y:44,width:206,height:196,rx:8,fill:'#fff7ed',stroke:'#ea580c','stroke-width':1.5},svg);
+  txt('⑤ 片段挖掘反查训练集',{x:125,y:68,'text-anchor':'middle','font-weight':'600'},svg);
+  ['1. 结构化过滤 (排除 held-out)','2. 双塔 Embedding Top-200','3. 交叉 Rerank (区分手/向/成败)'].forEach((s,i)=>{
+    el('rect',{x:34,y:82+i*48,width:182,height:36,rx:5,fill:'#ffffff',stroke:'#fdba74'},svg);
+    txt(s,{x:125,y:104+i*48,'text-anchor':'middle',class:'m'},svg);
+  });
+  // Middle: neighbor scatter bars
+  el('rect',{x:246,y:44,width:210,height:196,rx:8,fill:'#f8fafc',stroke:'var(--line)'},svg);
+  txt('训练集近邻体检',{x:351,y:68,'text-anchor':'middle','font-weight':'600'},svg);
+  const bars=[
+    {l:'近邻总数', v:c.near, max:100, col:'#2563eb'},
+    {l:'被 QC 拦截', v:c.rej, max:100, col:'#d97706'},
+    {l:'标注分歧数', v:c.dis, max:100, col:'#7c3aed'},
+  ];
+  bars.forEach((b,i)=>{
+    const y=96+i*46;
+    txt(`${b.l}: ${b.v}`,{x:260,y:y-4,class:'m'},svg);
+    el('rect',{x:260,y:y+2,width:180,height:16,rx:4,fill:'#e2e8f0'},svg);
+    el('rect',{x:260,y:y+2,width:Math.max(4,b.v/b.max*180),height:16,rx:4,fill:b.col},svg);
+  });
+  // Right: action & loop ledger
+  el('rect',{x:474,y:44,width:204,height:196,rx:8,fill:c.ok?'#f0fdf4':'#fef2f2',stroke:c.col,'stroke-width':1.8},svg);
+  txt(c.branch,{x:576,y:72,'text-anchor':'middle','font-weight':'600',fill:c.col},svg);
+  txt('修复动作：',{x:488,y:102,class:'m'},svg);
+  txt(c.act.slice(0,15),{x:488,y:122,class:'m'},svg);
+  if(c.act.length>15) txt(c.act.slice(15),{x:488,y:140,class:'m'},svg);
+  txt(`再评测收益：${c.gain}`,{x:488,y:176,class:'m'},svg);
+  el('rect',{x:496,y:194,width:160,height:32,rx:6,fill:c.ok?'#16a34a':'#dc2626'},svg);
+  txt(`Loop 账本：${c.commit}`,{x:576,y:215,'text-anchor':'middle',fill:'#ffffff','font-weight':'600'},svg);
+
+  $('stNear').textContent=`${c.near} 条 (拦 ${c.rej} / 歧 ${c.dis})`;
+  $('stBranch').textContent=c.branch;
+  $('stCommit').textContent=`${c.commit} (${c.gain})`;
+  $('stCommit').className='v '+(c.ok?'good':'bad');
+}
+setupPlayer({reset(){render(0)},next(){if(cur>=3)return false;render(cur+1);return true}},1400);
+</script><a href="https://wikieden.github.io/ai-books/" style="position:fixed;right:12px;bottom:12px;z-index:99;padding:4px 10px;border-radius:14px;background:rgba(127,127,127,.18);color:inherit;font:13px/1.6 system-ui,sans-serif;text-decoration:none">← 全部讲义书</a>
+</body></html>

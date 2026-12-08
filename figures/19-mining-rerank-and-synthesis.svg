@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="320" viewBox="0 0 760 320">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="bold">19 · 三级片段挖掘（过滤→召回→精排） 与 人类视频六步深度合成</text>
+<text x="16.0" y="310.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">去重向量分不清左右手与顺逆时针，必须靠交叉 Rerank；人类视频合成产物须过专属 QC 才回流策展池</text>
+<rect x="18.0" y="48.0" width="348.0" height="232.0" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4" stroke-dasharray="5 4" opacity="0.55"/>
+<text x="28.0" y="66.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#ea580c" text-anchor="start" font-weight="bold">⑤ 片段挖掘：三级检索漏斗（查询即版本化配置）</text>
+<rect x="34.0" y="78.0" width="316.0" height="48.0" rx="8" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.4" opacity="1"/>
+<text x="192.0" y="99.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.8" fill="#1f2937" text-anchor="middle" font-weight="bold">1. 结构化过滤（元数据库）</text>
+<text x="192.0" y="113.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.3" fill="#4b5563" text-anchor="middle" font-weight="normal">按 track / 任务 / 手别 / 成败过滤；默认排除 held-out</text>
+<rect x="34.0" y="144.0" width="316.0" height="48.0" rx="8" fill="#e0ecff" stroke="#2563eb" stroke-width="1.4" opacity="1"/>
+<text x="192.0" y="165.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.8" fill="#1f2937" text-anchor="middle" font-weight="bold">2. 双塔 Embedding 召回（Top-K = 200）</text>
+<text x="192.0" y="179.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.3" fill="#4b5563" text-anchor="middle" font-weight="normal">子任务段 + 3–12 s 演示库切片；向量库毫秒召回</text>
+<rect x="34.0" y="210.0" width="316.0" height="54.0" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4" opacity="1"/>
+<text x="192.0" y="234.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.8" fill="#1f2937" text-anchor="middle" font-weight="bold">3. 交叉编码器 Rerank 精排（Top-1 验收）</text>
+<text x="192.0" y="248.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.3" fill="#4b5563" text-anchor="middle" font-weight="normal">区分方向 / 左右手 / 顺逆时针 / 成败；结果快照入 manifest</text>
+<line x1="192.0" y1="126.0" x2="192.0" y2="144.0" stroke="#4b5563" stroke-width="1.6"/>
+<polygon points="192.0,144.0 187.8,136.1 196.2,136.1" fill="#4b5563" stroke="#4b5563" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="192.0" y1="192.0" x2="192.0" y2="210.0" stroke="#4b5563" stroke-width="1.6"/>
+<polygon points="192.0,210.0 187.8,202.1 196.2,202.1" fill="#4b5563" stroke="#4b5563" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="384.0" y="48.0" width="358.0" height="232.0" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4" stroke-dasharray="5 4" opacity="0.55"/>
+<text x="394.0" y="66.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#7c3aed" text-anchor="start" font-weight="bold">⑥ 人类视频 → 机器人演示六步合成 + 专属 QC</text>
+<rect x="398.0" y="78.0" width="158.0" height="38.0" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4" opacity="1"/>
+<text x="477.0" y="100.1" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.2" fill="#1f2937" text-anchor="middle" font-weight="bold">1. 3D 手姿与重定向平滑</text>
+<rect x="572.0" y="78.0" width="156.0" height="38.0" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4" opacity="1"/>
+<text x="650.0" y="100.1" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.2" fill="#1f2937" text-anchor="middle" font-weight="bold">2. 手臂语义分割</text>
+<line x1="556.0" y1="97.0" x2="572.0" y2="97.0" stroke="#4b5563" stroke-width="1.6"/>
+<polygon points="572.0,97.0 564.1,101.2 564.1,92.8" fill="#4b5563" stroke="#4b5563" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="398.0" y="130.0" width="158.0" height="38.0" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4" opacity="1"/>
+<text x="477.0" y="152.1" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.2" fill="#1f2937" text-anchor="middle" font-weight="bold">3. 人手擦除与背景修复</text>
+<rect x="572.0" y="130.0" width="156.0" height="38.0" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4" opacity="1"/>
+<text x="650.0" y="152.1" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.2" fill="#1f2937" text-anchor="middle" font-weight="bold">4. 底座搜索与逆运动学 IK</text>
+<line x1="556.0" y1="149.0" x2="572.0" y2="149.0" stroke="#4b5563" stroke-width="1.6"/>
+<polygon points="572.0,149.0 564.1,153.2 564.1,144.8" fill="#4b5563" stroke="#4b5563" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="398.0" y="182.0" width="158.0" height="38.0" rx="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.4" opacity="1"/>
+<text x="477.0" y="204.1" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.2" fill="#1f2937" text-anchor="middle" font-weight="bold">5. 深度引导机械臂合成</text>
+<rect x="572.0" y="182.0" width="156.0" height="38.0" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4" opacity="1"/>
+<text x="650.0" y="204.1" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.2" fill="#1f2937" text-anchor="middle" font-weight="bold">6. 合成专属 QC（回 ② 质检）</text>
+<line x1="556.0" y1="201.0" x2="572.0" y2="201.0" stroke="#4b5563" stroke-width="1.6"/>
+<polygon points="572.0,201.0 564.1,205.2 564.1,196.8" fill="#4b5563" stroke="#4b5563" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="398.0" y="232.0" width="330.0" height="36.0" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4" opacity="1"/>
+<text x="563.0" y="252.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.8" fill="#1f2937" text-anchor="middle" font-weight="bold">成本熔断与防泄漏铁律：GPU 单价 &gt; 同效采集器即停；合成永不进评测集</text>
+</svg>

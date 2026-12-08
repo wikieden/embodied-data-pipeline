@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="325" viewBox="0 0 760 325">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="bold">20 · 四大行业场景采集方案配型 与 P-α → P-β → P-γ 数据门演进</text>
+<text x="16.0" y="315.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">采集方案没有银弹：按遮挡、接触精度、隐私与商业吞吐 ROI 配型，且自有预训练按数据门而非日历启动</text>
+<rect x="18.0" y="48.0" width="724.0" height="134.0" rx="10" fill="#e0ecff" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="5 4" opacity="0.55"/>
+<text x="28.0" y="66.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#2563eb" text-anchor="start" font-weight="bold">四大典型行业场景的采集方案配型（结合公开商用落地案例）</text>
+<rect x="32.0" y="78.0" width="164.0" height="92.0" rx="8" fill="#e0ecff" stroke="#2563eb" stroke-width="1.4" opacity="1"/>
+<text x="114.0" y="101.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.2" fill="#1f2937" text-anchor="middle" font-weight="bold">结构化产线</text>
+<text x="114.0" y="115.1" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.2" fill="#1f2937" text-anchor="middle" font-weight="bold">(汽车/3C 装配)</text>
+<text x="114.0" y="128.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.2" fill="#4b5563" text-anchor="middle" font-weight="normal">夹具消自由度</text>
+<text x="114.0" y="140.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.2" fill="#4b5563" text-anchor="middle" font-weight="normal">D4 精策 8–50h</text>
+<text x="114.0" y="153.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.2" fill="#4b5563" text-anchor="middle" font-weight="normal">+ 触觉残差 RL</text>
+<rect x="208.0" y="78.0" width="164.0" height="92.0" rx="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.4" opacity="1"/>
+<text x="290.0" y="101.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.2" fill="#1f2937" text-anchor="middle" font-weight="bold">商业柔顺站点</text>
+<text x="290.0" y="115.1" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.2" fill="#1f2937" text-anchor="middle" font-weight="bold">(餐饮/织物洗护)</text>
+<text x="290.0" y="128.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.2" fill="#4b5563" text-anchor="middle" font-weight="normal">布遮手弃纯视频</text>
+<text x="290.0" y="140.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.2" fill="#4b5563" text-anchor="middle" font-weight="normal">D1 同构主力 +</text>
+<text x="290.0" y="153.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.2" fill="#4b5563" text-anchor="middle" font-weight="normal">称重事件流对账</text>
+<rect x="384.0" y="78.0" width="164.0" height="92.0" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4" opacity="1"/>
+<text x="466.0" y="101.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.2" fill="#1f2937" text-anchor="middle" font-weight="bold">开放家庭服务</text>
+<text x="466.0" y="115.1" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.2" fill="#1f2937" text-anchor="middle" font-weight="bold">(C 端长尾家务)</text>
+<text x="466.0" y="128.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.2" fill="#4b5563" text-anchor="middle" font-weight="normal">B 端赚回流精度</text>
+<text x="466.0" y="140.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.2" fill="#4b5563" text-anchor="middle" font-weight="normal">D3 脱敏众包铺广度</text>
+<text x="466.0" y="153.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.2" fill="#4b5563" text-anchor="middle" font-weight="normal">相机系共资产线</text>
+<rect x="560.0" y="78.0" width="164.0" height="92.0" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4" opacity="1"/>
+<text x="642.0" y="101.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.2" fill="#1f2937" text-anchor="middle" font-weight="bold">灵巧研发实验室</text>
+<text x="642.0" y="115.1" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.2" fill="#1f2937" text-anchor="middle" font-weight="bold">(多指工具操作)</text>
+<text x="642.0" y="128.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.2" fill="#4b5563" text-anchor="middle" font-weight="normal">穿戴外骨骼/手套</text>
+<text x="642.0" y="140.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.2" fill="#4b5563" text-anchor="middle" font-weight="normal">+ 1:1 本体 play</text>
+<text x="642.0" y="153.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.2" fill="#4b5563" text-anchor="middle" font-weight="normal">数据跨本体桥接</text>
+<rect x="18.0" y="194.0" width="724.0" height="96.0" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4" stroke-dasharray="5 4" opacity="0.55"/>
+<text x="28.0" y="212.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#16a34a" text-anchor="start" font-weight="bold">按数据门触发的演进路线（拒绝按日历盲目从零预训练）</text>
+<rect x="32.0" y="224.0" width="206.0" height="54.0" rx="8" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.4" opacity="1"/>
+<text x="135.0" y="241.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#1f2937" text-anchor="middle" font-weight="bold">P-α · 外取基座后训练</text>
+<text x="135.0" y="255.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.2" fill="#4b5563" text-anchor="middle" font-weight="normal">100–150h 遥操 + 数百h D1</text>
+<text x="135.0" y="267.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.2" fill="#4b5563" text-anchor="middle" font-weight="normal">先过商业 ROI 吞吐门</text>
+<rect x="278.0" y="224.0" width="206.0" height="54.0" rx="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.4" opacity="1"/>
+<text x="381.0" y="241.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#1f2937" text-anchor="middle" font-weight="bold">P-β · 自有 S 档预训练</text>
+<text x="381.0" y="255.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.2" fill="#4b5563" text-anchor="middle" font-weight="normal">触发门：同构+视频 ≥1e3h</text>
+<text x="381.0" y="267.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.2" fill="#4b5563" text-anchor="middle" font-weight="normal">且泛化探针不过时启动</text>
+<rect x="524.0" y="224.0" width="204.0" height="54.0" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4" opacity="1"/>
+<text x="626.0" y="241.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#1f2937" text-anchor="middle" font-weight="bold">P-γ · M 档 + WAM 扩展</text>
+<text x="626.0" y="255.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.2" fill="#4b5563" text-anchor="middle" font-weight="normal">触发门：≥5e3–1e4h</text>
+<text x="626.0" y="267.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.2" fill="#4b5563" text-anchor="middle" font-weight="normal">开未来帧联合预测扩展家庭</text>
+<line x1="238.0" y1="251.0" x2="278.0" y2="251.0" stroke="#4b5563" stroke-width="1.6"/>
+<polygon points="278.0,251.0 270.1,255.2 270.1,246.8" fill="#4b5563" stroke="#4b5563" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="244.5" y="236.5" width="27.0" height="14.5" rx="3" fill="#ffffff" stroke="none" stroke-width="1.4" opacity="0.9"/>
+<text x="258.0" y="246.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#4b5563" text-anchor="middle" font-weight="normal">过门</text>
+<line x1="484.0" y1="251.0" x2="524.0" y2="251.0" stroke="#4b5563" stroke-width="1.6"/>
+<polygon points="524.0,251.0 516.1,255.2 516.1,246.8" fill="#4b5563" stroke="#4b5563" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="490.5" y="236.5" width="27.0" height="14.5" rx="3" fill="#ffffff" stroke="none" stroke-width="1.4" opacity="0.9"/>
+<text x="504.0" y="246.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#4b5563" text-anchor="middle" font-weight="normal">过门</text>
+</svg>
