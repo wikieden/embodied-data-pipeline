@@ -1,6 +1,22 @@
 <!doctype html>
 <html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>03 · 真机遥操作、接管打点与仿真增殖 · 具身数据采集与管线</title>
+<meta name="description" content="想象你在玩一款网络延迟 400 ms 的远程抓娃娃机：你看到爪子移到娃娃上方才松手，实际上爪子早就飘过头了，于是你不得不反复微调、停顿、来回拉扯。真机遥操作（Teleoperation）一模一样——操作员看到第一视角图传并作出反应的闭环延迟超过 150 ms，录出来的轨迹就会充满震荡和犹豫…">
+<link rel="canonical" href="https://wikieden.github.io/embodied-data-pipeline/lessons/03-teleop-takeover-and-sim-amplification.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="wikieden">
+<meta property="og:title" content="03 · 真机遥操作、接管打点与仿真增殖 · 具身数据采集与管线">
+<meta property="og:description" content="想象你在玩一款网络延迟 400 ms 的远程抓娃娃机：你看到爪子移到娃娃上方才松手，实际上爪子早就飘过头了，于是你不得不反复微调、停顿、来回拉扯。真机遥操作（Teleoperation）一模一样——操作员看到第一视角图传并作出反应的闭环延迟超过 150 ms，录出来的轨迹就会充满震荡和犹豫…">
+<meta property="og:url" content="https://wikieden.github.io/embodied-data-pipeline/lessons/03-teleop-takeover-and-sim-amplification.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://wikieden.github.io/embodied-data-pipeline/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="03 · 真机遥操作、接管打点与仿真增殖 · 具身数据采集与管线">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wikieden.github.io/embodied-data-pipeline/og.png">
+<meta name="twitter:title" content="03 · 真机遥操作、接管打点与仿真增殖 · 具身数据采集与管线">
+<meta name="twitter:description" content="想象你在玩一款网络延迟 400 ms 的远程抓娃娃机：你看到爪子移到娃娃上方才松手，实际上爪子早就飘过头了，于是你不得不反复微调、停顿、来回拉扯。真机遥操作（Teleoperation）一模一样——操作员看到第一视角图传并作出反应的闭环延迟超过 150 ms，录出来的轨迹就会充满震荡和犹豫…">
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
 <style>:root{--sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif;--serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;--mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace}
 :root{--bg:#f7f5ef;--fg:#1c1b19;--mute:#6b665c;--line:#e2dccf;--card:#fffdf8;--acc:#a8432a;--acc2:#2b5f8a;--code:#efebe1;--quote:#f1ece0;--fs:16px}

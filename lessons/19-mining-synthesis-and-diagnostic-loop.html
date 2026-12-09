@@ -1,6 +1,22 @@
 <!doctype html>
 <html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>19 · 片段级挖掘、跨源合成与三分支回流诊断闭环 · 具身数据采集与管线</title>
+<meta name="description" content="在 第 09 章 里，我们用 SigLIP 等双塔视觉向量给整条 episode 去重。但当你真正想做以下四件事时，双塔向量会立刻失效： 1. 演示库检索（Physical Prompting）：按任务找 3–12 s 干净片段喂进上下文； 2.">
+<link rel="canonical" href="https://wikieden.github.io/embodied-data-pipeline/lessons/19-mining-synthesis-and-diagnostic-loop.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="wikieden">
+<meta property="og:title" content="19 · 片段级挖掘、跨源合成与三分支回流诊断闭环 · 具身数据采集与管线">
+<meta property="og:description" content="在 第 09 章 里，我们用 SigLIP 等双塔视觉向量给整条 episode 去重。但当你真正想做以下四件事时，双塔向量会立刻失效： 1. 演示库检索（Physical Prompting）：按任务找 3–12 s 干净片段喂进上下文； 2.">
+<meta property="og:url" content="https://wikieden.github.io/embodied-data-pipeline/lessons/19-mining-synthesis-and-diagnostic-loop.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://wikieden.github.io/embodied-data-pipeline/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="19 · 片段级挖掘、跨源合成与三分支回流诊断闭环 · 具身数据采集与管线">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wikieden.github.io/embodied-data-pipeline/og.png">
+<meta name="twitter:title" content="19 · 片段级挖掘、跨源合成与三分支回流诊断闭环 · 具身数据采集与管线">
+<meta name="twitter:description" content="在 第 09 章 里，我们用 SigLIP 等双塔视觉向量给整条 episode 去重。但当你真正想做以下四件事时，双塔向量会立刻失效： 1. 演示库检索（Physical Prompting）：按任务找 3–12 s 干净片段喂进上下文； 2.">
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
 <style>:root{--sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif;--serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;--mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace}
 :root{--bg:#f7f5ef;--fg:#1c1b19;--mute:#6b665c;--line:#e2dccf;--card:#fffdf8;--acc:#a8432a;--acc2:#2b5f8a;--code:#efebe1;--quote:#f1ece0;--fs:16px}
